@@ -30,7 +30,19 @@ std::vector<server> load_servers(const std::string& path) {
         s.city = item.at("city").get<std::string>();
         s.country = item.at("country").get<std::string>();
         s.sponsor = item.at("sponsor").get<std::string>();
-        s.host = item.at("host").get<std::string>();
+
+        std::string host = item.at("host").get<std::string>();
+        auto pos = host.find(':');
+        if (pos != std::string::npos) {
+            s.ip = host.substr(0, pos);
+            s.port = host.substr(pos + 1, host.size() - pos - 1);
+        }
+        else {
+            std::cout << "No port found in host address!\n";
+            s.ip = host;
+            s.port = -1;
+        }
+            
         servers.push_back(s);
     }
     return servers;

@@ -9,10 +9,9 @@ private:
 public:
     unsigned int id;
     std::string city, country, sponsor;
-    std::string host;
+    std::string ip, port;
+    
     server() {};
-    server(unsigned int id, std::string city, std::string country, std::string sponsor, std::string host) :
-        id(id), city(city), country(country), sponsor(sponsor), host(host) {};
 };
 
 #endif
