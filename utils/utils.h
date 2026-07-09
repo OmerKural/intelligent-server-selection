@@ -1,0 +1,40 @@
+#ifndef UTILS_H
+#define UTILS_H
+
+#include <string>
+#include <vector>
+#include <fstream>
+
+#include "../utils/json.hpp"
+#include "../includes/server.h"
+
+using json = nlohmann::json;
+
+std::vector<server> load_servers(const std::string& path) {
+    std::ifstream f(path);
+
+    if (!f.is_open()) {
+        throw std::runtime_error("Could not open file: " + path);
+    }
+    if (f.peek() == std::ifstream::traits_type::eof()) {
+        throw std::runtime_error("File is empty: " + path);
+    }
+
+    json data = json::parse(f);
+    f.close();
+
+    std::vector<server> servers;
+    for (const auto& item : data) {
+        server s;
+        s.id = item.at("id").get<unsigned int>();
+        s.city = item.at("city").get<std::string>();
+        s.country = item.at("country").get<std::string>();
+        s.sponsor = item.at("sponsor").get<std::string>();
+        s.host = item.at("host").get<std::string>();
+        servers.push_back(s);
+    }
+    return servers;
+}
+
+
+#endif

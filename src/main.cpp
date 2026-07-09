@@ -1,11 +1,12 @@
 #include <iostream>
-#include <sys/socket.h>
 
+#include "../utils/utils.h"
 
-int main()
-{
-    int res = system("./src/ping_server.sh 10 \"google.com\" ");
-    std::cout << res << '\n';
+int main() {
+    const std::string servers_path = "data/servers.json";
+    std::vector<server> servers = load_servers(servers_path);
+
+    std::cout << servers[0].id << '\n';
     return 0;
 }
 
