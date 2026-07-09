@@ -4,7 +4,6 @@
 #include <string>
 #include <vector>
 #include <fstream>
-
 #include "../utils/json.hpp"
 #include "../includes/server.h"
 
@@ -47,6 +46,5 @@ std::vector<server> load_servers(const std::string& path) {
     }
     return servers;
 }
-
 
 #endif

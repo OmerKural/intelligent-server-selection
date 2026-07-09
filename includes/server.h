@@ -2,15 +2,14 @@
 #define SERVER_H
 
 #include <string>
+#include "server_performance.h"
 
 class server {
-private:
-
 public:
     unsigned int id;
     std::string city, country, sponsor;
     std::string ip, port;
-    
+
     server() {};
 };
 
