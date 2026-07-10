@@ -4,12 +4,13 @@
 #include <string>
 #include <vector>
 #include <fstream>
-#include "../utils/json.hpp"
+#include <regex>
+#include <nlohmann/json.hpp>
 #include "../includes/server.h"
 
 using json = nlohmann::json;
 
-std::vector<server> load_servers(const std::string& path) {
+json parse_servers(const std::string& path) {
     std::ifstream f(path);
 
     if (!f.is_open()) {
@@ -21,6 +22,12 @@ std::vector<server> load_servers(const std::string& path) {
 
     json data = json::parse(f);
     f.close();
+
+    return data;
+}
+
+std::vector<server> load_servers(const std::string& path) {
+    json data = parse_servers(path);
 
     std::vector<server> servers;
     for (const auto& item : data) {
