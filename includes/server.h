@@ -4,13 +4,15 @@
 #include <string>
 #include "server_performance.h"
 
-class server {
+class Server {
 public:
     unsigned int id;
     std::string city, country, sponsor;
     std::string ip, port;
 
-    server() {};
+    ServerPerformance performance;
+
+    Server() {};
 };
 
 #endif

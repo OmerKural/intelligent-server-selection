@@ -6,7 +6,7 @@
 #include <fstream>
 #include <regex>
 #include <nlohmann/json.hpp>
-#include "../includes/server.h"
+#include "server.h"
 
 using json = nlohmann::json;
 
@@ -26,12 +26,12 @@ json parse_servers(const std::string& path) {
     return data;
 }
 
-std::vector<server> load_servers(const std::string& path) {
+std::vector<Server> load_servers(const std::string& path) {
     json data = parse_servers(path);
 
-    std::vector<server> servers;
+    std::vector<Server> servers;
     for (const auto& item : data) {
-        server s;
+        Server s;
         s.id = item.at("id").get<unsigned int>();
         s.city = item.at("city").get<std::string>();
         s.country = item.at("country").get<std::string>();
@@ -48,10 +48,14 @@ std::vector<server> load_servers(const std::string& path) {
             s.ip = host;
             s.port = -1;
         }
-            
+
         servers.push_back(s);
     }
     return servers;
+}
+
+void extract_statistics(std::array<char, 512>& buffer) {
+
 }
 
 #endif
