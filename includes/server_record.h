@@ -7,6 +7,7 @@ public:
     float jitter;
     float min_latency, max_latency, avg_latency;
     float loss_percentage;
+    
     ServerRecord() {};
 };
 
