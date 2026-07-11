@@ -8,7 +8,7 @@ class Server {
 public:
     unsigned int id;
     std::string city, country, sponsor;
-    std::string ip, port;
+    std::string url, port;
 
     ServerRecord record;
 
