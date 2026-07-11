@@ -9,6 +9,7 @@
 #include <unistd.h>
 #include <iostream>
 #include <cstdio>
+#include <chrono>
 
 #include "server.h"
 
@@ -18,6 +19,11 @@ private:
     icmphdr hdr;
     uint16_t id;
     uint16_t sequence;
+
+    std::chrono::steady_clock::time_point send_time;
+    std::chrono::steady_clock::time_point recv_time;
+
+    unsigned int rtt_ms;
 
     /* Copy pasted. */
     uint16_t calculate_checksum(void* data, int len) {
@@ -38,7 +44,13 @@ private:
     void init_socket() {
         raw_socket = socket(AF_INET, SOCK_RAW, IPPROTO_ICMP);
         if (raw_socket == -1) perror("socket");
-        else std::cout << "Raw socket for ICMP ping created successfully." << std::endl;
+        else {
+            std::cout << "Raw socket for ICMP ping created successfully." << std::endl;
+
+            timeval timeout;
+            timeout.tv_sec = 1, timeout.tv_usec = 0;
+            setsockopt(raw_socket, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
+        }
     }
 
     void init_hdr() {
@@ -60,6 +72,7 @@ private:
         // NOTE: ICMP packets don't need ports, hence the nullptr.
         int send_packet;
         if (getaddrinfo(server.url.c_str(), nullptr, &hints, &ip_address) == 0) {
+            send_time = std::chrono::steady_clock::now();
             send_packet = sendto(raw_socket, &hdr, sizeof(hdr), 0, ip_address->ai_addr, ip_address->ai_addrlen);
             if (send_packet == -1) perror("sendto");
             else std::cout << send_packet * 8 << " bits sent.\n";
@@ -74,6 +87,9 @@ private:
         socklen_t server_addr_len = sizeof(server_addr);
 
         ssize_t message_len = recvfrom(raw_socket, &buffer, sizeof(buffer), 0, &server_addr, &server_addr_len);
+        recv_time = std::chrono::steady_clock::now();
+
+        rtt_ms = std::chrono::duration_cast<std::chrono::milliseconds>(recv_time - send_time).count();
 
         if (message_len == -1) perror("recvfrom");
         else {
@@ -101,7 +117,7 @@ private:
                     "id : " << hdr.un.echo.id << "\n";
             }
 
-            std::cout << message_len * 8 << " bits received.\n";
+            std::cout << message_len << " bytes received.\n";
         }
     }
 
@@ -111,9 +127,10 @@ public:
         this->init_hdr();
     }
 
-    void ping(Server &server) {
+    unsigned int ping(Server& server) {
         send_request(server);
         receive_reply();
+        return rtt_ms;
     }
 };
 
