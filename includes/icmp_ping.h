@@ -26,14 +26,17 @@ private:
     unsigned int rtt_ms;
 
     uint16_t calculate_checksum(void* data, int len);
+
     void init_socket();
+
     void init_hdr();
 
-    void send_request(Server& server);
-    void receive_reply();
+    void send(Server& server);
+    void receive();
 
 public:
     void init();
+
     unsigned int ping(Server& server);
 };
 

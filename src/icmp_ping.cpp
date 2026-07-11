@@ -40,7 +40,7 @@ void ICMPPing::init_hdr() {
     hdr.checksum = calculate_checksum(&hdr, sizeof(hdr));
 }
 
-void ICMPPing::send_request(Server& server) {
+void ICMPPing::send(Server& server) {
     addrinfo hints{};
     addrinfo* ip_address;
     sockaddr_in socket_addr;
@@ -56,7 +56,7 @@ void ICMPPing::send_request(Server& server) {
     freeaddrinfo(ip_address);
 }
 
-void ICMPPing::receive_reply() {
+void ICMPPing::receive() {
     char buffer[1024]; // ip header
     sockaddr server_addr{};
     socklen_t server_addr_len = sizeof(server_addr);
@@ -102,7 +102,7 @@ void ICMPPing::init() {
 }
 
 unsigned int ICMPPing::ping(Server& server) {
-    send_request(server);
-    receive_reply();
+    send(server);
+    receive();
     return rtt_ms;
 }
