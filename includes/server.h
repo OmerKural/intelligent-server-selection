@@ -2,7 +2,7 @@
 #define SERVER_H
 
 #include <string>
-#include "server_performance.h"
+#include "server_record.h"
 
 class Server {
 public:
@@ -10,7 +10,7 @@ public:
     std::string city, country, sponsor;
     std::string ip, port;
 
-    ServerPerformance performance;
+    ServerRecord record;
 
     Server() {};
 };
