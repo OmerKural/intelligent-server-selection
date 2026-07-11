@@ -16,12 +16,30 @@ uint16_t ICMPPing::calculate_checksum(void* data, int len) {
     return static_cast<uint16_t>(~sum);
 }
 
+std::pair<sockaddr*, socklen_t> ICMPPing::resolve_hostname(const char* hostname) {
+    addrinfo hints{};
+    addrinfo* ip_address;
+    sockaddr_in socket_addr;
+
+    // NOTE: ICMP packets don't need ports, hence the nullptr.
+    if (getaddrinfo(hostname, nullptr, &hints, &ip_address) !=0) {
+        perror("getaddrinfo");
+    }
+
+    // ! what if we need to use ->ai_next ?
+    std::pair<sockaddr*, socklen_t> destination = { ip_address->ai_addr, ip_address->ai_addrlen };
+
+    freeaddrinfo(ip_address);
+
+    return destination;
+}
+
 void ICMPPing::init_socket() {
     raw_socket = socket(AF_INET, SOCK_RAW, IPPROTO_ICMP);
-    if (raw_socket == -1) perror("socket");
+    if (raw_socket == -1) {
+        perror("socket");
+    }
     else {
-        std::cout << "Raw socket for ICMP ping created successfully." << std::endl;
-
         timeval timeout;
         timeout.tv_sec = 1, timeout.tv_usec = 0;
         setsockopt(raw_socket, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
@@ -29,31 +47,23 @@ void ICMPPing::init_socket() {
 }
 
 void ICMPPing::init_hdr() {
-    id = getpid() & 0xFFFF;
+    // ! should change if ping -c n > 1
     sequence = 1;
 
     hdr.type = ICMP_ECHO;
     hdr.code = 0;
-    hdr.checksum = 0;
     hdr.un.echo.id = id;
     hdr.un.echo.sequence = sequence;
+    hdr.checksum = 0;
     hdr.checksum = calculate_checksum(&hdr, sizeof(hdr));
 }
 
 void ICMPPing::send(Server& server) {
-    addrinfo hints{};
-    addrinfo* ip_address;
-    sockaddr_in socket_addr;
-    // NOTE: ICMP packets don't need ports, hence the nullptr.
-    int send_packet;
-    if (getaddrinfo(server.url.c_str(), nullptr, &hints, &ip_address) == 0) {
-        send_time = std::chrono::steady_clock::now();
-        send_packet = sendto(raw_socket, &hdr, sizeof(hdr), 0, ip_address->ai_addr, ip_address->ai_addrlen);
-        if (send_packet == -1) perror("sendto");
-        else std::cout << send_packet * 8 << " bits sent.\n";
-    }
-    else perror("getaddrinfo");
-    freeaddrinfo(ip_address);
+    auto [addr, addr_len] = resolve_hostname(server.url.c_str());
+    send_time = std::chrono::steady_clock::now();
+    int send_packet = sendto(raw_socket, &hdr, sizeof(hdr), 0, addr, addr_len);
+    if (send_packet == -1) perror("sendto");
+    else std::cout << send_packet * 8 << " bits sent.\n";    
 }
 
 void ICMPPing::receive() {
@@ -95,6 +105,9 @@ void ICMPPing::receive() {
         std::cout << message_len << " bytes received.\n";
     }
 }
+
+ICMPPing::ICMPPing()
+    : id(static_cast<uint16_t>(getpid())) {}
 
 void ICMPPing::init() {
     this->init_socket();

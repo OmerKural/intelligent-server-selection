@@ -17,7 +17,7 @@ class ICMPPing {
 private:
     int raw_socket;
     icmphdr hdr;
-    uint16_t id;
+    const uint16_t id;
     uint16_t sequence;
 
     std::chrono::steady_clock::time_point send_time;
@@ -27,16 +27,19 @@ private:
 
     uint16_t calculate_checksum(void* data, int len);
 
-    void init_socket();
+    std::pair<sockaddr*, socklen_t> resolve_hostname(const char* hostname);
 
+    void init_socket();
     void init_hdr();
+    
 
     void send(Server& server);
     void receive();
 
 public:
+    ICMPPing();
+    
     void init();
-
     unsigned int ping(Server& server);
 };
 
