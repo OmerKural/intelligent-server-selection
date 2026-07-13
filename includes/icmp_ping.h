@@ -14,6 +14,17 @@
 #include "server.h"
 
 class ICMPPing {
+public:
+    ICMPPing();
+
+    enum class PingStatus {
+        Success,
+        Timeout
+    };
+
+    void init();
+    unsigned int ping(Server& server);
+
 private:
     int raw_socket;
     icmphdr hdr;
@@ -27,20 +38,13 @@ private:
 
     uint16_t calculate_checksum(void* data, int len);
 
-    std::pair<sockaddr*, socklen_t> resolve_hostname(const char* hostname);
-
     void init_socket();
     void init_hdr();
-    
+
+    std::pair<sockaddr*, socklen_t> resolve_hostname(const char* hostname);
 
     void send(Server& server);
-    void receive();
-
-public:
-    ICMPPing();
-    
-    void init();
-    unsigned int ping(Server& server);
+    PingStatus receive();
 };
 
 #endif
