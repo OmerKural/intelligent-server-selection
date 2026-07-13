@@ -23,7 +23,8 @@ public:
     };
 
     void init();
-    unsigned int ping(Server& server);
+    unsigned int ping(Server& server, int count);
+    void cleanup();
 
 private:
     int raw_socket;
@@ -41,7 +42,7 @@ private:
     void init_socket();
     void init_hdr();
 
-    std::pair<sockaddr*, socklen_t> resolve_hostname(const char* hostname);
+    std::pair<sockaddr_storage, socklen_t> resolve_hostname(const char* hostname);
 
     void send(Server& server);
     PingStatus receive();
