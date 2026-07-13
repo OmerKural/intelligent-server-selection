@@ -42,7 +42,6 @@ void ICMPPing::init_socket() {
 }
 
 void ICMPPing::init_hdr() {
-    // ! should change if ping -c n > 1
     sequence = 1;
 
     hdr.type = ICMP_ECHO;
@@ -75,9 +74,7 @@ int ICMPPing::send(Server& server) {
     return bytes_sent;
 }
 
-/*
-todo // fragment this and maybe add enum for errors...
-*/
+// ? maybe fragment this
 ICMPPing::PingResult ICMPPing::receive() {
     char packet_buffer[1024]; // ip header
     sockaddr server_addr{};
@@ -135,7 +132,6 @@ void ICMPPing::init() {
     this->init_hdr();
 }
 
-// ! check if count > 0, then accept it into the function
 void ICMPPing::ping(Server& server, int count) {
     resolve_hostname(server);
 
@@ -147,7 +143,7 @@ void ICMPPing::ping(Server& server, int count) {
 
     size_t n = static_cast<size_t>(count);
 
-    std::vector<float> rtts(n, -1.0f); // -1 for lost packet
+    std::vector<int> rtts(n, -1); // -1 for lost packet
 
     for (size_t i = 0; i < n; i++) {
         int bytes_sent = send(server);
@@ -172,9 +168,14 @@ void ICMPPing::ping(Server& server, int count) {
     }
     std::cout << '\n';
 
+    int flag = server.record.calculate(rtts);
+    server.print_record(flag);
+
     freeaddrinfo(server.ip);
 }
 
 void ICMPPing::cleanup() {
-    if (raw_socket != -1) close(raw_socket);
+    if (raw_socket != -1) {
+        close(raw_socket);
+    }
 }

@@ -19,9 +19,11 @@ int main(int argc, char* argv[]) {
     const std::string servers_path = "data/servers.json";
     std::vector<Server> servers = load_servers(servers_path);
 
-    Server sut;
+    Server sut{};
     sut.hostname = argv[1];
     icmp.ping(sut, c);
+
+    icmp.cleanup();
 
     return 0;
 }

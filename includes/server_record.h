@@ -1,14 +1,21 @@
 #ifndef SERVER_RECORD_H
 #define SERVER_RECORD_H
 
+#include <vector>
+
 class ServerRecord {
 public:
-    float rtt;
-    float jitter;
-    float min_latency, max_latency, avg_latency;
+    int sent, received;
+    float min_rtt_ms, max_rtt_ms, avg_rtt_ms;
+    float total_rtt_ms;
+    float jitter_ms;
     float loss_percentage;
     
-    ServerRecord() {};
+    ServerRecord();
+
+    int calculate(std::vector<int>& rtts);
+private:
+    float calculate_jitter(std::vector<int>& rtts);
 };
 
 #endif

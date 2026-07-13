@@ -1,6 +1,7 @@
 #ifndef SERVER_H
 #define SERVER_H
 
+#include <netdb.h>
 #include <string>
 #include "server_record.h"
 
@@ -14,7 +15,9 @@ public:
 
     ServerRecord record;
 
-    Server() {};
+    Server();
+
+    void print_record(int flag);
 };
 
 #endif

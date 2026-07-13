@@ -8,6 +8,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_executable(intelligent-server-selection 
     src/main.cpp
     src/icmp_ping.cpp
+    src/server.cpp
+    src/server_record.cpp
 )
 
 target_include_directories(intelligent-server-selection PRIVATE includes)
