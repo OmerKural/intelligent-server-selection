@@ -22,30 +22,44 @@ public:
         Timeout
     };
 
+    struct PingResult {
+        PingStatus status;
+        ssize_t bytes_received;
+        int ttl;
+        int rtt_us;
+    };
+
     void init();
-    unsigned int ping(Server& server, int count);
+    void ping(Server& server, int count);
     void cleanup();
 
 private:
     int raw_socket;
-    icmphdr hdr;
+
     const uint16_t id;
     uint16_t sequence;
+    icmphdr hdr;
+
+    static constexpr PingResult PING_TIMEOUT{
+        .status = PingStatus::Timeout,
+        .bytes_received = -1,
+        .ttl = -1,
+        .rtt_us = -1
+    };
 
     std::chrono::steady_clock::time_point send_time;
     std::chrono::steady_clock::time_point recv_time;
 
-    unsigned int rtt_ms;
-
     uint16_t calculate_checksum(void* data, int len);
+    void increment_seq();
 
     void init_socket();
     void init_hdr();
 
-    std::pair<sockaddr_storage, socklen_t> resolve_hostname(const char* hostname);
+    void resolve_hostname(Server& server);
 
-    void send(Server& server);
-    PingStatus receive();
+    int send(Server& server);
+    PingResult receive();
 };
 
 #endif

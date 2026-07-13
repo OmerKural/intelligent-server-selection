@@ -40,12 +40,12 @@ std::vector<Server> load_servers(const std::string& path) {
         std::string host = item.at("host").get<std::string>();
         auto pos = host.find(':');
         if (pos != std::string::npos) {
-            s.url = host.substr(0, pos);
+            s.hostname = host.substr(0, pos);
             s.port = host.substr(pos + 1, host.size() - pos - 1);
         }
         else {
             std::cout << "No port found in host address!\n";
-            s.url = host;
+            s.hostname = host;
             s.port = -1;
         }
 

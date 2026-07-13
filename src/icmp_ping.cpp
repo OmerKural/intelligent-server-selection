@@ -1,6 +1,7 @@
 #include <cerrno>
 #include <cstring>
 #include <assert.h>
+#include <vector>
 
 #include "icmp_ping.h"
 
@@ -18,6 +19,13 @@ uint16_t ICMPPing::calculate_checksum(void* data, int len) {
     sum = (sum >> 16) + (sum & 0xFFFF);
     sum += (sum >> 16);
     return static_cast<uint16_t>(~sum);
+}
+
+void ICMPPing::increment_seq() {
+    sequence++;
+    hdr.un.echo.sequence = htons(sequence);
+    hdr.checksum = 0;
+    hdr.checksum = calculate_checksum(&hdr, sizeof(hdr));
 }
 
 void ICMPPing::init_socket() {
@@ -45,43 +53,32 @@ void ICMPPing::init_hdr() {
     hdr.checksum = calculate_checksum(&hdr, sizeof(hdr));
 }
 
-std::pair<sockaddr_storage, socklen_t> ICMPPing::resolve_hostname(const char* hostname) {
-    addrinfo hints{};
-    addrinfo* res;
+void ICMPPing::resolve_hostname(Server& server) {
+    addrinfo hints{ .ai_family = AF_INET }; // * IPV4 but may also get IPV6... Must fix
 
     // NOTE: ICMP packets don't need ports, hence the nullptr.
-    int ret = getaddrinfo(hostname, nullptr, &hints, &res);
-    if (ret != 0) {
-        throw std::runtime_error(std::string("getaddrinfo() failed: ") + gai_strerror(ret));
+    int res = getaddrinfo(server.hostname.c_str(), nullptr, &hints, &server.ip);
+    if (res != 0) {
+        throw std::runtime_error(std::string("getaddrinfo() failed: ") + gai_strerror(res));
     }
-
-    // ? what if we need to use ->ai_next
-    sockaddr_storage addr{};
-    std::memcpy(&addr, res->ai_addr, res->ai_addrlen);
-
-    freeaddrinfo(res);
-
-    return { addr, sizeof(addr) };
 }
 
-// ?: It's better to return the bytes_sent directly and do the error handling + print outside the function
-void ICMPPing::send(Server& server) {
-    auto [addr, addr_len] = resolve_hostname(server.url.c_str());
+int ICMPPing::send(Server& server) {
 
     send_time = std::chrono::steady_clock::now();
 
-    int bytes_sent = sendto(raw_socket, &hdr, sizeof(hdr), 0, reinterpret_cast<sockaddr*>(&addr), addr_len);
+    int bytes_sent = sendto(raw_socket, &hdr, sizeof(hdr), 0, server.ip->ai_addr, server.ip->ai_addrlen);
     if (bytes_sent == -1) {
         throw std::runtime_error(std::string("sendto() failed: ") + strerror(errno));
     }
 
-    else std::cout << bytes_sent << " bytes sent.\n";
+    return bytes_sent;
 }
 
 /*
 todo // fragment this and maybe add enum for errors...
 */
-ICMPPing::PingStatus ICMPPing::receive() {
+ICMPPing::PingResult ICMPPing::receive() {
     char packet_buffer[1024]; // ip header
     sockaddr server_addr{};
     socklen_t server_addr_len = sizeof(server_addr);
@@ -94,7 +91,7 @@ ICMPPing::PingStatus ICMPPing::receive() {
 
         if (bytes_received == -1) {
             if (errno == EWOULDBLOCK || errno == EAGAIN) {
-                return PingStatus::Timeout;
+                break;
             }
             throw std::runtime_error(std::string("recvfrom() failed: ") + strerror(errno));
         }
@@ -113,15 +110,20 @@ ICMPPing::PingStatus ICMPPing::receive() {
             rcv_icmp_hdr->type == ICMP_ECHOREPLY
             ) {
             recv_time = std::chrono::steady_clock::now();
-            rtt_ms = std::chrono::duration_cast<std::chrono::milliseconds>(recv_time - send_time).count();
+            int rtt_us = std::chrono::duration_cast<std::chrono::microseconds>(recv_time - send_time).count();
 
-            break;
+            PingResult success{
+                .status = PingStatus::Success,
+                .bytes_received = bytes_received,
+                .ttl = rcv_ip_hdr->ip_ttl,
+                .rtt_us = rtt_us,
+            };
+
+            return success;
         }
     }
 
-    std::cout << bytes_received << " bytes received.\n";
-
-    return PingStatus::Success;
+    return PING_TIMEOUT;
 }
 
 ICMPPing::ICMPPing() :
@@ -133,11 +135,44 @@ void ICMPPing::init() {
     this->init_hdr();
 }
 
-unsigned int ICMPPing::ping(Server& server, int count) {
-    send(server);
-    receive();
+// ! check if count > 0, then accept it into the function
+void ICMPPing::ping(Server& server, int count) {
+    resolve_hostname(server);
 
-    return rtt_ms;
+    sockaddr_in* ipv4 = reinterpret_cast<sockaddr_in*>(server.ip->ai_addr);
+    char ip_str[INET_ADDRSTRLEN];
+    inet_ntop(AF_INET, &ipv4->sin_addr, ip_str, sizeof(ip_str));
+
+    printf("PING %s (%s)\n", server.hostname.c_str(), ip_str);
+
+    size_t n = static_cast<size_t>(count);
+
+    std::vector<float> rtts(n, -1.0f); // -1 for lost packet
+
+    for (size_t i = 0; i < n; i++) {
+        int bytes_sent = send(server);
+        PingResult result = receive();
+
+        rtts[sequence - 1] = result.rtt_us;
+
+        float rtt_ms = static_cast<float>(result.rtt_us) / 1000.;
+
+        if (result.status == PingStatus::Success) {
+            printf("%zu bytes from %s: icmp_seq=%u ttl=%u time=%.2f ms\n",
+                result.bytes_received, ip_str, sequence, result.ttl, rtt_ms
+            );
+        }
+
+        increment_seq();
+    }
+
+    for (size_t i = 0; i < n; i++) {
+        if (rtts[i] != -1) std::cout << '!';
+        else std::cout << '.';
+    }
+    std::cout << '\n';
+
+    freeaddrinfo(server.ip);
 }
 
 void ICMPPing::cleanup() {
