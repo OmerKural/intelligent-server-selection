@@ -11,12 +11,14 @@ public:
     std::string city, country, sponsor;
     std::string hostname, port;
 
-    addrinfo* ip;
+    addrinfo* ipinfo;
+    std::string ip_str;
 
     ServerRecord record;
 
     Server();
 
+    void save_record();
     void print_record(int flag);
 };
 

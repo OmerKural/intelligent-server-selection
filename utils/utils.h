@@ -11,7 +11,7 @@
 
 using json = nlohmann::json;
 
-json parse_servers(const std::string& path) {
+inline json parse_json(const std::string& path) {
     std::ifstream f(path);
 
     if (!f.is_open()) {
@@ -27,8 +27,14 @@ json parse_servers(const std::string& path) {
     return data;
 }
 
-std::vector<Server> load_servers(const std::string& path) {
-    json data = parse_servers(path);
+inline void write_json(const std::string& path, json &data) {
+    std::ofstream f(path);
+    f << data.dump(4);
+    f.close();
+}
+
+inline std::vector<Server> load_servers(const std::string& path) {
+    json data = parse_json(path);
 
     std::vector<Server> servers;
     for (const auto& item : data) {
@@ -45,18 +51,14 @@ std::vector<Server> load_servers(const std::string& path) {
             s.port = host.substr(pos + 1, host.size() - pos - 1);
         }
         else {
-            std::cout << "No port found in host address!\n";
             s.hostname = host;
             s.port = -1;
+            printf("No port found in host address %s\n", s.hostname.c_str());
         }
 
         servers.push_back(s);
     }
     return servers;
-}
-
-void extract_statistics(std::array<char, 512>& buffer) {
-
 }
 
 #endif

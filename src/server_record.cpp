@@ -2,6 +2,7 @@
 #include <numeric>
 
 #include "server_record.h"
+#include "utils.h"
 
 ServerRecord::ServerRecord() {}
 

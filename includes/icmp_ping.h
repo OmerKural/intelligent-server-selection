@@ -30,7 +30,7 @@ public:
     };
 
     void init();
-    void ping(Server& server, int count);
+    void ping(Server& server, size_t count);
     void cleanup();
 
 private:
@@ -39,13 +39,6 @@ private:
     const uint16_t id;
     uint16_t sequence;
     icmphdr hdr;
-
-    static constexpr PingResult PING_TIMEOUT{
-        .status = PingStatus::Timeout,
-        .bytes_received = -1,
-        .ttl = -1,
-        .rtt_us = -1
-    };
 
     std::chrono::steady_clock::time_point send_time;
     std::chrono::steady_clock::time_point recv_time;
@@ -58,6 +51,7 @@ private:
 
     void resolve_hostname(Server& server);
 
+    // todo IMPROVEMENT use non-blocking I/O
     int send(Server& server);
     PingResult receive();
 };

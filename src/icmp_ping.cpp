@@ -56,17 +56,21 @@ void ICMPPing::resolve_hostname(Server& server) {
     addrinfo hints{ .ai_family = AF_INET }; // * IPV4 but may also get IPV6... Must fix
 
     // NOTE: ICMP packets don't need ports, hence the nullptr.
-    int res = getaddrinfo(server.hostname.c_str(), nullptr, &hints, &server.ip);
+    int res = getaddrinfo(server.hostname.c_str(), nullptr, &hints, &server.ipinfo);
     if (res != 0) {
         throw std::runtime_error(std::string("getaddrinfo() failed: ") + gai_strerror(res));
     }
+
+    sockaddr_in* ipv4 = reinterpret_cast<sockaddr_in*>(server.ipinfo->ai_addr);
+    char ip_str_buffer[INET_ADDRSTRLEN];
+    inet_ntop(AF_INET, &ipv4->sin_addr, ip_str_buffer, sizeof(ip_str_buffer));
+    server.ip_str = ip_str_buffer;
 }
 
 int ICMPPing::send(Server& server) {
-
     send_time = std::chrono::steady_clock::now();
 
-    int bytes_sent = sendto(raw_socket, &hdr, sizeof(hdr), 0, server.ip->ai_addr, server.ip->ai_addrlen);
+    int bytes_sent = sendto(raw_socket, &hdr, sizeof(hdr), 0, server.ipinfo->ai_addr, server.ipinfo->ai_addrlen);
     if (bytes_sent == -1) {
         throw std::runtime_error(std::string("sendto() failed: ") + strerror(errno));
     }
@@ -120,7 +124,7 @@ ICMPPing::PingResult ICMPPing::receive() {
         }
     }
 
-    return PING_TIMEOUT;
+    return PingResult{ .status = PingStatus::Timeout };
 }
 
 ICMPPing::ICMPPing() :
@@ -132,20 +136,14 @@ void ICMPPing::init() {
     this->init_hdr();
 }
 
-void ICMPPing::ping(Server& server, int count) {
+void ICMPPing::ping(Server& server, size_t count) {
     resolve_hostname(server);
 
-    sockaddr_in* ipv4 = reinterpret_cast<sockaddr_in*>(server.ip->ai_addr);
-    char ip_str[INET_ADDRSTRLEN];
-    inet_ntop(AF_INET, &ipv4->sin_addr, ip_str, sizeof(ip_str));
+    printf("PING %s (%s)\n", server.hostname.c_str(), server.ip_str.c_str());
 
-    printf("PING %s (%s)\n", server.hostname.c_str(), ip_str);
+    std::vector<int> rtts(count, -1); // -1 for lost packet
 
-    size_t n = static_cast<size_t>(count);
-
-    std::vector<int> rtts(n, -1); // -1 for lost packet
-
-    for (size_t i = 0; i < n; i++) {
+    for (size_t i = 0; i < count; i++) {
         int bytes_sent = send(server);
         PingResult result = receive();
 
@@ -155,14 +153,14 @@ void ICMPPing::ping(Server& server, int count) {
 
         if (result.status == PingStatus::Success) {
             printf("%zu bytes from %s: icmp_seq=%u ttl=%u time=%.2f ms\n",
-                result.bytes_received, ip_str, sequence, result.ttl, rtt_ms
+                result.bytes_received, server.ip_str.c_str(), sequence, result.ttl, rtt_ms
             );
         }
 
         increment_seq();
     }
 
-    for (size_t i = 0; i < n; i++) {
+    for (size_t i = 0; i < count; i++) {
         if (rtts[i] != -1) std::cout << '!';
         else std::cout << '.';
     }
@@ -171,7 +169,7 @@ void ICMPPing::ping(Server& server, int count) {
     int flag = server.record.calculate(rtts);
     server.print_record(flag);
 
-    freeaddrinfo(server.ip);
+    freeaddrinfo(server.ipinfo);
 }
 
 void ICMPPing::cleanup() {
