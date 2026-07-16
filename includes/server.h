@@ -1,5 +1,4 @@
-#ifndef SERVER_H
-#define SERVER_H
+#pragma once
 
 #include <netdb.h>
 #include <string>
@@ -32,5 +31,3 @@ public:
 private:
     float calculate_score(json &data);
 };
-
-#endif

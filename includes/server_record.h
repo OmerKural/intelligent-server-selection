@@ -1,5 +1,4 @@
-#ifndef SERVER_RECORD_H
-#define SERVER_RECORD_H
+#pragma once
 
 #include <vector>
 
@@ -21,5 +20,3 @@ public:
 private:
     float calculate_jitter(std::vector<int>& rtts);
 };
-
-#endif

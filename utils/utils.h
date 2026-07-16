@@ -1,5 +1,4 @@
-#ifndef UTILS_H
-#define UTILS_H
+#pragma once
 
 #include <string>
 #include <vector>
@@ -60,5 +59,3 @@ inline std::vector<Server> load_servers(const std::string& path) {
     }
     return servers;
 }
-
-#endif

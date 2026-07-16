@@ -1,5 +1,4 @@
-#ifndef ICMP_PING_H
-#define ICMP_PING_H
+#pragma once
 
 #include <sys/socket.h>
 #include <netinet/in.h>
@@ -54,5 +53,3 @@ private:
     int send(Server& server);
     PingResult receive();
 };
-
-#endif
