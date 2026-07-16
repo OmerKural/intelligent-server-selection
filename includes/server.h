@@ -28,7 +28,7 @@ public:
     void save_record();
     void print_record(int flag);
 
-    bool operator<(const Server& s);
+    bool operator<(const Server& s) { return score < s.score; }
 
 private:
     float calculate_score(json &data);

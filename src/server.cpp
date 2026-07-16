@@ -27,9 +27,7 @@ float Server::calculate_score(json& data) {
     return score;
 }
 
-Server::Server() :
-    record(ServerRecord{}),
-    score(-1) {}
+Server::Server() : record(ServerRecord{}), score(-1) {}
 
 /*
 "server_hostname" :{
@@ -85,15 +83,4 @@ void Server::print_record(int flag) {
             record.min_rtt_ms, record.avg_rtt_ms, record.max_rtt_ms, record.jitter_ms
         );
     }
-}
-
-// ! compared or this server is not benchmarked yet.
-bool Server::operator<(const Server& s) {
-    // if (s.score == -1 || this->score == 1) {
-    //     const Server *tmp = (s.score == -1) ? &s : this;
-
-    //     printf("Server with hostname %s <%s> is not benchmarked yet.\n", tmp->hostname.c_str(), tmp->ip_str.c_str());
-    // }
-
-    return score < s.score;
 }
