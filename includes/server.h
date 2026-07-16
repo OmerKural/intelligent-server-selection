@@ -3,6 +3,10 @@
 
 #include <netdb.h>
 #include <string>
+#include <nlohmann/json.hpp>
+
+using json = nlohmann::json;
+
 #include "server_record.h"
 
 class Server {
@@ -16,10 +20,15 @@ public:
 
     ServerRecord record;
 
+    float score;
+
     Server();
 
     void save_record();
     void print_record(int flag);
+
+private:
+    float calculate_score(json &data);
 };
 
 #endif

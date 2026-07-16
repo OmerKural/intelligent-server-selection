@@ -4,6 +4,25 @@
 #include <iostream>
 #include <fstream>
 
+/*
+ Server Score =
+ ? (0.40 × Latency Score) | using rtt instead of latency for now
+ + (0.25 × Jitter Score)
+ ! + (0.20 × Congestion Score) | what is congestion?
+ + (0.15 × Historical Performance Score)
+ ! what about loss?
+*/
+float Server::calculate_score(json& data) {
+    float avg_rtt = data.value("avg_rtt", 0.f);
+    float avg_jitter = data.value("avg_jitter", 0.f);
+
+    float score =
+        0.6 * avg_rtt +
+        0.4 * avg_jitter
+        ;
+    return score;
+}
+
 Server::Server() : record(ServerRecord{}) {}
 
 /*
@@ -11,18 +30,22 @@ Server::Server() : record(ServerRecord{}) {}
     count,
     avg_rtt,
     avg_jitter,
-    avg_loss, (percentage) -> biased for low packet count
-    last_record, -> date & time
+    ? avg_loss, (percentage) -> biased for low packet count
+    * score (previous)
+    todo // last_record, -> date & time
 
-    maybe: all time min rtt, all time max rtt as tiebreaker
+    ? maybe: all time min rtt, all time max rtt as tiebreaker
 }
 */
 void Server::save_record() {
     // ! do this once rather than recording each time
     json data = parse_json("data/server_history.json");
+    if (data.is_null()) {
+        data = json::object();
+    }
 
     json server_history = data[ip_str];
-    if (server_history.is_null()){
+    if (server_history.is_null()) {
         server_history = json::object();
     }
 
@@ -36,9 +59,11 @@ void Server::save_record() {
     server_history["avg_jitter"] = (avg_jitter * count + record.jitter_ms) / (count + 1.f);
     server_history["avg_loss"] = (avg_loss * count + record.loss_percentage) / (count + 1.f);
 
-    data[ip_str] = server_history;
+    score = calculate_score(server_history);
 
-    std::cout << data.dump(4) << '\n';
+    server_history["score"] = score;
+
+    data[ip_str] = server_history;
 
     write_json("data/server_history.json", data);
 }
