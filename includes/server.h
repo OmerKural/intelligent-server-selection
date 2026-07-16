@@ -23,6 +23,8 @@ public:
 
     Server();
 
+    bool is_unreachable() { return !record.is_reachable; }
+
     void save_record();
     void print_record(int flag);
 

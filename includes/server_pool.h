@@ -9,11 +9,15 @@ class ServerPool {
 public:
     void load_from(const std::string& path);
 
+    void pretty_print();
+
     auto begin() { return pool.begin(); }
     auto end() { return pool.end();}
     auto begin() const { return pool.begin(); }
     auto end() const { return pool.end(); }
-
+    
+    void rank() { std::sort(pool.begin(), pool.end()); }
+        
     size_t size() { return pool.size(); }
 
     Server& operator[] (size_t i) { return pool[i]; }

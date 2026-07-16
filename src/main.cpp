@@ -29,17 +29,9 @@ int main(int argc, char* argv[]) {
         icmp.cleanup();
     }
 
-    sort(pool.begin(), pool.end());
+    pool.rank();
 
-    for (size_t i = 0; i < pool.size(); i++) {
-        std::cout <<
-            std::setw(4) << std::left << i << " | " <<
-            std::setw(100) << std::left << pool[i].hostname << 
-            std::setw(20) << std::left << pool[i].ip_str << " | score: " <<
-            std::setw(10) << std::left << pool[i].score <<
-            '\n';
-    }
-
+    pool.pretty_print();
 
     return 0;
 }
