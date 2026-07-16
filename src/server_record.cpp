@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <numeric>
+#include <iostream>
 
 #include "server_record.h"
 #include "utils.h"
@@ -30,6 +31,8 @@ int ServerRecord::calculate(std::vector<int>& rtts_us) {
     received = sent - lost;
 
     if (received == 0) {
+        loss_percentage = 100.f;
+        is_reachable = false;
         return -1;
     }
 
@@ -45,9 +48,11 @@ int ServerRecord::calculate(std::vector<int>& rtts_us) {
     jitter_ms = calculate_jitter(rtts_us);
 
     total_rtt_ms = std::accumulate(rtts_us.begin(), rtts_us.end(), 0.0f) / 1000.f;
-    avg_rtt_ms = total_rtt_ms / static_cast<float>(received);
+    avg_rtt_ms = total_rtt_ms / received;
+    
+    loss_percentage = 100.f * lost / sent;
 
-    loss_percentage = 100.f * static_cast<float>(lost) / static_cast<float>(sent);
-
+    is_reachable = true;
+    
     return 0;
 }

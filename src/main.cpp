@@ -32,11 +32,12 @@ int main(int argc, char* argv[]) {
     for (size_t i = 0; i < servers.size(); i++) {
         std::cout <<
             std::setw(4) << std::left << i << " | " <<
-            std::setw(20) << std::left << servers[i].hostname << 
+            std::setw(100) << std::left << servers[i].hostname << 
             std::setw(20) << std::left << servers[i].ip_str << " | score: " <<
             std::setw(10) << std::left << servers[i].score <<
             '\n';
     }
+
 
     return 0;
 }

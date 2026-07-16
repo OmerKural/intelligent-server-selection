@@ -124,7 +124,12 @@ ICMPPing::PingResult ICMPPing::receive() {
         }
     }
 
-    return PingResult{ .status = PingStatus::Timeout };
+    return PingResult{
+        .status = PingStatus::Timeout,
+        .bytes_received = -1,
+        .ttl = -1,
+        .rtt_us = -1
+    };
 }
 
 ICMPPing::ICMPPing() :

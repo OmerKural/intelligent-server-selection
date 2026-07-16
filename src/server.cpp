@@ -13,6 +13,10 @@
  ! what about loss?
 */
 float Server::calculate_score(json& data) {
+    if (!data["is_reachable"]) {
+        return -1.f;
+    }
+
     float avg_rtt = data.value("avg_rtt", 0.f);
     float avg_jitter = data.value("avg_jitter", 0.f);
 
@@ -60,6 +64,7 @@ void Server::save_record() {
     server_history["avg_rtt"] = (avg_rtt * count + record.avg_rtt_ms) / (count + 1.f);
     server_history["avg_jitter"] = (avg_jitter * count + record.jitter_ms) / (count + 1.f);
     server_history["avg_loss"] = (avg_loss * count + record.loss_percentage) / (count + 1.f);
+    server_history["is_reachable"] = record.is_reachable;
 
     score = calculate_score(server_history);
 
@@ -84,11 +89,11 @@ void Server::print_record(int flag) {
 
 // ! compared or this server is not benchmarked yet.
 bool Server::operator<(const Server& s) {
-    if (s.score == -1 || this->score == 1) {
-        const Server *tmp = (s.score == -1) ? &s : this;
+    // if (s.score == -1 || this->score == 1) {
+    //     const Server *tmp = (s.score == -1) ? &s : this;
 
-        printf("Server with hostname %s <%s> is not benchmarked yet.", tmp->hostname.c_str(), tmp->ip_str.c_str());
-    }
+    //     printf("Server with hostname %s <%s> is not benchmarked yet.\n", tmp->hostname.c_str(), tmp->ip_str.c_str());
+    // }
 
     return score < s.score;
 }

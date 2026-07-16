@@ -5,12 +5,16 @@
 
 class ServerRecord {
 public:
-    int sent, received;
+    int sent;
+    int received;
+
     float min_rtt_ms, max_rtt_ms, avg_rtt_ms;
     float total_rtt_ms;
     float jitter_ms;
     float loss_percentage;
-    
+
+    bool is_reachable;
+
     ServerRecord();
 
     int calculate(std::vector<int>& rtts);
