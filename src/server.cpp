@@ -6,7 +6,7 @@
 
 /*
  Server Score =
- ? (0.40 × Latency Score) | using rtt instead of latency for now
+ * (0.40 × Latency Score) | using rtt instead of latency for now
  + (0.25 × Jitter Score)
  ! + (0.20 × Congestion Score) | what is congestion?
  + (0.15 × Historical Performance Score)
@@ -23,7 +23,9 @@ float Server::calculate_score(json& data) {
     return score;
 }
 
-Server::Server() : record(ServerRecord{}) {}
+Server::Server() :
+    record(ServerRecord{}),
+    score(-1) {}
 
 /*
 "server_hostname" :{
@@ -31,7 +33,7 @@ Server::Server() : record(ServerRecord{}) {}
     avg_rtt,
     avg_jitter,
     ? avg_loss, (percentage) -> biased for low packet count
-    * score (previous)
+    score,
     todo // last_record, -> date & time
 
     ? maybe: all time min rtt, all time max rtt as tiebreaker
@@ -78,4 +80,15 @@ void Server::print_record(int flag) {
             record.min_rtt_ms, record.avg_rtt_ms, record.max_rtt_ms, record.jitter_ms
         );
     }
+}
+
+// ! compared or this server is not benchmarked yet.
+bool Server::operator<(const Server& s) {
+    if (s.score == -1 || this->score == 1) {
+        const Server *tmp = (s.score == -1) ? &s : this;
+
+        printf("Server with hostname %s <%s> is not benchmarked yet.", tmp->hostname.c_str(), tmp->ip_str.c_str());
+    }
+
+    return score < s.score;
 }

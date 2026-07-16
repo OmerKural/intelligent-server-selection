@@ -27,6 +27,8 @@ public:
     void save_record();
     void print_record(int flag);
 
+    bool operator<(const Server& s);
+
 private:
     float calculate_score(json &data);
 };
