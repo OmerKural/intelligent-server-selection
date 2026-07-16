@@ -1,0 +1,23 @@
+#pragma once
+
+#include <vector>
+#include <string>
+
+#include "server.h"
+
+class ServerPool {
+public:
+    void load_from(const std::string& path);
+
+    auto begin() { return pool.begin(); }
+    auto end() { return pool.end();}
+    auto begin() const { return pool.begin(); }
+    auto end() const { return pool.end(); }
+
+    size_t size() { return pool.size(); }
+
+    Server& operator[] (size_t i) { return pool[i]; }
+
+private:
+    std::vector<Server> pool;
+};

@@ -1,5 +1,6 @@
 #include "icmp_ping.h"
 #include "utils.h"
+#include "server_pool.h"
 
 //* sudo ./exe hostname count
 // todo add flags
@@ -15,9 +16,10 @@ int main(int argc, char* argv[]) {
     }
 
     const std::string servers_path = "data/servers.json";
-    std::vector<Server> servers = load_servers(servers_path);
-    
-    for (Server& s : servers) {
+    ServerPool pool;
+    pool.load_from(servers_path);
+
+    for (Server& s : pool) {
         // ! Do you really need to create a new icmp object for each ping?
         // todo Nonblocking I/O
         ICMPPing icmp;
@@ -27,14 +29,14 @@ int main(int argc, char* argv[]) {
         icmp.cleanup();
     }
 
-    sort(servers.begin(), servers.end());
+    sort(pool.begin(), pool.end());
 
-    for (size_t i = 0; i < servers.size(); i++) {
+    for (size_t i = 0; i < pool.size(); i++) {
         std::cout <<
             std::setw(4) << std::left << i << " | " <<
-            std::setw(100) << std::left << servers[i].hostname << 
-            std::setw(20) << std::left << servers[i].ip_str << " | score: " <<
-            std::setw(10) << std::left << servers[i].score <<
+            std::setw(100) << std::left << pool[i].hostname << 
+            std::setw(20) << std::left << pool[i].ip_str << " | score: " <<
+            std::setw(10) << std::left << pool[i].score <<
             '\n';
     }
 
