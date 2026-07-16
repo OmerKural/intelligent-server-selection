@@ -143,6 +143,7 @@ void ICMPPing::ping(Server& server, size_t count) {
 
     std::vector<int> rtts(count, -1); // -1 for lost packet
 
+    // todo IMPROVEMENT use non-blocking I/O
     for (size_t i = 0; i < count; i++) {
         int bytes_sent = send(server);
         PingResult result = receive();

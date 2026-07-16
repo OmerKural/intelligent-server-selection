@@ -51,7 +51,6 @@ private:
 
     void resolve_hostname(Server& server);
 
-    // todo IMPROVEMENT use non-blocking I/O
     int send(Server& server);
     PingResult receive();
 };
