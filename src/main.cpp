@@ -5,33 +5,40 @@
 //* sudo ./exe hostname count
 // todo add flags
 int main(int argc, char* argv[]) {
-    if (argc != 3) {
-        throw std::runtime_error("Usage: sudo ./path <hostname> <count>");
-    }
+    // if (argc != 3) {
+    //     throw std::runtime_error("Usage: sudo ./path <hostname> <count>");
+    // }
 
-    int c = std::stoi(argv[2]);
+    // int c = std::stoi(argv[2]);
 
-    if (c <= 0) {
-        throw std::runtime_error("<count> must be greater than zero.");
-    }
+    // if (c <= 0) {
+    //     throw std::runtime_error("<count> must be greater than zero.");
+    // }
 
-    const std::string servers_path = "data/servers.json";
-    ServerPool pool;
-    pool.load_from(servers_path);
+    // const std::string servers_path = "data/servers.json";
+    // ServerPool pool;
+    // pool.load_from(servers_path);
 
-    for (Server& s : pool) {
-        // ! Do you really need to create a new icmp object for each ping?
-        // todo Nonblocking I/O
-        ICMPPing icmp;
-        icmp.init();
-        icmp.ping(s, 10);
-        s.save_record();
-        icmp.cleanup();
-    }
+    Server s;
+    s.hostname = "google.com";
 
-    pool.rank();
+    ICMPPing icmp;
+    icmp.init();
+    icmp.ping(s, 10);
 
-    pool.pretty_print();
+    // for (Server& s : pool) {
+    //     ! Do you really need to create a new icmp object for each ping?
+    //     todo Nonblocking I/O
+    //     ICMPPing icmp;
+    //     icmp.init();
+    //     icmp.ping(s, 10);
+    //     s.save_record();
+    //     icmp.cleanup();
+    // }
+
+    // pool.rank();
+
+    // pool.pretty_print();
 
     return 0;
 }

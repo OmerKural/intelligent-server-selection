@@ -2,6 +2,8 @@
 #include <cstring>
 #include <assert.h>
 #include <vector>
+#include <poll.h>
+#include <algorithm>
 
 #include "icmp_ping.h"
 
@@ -21,35 +23,24 @@ uint16_t ICMPPing::calculate_checksum(void* data, int len) {
     return static_cast<uint16_t>(~sum);
 }
 
-void ICMPPing::increment_seq() {
-    sequence++;
-    hdr.un.echo.sequence = htons(sequence);
-    hdr.checksum = 0;
-    hdr.checksum = calculate_checksum(&hdr, sizeof(hdr));
-}
-
 void ICMPPing::init_socket() {
-    raw_socket = socket(AF_INET, SOCK_RAW, IPPROTO_ICMP);
+    raw_socket = socket(AF_INET, SOCK_RAW | SOCK_NONBLOCK, IPPROTO_ICMP);
     if (raw_socket == -1) {
         throw std::runtime_error(std::string("socket() failed: ") + std::strerror(errno));
     }
-
-    timeval timeout{ .tv_sec = 1, .tv_usec = 0 };
-    int ret = setsockopt(raw_socket, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
-    if (ret == -1) {
-        throw std::runtime_error(std::string("setsockopt() failed: ") + strerror(errno));
-    }
 }
 
-void ICMPPing::init_hdr() {
-    sequence = 1;
+icmphdr ICMPPing::build_hdr(uint16_t seq) {
+    icmphdr hdr{};
 
     hdr.type = ICMP_ECHO;
     hdr.code = 0;
     hdr.un.echo.id = htons(id);
-    hdr.un.echo.sequence = htons(sequence);
+    hdr.un.echo.sequence = htons(seq);
     hdr.checksum = 0;
     hdr.checksum = calculate_checksum(&hdr, sizeof(hdr));
+
+    return hdr;
 }
 
 void ICMPPing::resolve_hostname(Server& server) {
@@ -67,69 +58,11 @@ void ICMPPing::resolve_hostname(Server& server) {
     server.ip_str = ip_str_buffer;
 }
 
-int ICMPPing::send(Server& server) {
-    send_time = std::chrono::steady_clock::now();
-
+void ICMPPing::send(Server& server, const icmphdr& hdr) {
     int bytes_sent = sendto(raw_socket, &hdr, sizeof(hdr), 0, server.ipinfo->ai_addr, server.ipinfo->ai_addrlen);
     if (bytes_sent == -1) {
         throw std::runtime_error(std::string("sendto() failed: ") + strerror(errno));
     }
-
-    return bytes_sent;
-}
-
-// ? maybe fragment this
-ICMPPing::PingResult ICMPPing::receive() {
-    char packet_buffer[1024]; // ip header
-    sockaddr server_addr{};
-    socklen_t server_addr_len = sizeof(server_addr);
-
-    ssize_t bytes_received = 0;
-
-    // while loops runs until timeout
-    while (true) {
-        bytes_received = recvfrom(raw_socket, packet_buffer, sizeof(packet_buffer), 0, &server_addr, &server_addr_len);
-
-        if (bytes_received == -1) {
-            if (errno == EWOULDBLOCK || errno == EAGAIN) {
-                break;
-            }
-            throw std::runtime_error(std::string("recvfrom() failed: ") + strerror(errno));
-        }
-
-        if (bytes_received < sizeof(ip)) continue;
-
-        ip* rcv_ip_hdr = reinterpret_cast<ip*>(packet_buffer);
-        unsigned int offset = rcv_ip_hdr->ip_hl * 4;
-
-        if (bytes_received < offset + sizeof(icmphdr)) continue;
-
-        icmphdr* rcv_icmp_hdr = reinterpret_cast<icmphdr*>(packet_buffer + offset);
-
-        if (ntohs(rcv_icmp_hdr->un.echo.id) == id &&
-            ntohs(rcv_icmp_hdr->un.echo.sequence) == sequence &&
-            rcv_icmp_hdr->type == ICMP_ECHOREPLY
-            ) {
-            recv_time = std::chrono::steady_clock::now();
-            int rtt_us = std::chrono::duration_cast<std::chrono::microseconds>(recv_time - send_time).count();
-
-            PingResult success{
-                .status = PingStatus::Success,
-                .bytes_received = bytes_received,
-                .ttl = rcv_ip_hdr->ip_ttl,
-                .rtt_us = rtt_us,
-            };
-
-            return success;
-        }
-    }
-
-    return PingResult{
-        .status = PingStatus::Timeout,
-        .bytes_received = -1,
-        .ttl = -1,
-        .rtt_us = -1
-    };
 }
 
 ICMPPing::ICMPPing() :
@@ -138,7 +71,6 @@ ICMPPing::ICMPPing() :
 
 void ICMPPing::init() {
     this->init_socket();
-    this->init_hdr();
 }
 
 void ICMPPing::ping(Server& server, size_t count) {
@@ -148,22 +80,120 @@ void ICMPPing::ping(Server& server, size_t count) {
 
     std::vector<int> rtts(count, -1); // -1 for lost packet
 
-    // todo IMPROVEMENT use non-blocking I/O
-    for (size_t i = 0; i < count; i++) {
-        int bytes_sent = send(server);
-        PingResult result = receive();
+    struct PendingPing {
+        int seq;
+        std::chrono::steady_clock::time_point send_time;
+        std::chrono::steady_clock::time_point timeout;
+    };
 
-        rtts[sequence - 1] = result.rtt_us;
+    using namespace std::chrono;
 
-        float rtt_ms = static_cast<float>(result.rtt_us) / 1000.;
-
-        if (result.status == PingStatus::Success) {
-            printf("%zu bytes from %s: icmp_seq=%u ttl=%u time=%.2f ms\n",
-                result.bytes_received, server.ip_str.c_str(), sequence, result.ttl, rtt_ms
-            );
+    std::vector<PendingPing> pending;
+    steady_clock::duration interval = milliseconds(30);
+    steady_clock::time_point next_send_time = steady_clock::now();
+    int seq = 0;
+    while (seq < count || !pending.empty()) {
+        // send next ping
+        steady_clock::time_point now = steady_clock::now();
+        if (seq < count && now >= next_send_time) {
+            icmphdr hdr = build_hdr(seq);
+            send(server, hdr);
+            PendingPing p{
+                .seq = seq,
+                .send_time = now,
+                .timeout = now + interval
+            };
+            pending.push_back(p);
+            seq++;
+            next_send_time = now + interval;
         }
 
-        increment_seq();
+        // calculate timeout
+        steady_clock::time_point wake_at = next_send_time;
+        if (!pending.empty()) {
+            steady_clock::time_point earliest_timeout = pending.front().timeout;
+            wake_at = min(wake_at, earliest_timeout);
+        }
+
+        steady_clock::duration poll_timeout = wake_at - now;
+        int poll_timeout_ms = duration_cast<milliseconds>(poll_timeout).count();
+        if (poll_timeout_ms < 0) {
+            poll_timeout_ms = 0;
+        }
+
+        // poll
+        pollfd pfd{
+            .fd = raw_socket,
+            .events = POLLIN
+        };
+
+        int ret_poll = poll(&pfd, 1, poll_timeout_ms);
+
+        if (ret_poll == -1) {
+            if (errno == EINTR) continue;
+            throw std::runtime_error(std::string("poll() failed: ") + std::strerror(errno));
+        }
+        else if (ret_poll > 0 && (pfd.revents & POLLIN)) {
+            // receive
+            // while loops runs until socket buffer is empty
+            while (true) {
+                char packet_buffer[1024]; // ip header
+                sockaddr server_addr{};
+                socklen_t server_addr_len = sizeof(server_addr);
+
+                ssize_t received = recvfrom(
+                    raw_socket,
+                    packet_buffer,
+                    sizeof(packet_buffer),
+                    0,
+                    &server_addr,
+                    &server_addr_len
+                );
+
+                steady_clock::time_point receive_time = steady_clock::now();
+
+                if (received == -1) {
+                    if (errno == EWOULDBLOCK || errno == EAGAIN) {
+                        break;
+                    }
+                    throw std::runtime_error(std::string("recvfrom() failed: ") + strerror(errno));
+                }
+
+                if (received < sizeof(ip)) continue;
+
+                ip* rcv_ip_hdr = reinterpret_cast<ip*>(packet_buffer);
+                unsigned int offset = rcv_ip_hdr->ip_hl * 4;
+
+                if (received < offset + sizeof(icmphdr)) continue;
+
+                icmphdr* rcv_icmp_hdr = reinterpret_cast<icmphdr*>(packet_buffer + offset);
+
+                if (ntohs(rcv_icmp_hdr->un.echo.id) == id && rcv_icmp_hdr->type == ICMP_ECHOREPLY) {
+                    uint16_t received_seq = ntohs(rcv_icmp_hdr->un.echo.sequence);
+                    auto found = std::find_if(pending.begin(), pending.end(),
+                        [received_seq](const PendingPing& p) {
+                            return received_seq == p.seq;
+                        }
+                    );
+
+                    if (found != pending.end()) {
+                        rtts[received_seq] = duration_cast<microseconds>(receive_time - found->send_time).count();
+                        pending.erase(found);
+                        printf("%zu bytes from %s: icmp_seq=%u ttl=tbd time=%.2f ms\n",
+                            received, server.ip_str.c_str(), received_seq, /*result.ttl,*/ rtts[received_seq]/1000.f
+                        );
+                    }
+                }
+            }
+        }
+        else if (ret_poll == 0) {
+            steady_clock::time_point now = steady_clock::now();
+
+            while (!pending.empty() && pending.front().timeout <= now) {
+                rtts[pending.front().seq] = -1;
+                pending.erase(pending.begin());
+            }
+        }
     }
 
     for (size_t i = 0; i < count; i++) {

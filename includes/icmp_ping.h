@@ -16,18 +16,6 @@ class ICMPPing {
 public:
     ICMPPing();
 
-    enum class PingStatus {
-        Success,
-        Timeout
-    };
-
-    struct PingResult {
-        PingStatus status;
-        ssize_t bytes_received;
-        int ttl;
-        int rtt_us;
-    };
-
     void init();
     void ping(Server& server, size_t count);
     void cleanup();
@@ -36,20 +24,13 @@ private:
     int raw_socket;
 
     const uint16_t id;
-    uint16_t sequence;
-    icmphdr hdr;
-
-    std::chrono::steady_clock::time_point send_time;
-    std::chrono::steady_clock::time_point recv_time;
 
     uint16_t calculate_checksum(void* data, int len);
-    void increment_seq();
 
     void init_socket();
-    void init_hdr();
+    icmphdr build_hdr(uint16_t seq);
 
     void resolve_hostname(Server& server);
 
-    int send(Server& server);
-    PingResult receive();
+    void send(Server& server, const icmphdr& hdr);
 };
