@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <fstream>
+#include <arpa/inet.h>
 
 /*
  Server Score =
@@ -27,7 +28,27 @@ float Server::calculate_score(json& data) {
     return score;
 }
 
+void Server::resolve_hostname() {
+    addrinfo hints{ .ai_family = AF_INET }; // * IPV4 but may also get IPV6... Must fix
+
+    // NOTE: ICMP packets don't need ports, hence the nullptr.
+    int res = getaddrinfo(hostname.c_str(), nullptr, &hints, &ipinfo);
+    if (res != 0) {
+        throw std::runtime_error(std::string("getaddrinfo() failed: ") + gai_strerror(res));
+    }
+
+    sockaddr_in* ipv4 = reinterpret_cast<sockaddr_in*>(ipinfo->ai_addr);
+    char ip_str_buffer[INET_ADDRSTRLEN];
+    inet_ntop(AF_INET, &ipv4->sin_addr, ip_str_buffer, sizeof(ip_str_buffer));
+    ip_str = ip_str_buffer;
+}
+
 Server::Server() : record(ServerRecord{}), score(-1) {}
+Server::Server(std::string hostname) {
+    this->hostname = hostname;
+    resolve_hostname();
+}
+
 
 /*
 "server_hostname" :{

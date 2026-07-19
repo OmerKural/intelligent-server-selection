@@ -9,28 +9,41 @@
 #include <iostream>
 #include <cstdio>
 #include <chrono>
+#include <cerrno>
+#include <cstring>
+#include <vector>
+#include <poll.h>
+#include <algorithm>
 
 #include "server.h"
+#include "icmp_header.h"
+#include "icmp_socket.h"
+#include "pending_ping.h"
+
+using namespace std::chrono;
+
+#define INTERVAL 30 // ms
 
 class ICMPPing {
 public:
-    ICMPPing();
-
-    void init();
     void ping(Server& server, size_t count);
-    void cleanup();
+
+    ICMPPing(ICMPSocket& raw_sock);
 
 private:
-    int raw_socket;
+    const steady_clock::duration interval = milliseconds(INTERVAL);
 
-    const uint16_t id;
+    std::vector<PendingPing> pending;
+    std::vector<int> rtts;
 
-    uint16_t calculate_checksum(void* data, int len);
+    steady_clock::time_point next_send_time;
 
-    void init_socket();
-    icmphdr build_hdr(uint16_t seq);
+    ICMPSocket* sock;
 
-    void resolve_hostname(Server& server);
-
-    void send(Server& server, const icmphdr& hdr);
+    void reset(size_t count);
+    void send_next(Server& server, uint16_t& seq, size_t count);
+    int  calc_timeout();
+    void receive_replies(Server& server);
+    void expire_timeouts();
+    void report(Server& server, size_t count);
 };

@@ -22,6 +22,7 @@ public:
     float score;
 
     Server();
+    Server(std::string hostname);
 
     bool is_unreachable() { return !record.is_reachable; }
 
@@ -30,6 +31,7 @@ public:
 
     bool operator<(const Server& s) { return score < s.score; }
 
+    void resolve_hostname();
 private:
-    float calculate_score(json &data);
+    float calculate_score(json& data);
 };

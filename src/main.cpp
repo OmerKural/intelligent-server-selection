@@ -19,11 +19,11 @@ int main(int argc, char* argv[]) {
     // ServerPool pool;
     // pool.load_from(servers_path);
 
-    Server s;
-    s.hostname = "google.com";
+    ICMPSocket sock;
+    sock.init();
+    ICMPPing icmp(sock);
 
-    ICMPPing icmp;
-    icmp.init();
+    Server s("google.com");
     icmp.ping(s, 10);
 
     // for (Server& s : pool) {

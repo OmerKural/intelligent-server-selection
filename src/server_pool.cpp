@@ -24,6 +24,8 @@ void ServerPool::load_from(const std::string& path) {
             printf("No port found in host address %s\n", s.hostname.c_str());
         }
 
+        s.resolve_hostname();
+
         pool.push_back(s);
     }
 }

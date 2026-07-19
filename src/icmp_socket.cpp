@@ -1,0 +1,63 @@
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <cstring>
+#include <string>
+#include <stdexcept>
+#include <unistd.h>
+
+#include "icmp_socket.h"
+
+ICMPSocket::ICMPSocket() : raw_socket(-1) {}
+
+void ICMPSocket::init() {
+    raw_socket = socket(AF_INET, SOCK_RAW | SOCK_NONBLOCK, IPPROTO_ICMP);
+    if (raw_socket == -1) {
+        throw std::runtime_error(std::string("socket() failed: ") + std::strerror(errno));
+    }
+}
+
+void ICMPSocket::cleanup() {
+    if (raw_socket != -1) {
+        close(raw_socket);
+    }
+}
+
+void ICMPSocket::send(Server& server, const icmphdr& hdr) {
+    int bytes_sent = sendto(raw_socket, &hdr, sizeof(hdr), 0, server.ipinfo->ai_addr, server.ipinfo->ai_addrlen);
+    if (bytes_sent == -1) {
+        throw std::runtime_error(std::string("sendto() failed: ") + strerror(errno));
+    }
+}
+
+int ICMPSocket::receive(icmphdr& rcv_icmphdr) {
+    char packet_buffer[1024]; // ip header
+    sockaddr server_addr{};
+    socklen_t server_addr_len = sizeof(server_addr);
+
+    ssize_t received = recvfrom(
+        raw_socket,
+        packet_buffer,
+        sizeof(packet_buffer),
+        0,
+        &server_addr,
+        &server_addr_len
+    );
+
+    if (received == -1) {
+        if (errno == EWOULDBLOCK || errno == EAGAIN) {
+            return -1;
+        }
+        throw std::runtime_error(std::string("recvfrom() failed: ") + strerror(errno));
+    }
+
+    if (received < sizeof(ip)) return 0;
+
+    ip* rcv_ip_hdr = reinterpret_cast<ip*>(packet_buffer);
+    unsigned int offset = rcv_ip_hdr->ip_hl * 4;
+
+    if (received < offset + sizeof(icmphdr)) return 0;
+
+    rcv_icmphdr = *reinterpret_cast<icmphdr*>(packet_buffer + offset);
+
+    return received;
+}
