@@ -13,15 +13,15 @@
  + (0.15 × Historical Performance Score)
  ! what about loss?
 */
-float Server::calculate_score(json& data) {
+double Server::calculate_score(json& data) {
     if (!data["is_reachable"]) {
-        return -1.f;
+        return -1;
     }
 
-    float avg_rtt = data.value("avg_rtt", 0.f);
-    float avg_jitter = data.value("avg_jitter", 0.f);
+    double avg_rtt = data.value("avg_rtt", 0);
+    double avg_jitter = data.value("avg_jitter", 0);
 
-    float score =
+    double score =
         0.6 * avg_rtt +
         0.4 * avg_jitter
         ;
@@ -74,15 +74,22 @@ void Server::save_record() {
         server_history = json::object();
     }
 
-    float count = server_history.value("count", 0.f);
-    float avg_rtt = server_history.value("avg_rtt", 0.f);
-    float avg_jitter = server_history.value("avg_jitter", 0.f);
-    float avg_loss = server_history.value("avg_loss", 0.f);
+    unsigned int count = server_history.value("count", 0);
+    double avg_rtt = server_history.value("avg_rtt", 0.0);
+    double avg_jitter = server_history.value("avg_jitter", 0.0);
+    double avg_loss = server_history.value("avg_loss", 0.0);
 
-    server_history["count"] = count + 1.f;
-    server_history["avg_rtt"] = (avg_rtt * count + record.avg_rtt_ms) / (count + 1.f);
-    server_history["avg_jitter"] = (avg_jitter * count + record.jitter_ms) / (count + 1.f);
-    server_history["avg_loss"] = (avg_loss * count + record.loss_percentage) / (count + 1.f);
+    if (record.is_reachable) {
+        avg_rtt = (avg_rtt * count + record.avg_rtt_ms) / (count + 1);
+        avg_jitter = (avg_jitter * count + record.jitter_ms) / (count + 1);
+        avg_loss = (avg_loss * count + record.loss_percentage) / (count + 1);
+        count += 1;
+    }
+
+    server_history["count"] = count;
+    server_history["avg_rtt"] = avg_rtt;
+    server_history["avg_jitter"] = avg_jitter;
+    server_history["avg_loss"] = avg_loss;
     server_history["is_reachable"] = record.is_reachable;
 
     score = calculate_score(server_history);

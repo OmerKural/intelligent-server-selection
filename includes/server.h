@@ -19,7 +19,7 @@ public:
 
     ServerRecord record;
 
-    float score;
+    double score;
 
     Server();
     Server(std::string hostname);
@@ -32,5 +32,5 @@ public:
 
     void resolve_hostname();
 private:
-    float calculate_score(json& data);
+    double calculate_score(json& data);
 };

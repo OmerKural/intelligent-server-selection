@@ -6,15 +6,15 @@
 
 class ServerRecord {
 public:
-    int sent;
-    int received;
+    int sent = 0;
+    int received = 0;
 
-    float min_rtt_ms, max_rtt_ms, avg_rtt_ms;
-    float total_rtt_ms;
-    float jitter_ms;
-    float loss_percentage;
+    float min_rtt_ms = 0.f, max_rtt_ms = 0.f, avg_rtt_ms = 0.f;
+    float total_rtt_ms = 0.f;
+    float jitter_ms = 0.f;
+    float loss_percentage = 0.f;
 
-    bool is_reachable;
+    bool is_reachable = false;
 
     ServerRecord();
 
