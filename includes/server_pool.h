@@ -8,9 +8,8 @@
 class ServerPool {
 public:
     void load_from(const std::string& path);
-
-    void pretty_print();
-
+    void load_history();
+    
     auto begin() { return pool.begin(); }
     auto end() { return pool.end();}
     auto begin() const { return pool.begin(); }

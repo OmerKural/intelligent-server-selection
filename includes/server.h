@@ -31,6 +31,7 @@ public:
     bool operator<(const Server& s) { return score < s.score; }
 
     void resolve_hostname();
+
 private:
     double calculate_score(json& data);
 };

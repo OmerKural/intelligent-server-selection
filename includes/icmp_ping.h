@@ -18,7 +18,6 @@
 #include "server.h"
 #include "icmp_header.h"
 #include "icmp_socket.h"
-#include "pending_ping.h"
 #include "ping_result.h"
 
 using namespace std::chrono;
@@ -33,6 +32,12 @@ public:
 
 private:
     const steady_clock::duration interval = milliseconds(INTERVAL);
+
+    struct PendingPing{
+        int seq;
+        steady_clock::time_point send_time;
+        steady_clock::time_point timeout;
+    };
 
     std::vector<PendingPing> pending;
     std::vector<PingResult> results;

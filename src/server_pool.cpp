@@ -30,32 +30,10 @@ void ServerPool::load_from(const std::string& path) {
     }
 }
 
-void ServerPool::pretty_print() {
-    std::vector<Server> unreachable;
-
-    for (size_t i = 0, j = 0; i < pool.size(); i++) {
-        if (pool[i].is_unreachable()) {
-            unreachable.push_back(pool[i]);
-        }
-        else {
-            std::cout <<
-                std::setw(4) << std::left << j++ << " | " <<
-                std::setw(100) << std::left << pool[i].hostname <<
-                std::setw(20) << std::left << pool[i].ip_str << " | score: " <<
-                std::setw(10) << std::left << pool[i].score <<
-                '\n';
-        }
+void ServerPool::load_history() {
+    json data = parse_json("data/server_history.json");
+    for (Server& s : pool) {
+        s.record.is_reachable = data.at(s.ip_str.c_str()).value("is_reachable", false);
+        s.score = data.at(s.ip_str.c_str()).value("score", -1);
     }
-
-    std::cout << "--------------------------------------------------\n";
-
-    for (size_t i = 0; i < unreachable.size(); i++) {
-        std::cout <<
-            std::setw(4) << std::left << i << " | " <<
-            std::setw(100) << std::left << pool[i].hostname <<
-            std::setw(20) << std::left << pool[i].ip_str << " | score: " <<
-            std::setw(10) << std::left << pool[i].score <<
-            '\n';
-    }
-
 }

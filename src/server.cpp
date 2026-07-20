@@ -49,7 +49,6 @@ Server::Server(std::string hostname) {
     resolve_hostname();
 }
 
-
 /*
 "server_hostname" :{
     count,
