@@ -6,10 +6,12 @@
 #include "ping_result.h"
 #include "printer.h"
 
-void test_servers(ServerPool &pool) {
+void test_servers(ServerPool& pool, unsigned int interval) {
     ICMPSocket sock;
     sock.init();
     ICMPPing icmp(sock);
+
+    icmp.set_interval(interval);
 
     for (Server& s : pool) {
         auto r = icmp.ping(s, 10);
@@ -26,27 +28,46 @@ void rank_servers(ServerPool& pool) {
     printer::print_ranking(pool);
 }
 
-//* sudo ./exe
-// todo add flags
 int main(int argc, char* argv[]) {
     const std::string servers_path = "data/servers.json";
     ServerPool pool;
     pool.load_from(servers_path);
     pool.load_history();
 
+    int ping_interval_ms = 500;
     int opt;
 
-    while ((opt = getopt(argc, argv, "tr")) != -1) {
+    bool do_test = false;
+    bool do_rank = false;
+
+    while ((opt = getopt(argc, argv, "tri:")) != -1) {
         switch (opt) {
         case 't':
-            test_servers(pool);
+            do_test = true;
             break;
         case 'r':
-            rank_servers(pool);
+            do_rank = true;
             break;
-        default:
-            exit(-1);
+        case 'i':
+        {
+            double value = std::stod(optarg);
+            if (value < 0.05) {
+                throw std::runtime_error("Interval can be set to minimum 0.05 s.");
+            }
+            ping_interval_ms = value * 1000;
+            break;
         }
+        default:
+            exit(EXIT_FAILURE);
+        }
+    }
+
+    if (do_test) {
+        test_servers(pool, ping_interval_ms);
+    }
+
+    if (do_rank) {
+        rank_servers(pool);
     }
 
     return 0;

@@ -47,7 +47,7 @@ double ServerRecord::calculate_total_rtt(const std::vector<PingResult>& valid) {
     return std::accumulate(
         valid.begin(), valid.end(),
         0.0,
-        [](int total, const PingResult& pr) { return total + pr.rtt_us; }
+        [](double total, const PingResult& pr) { return total + pr.rtt_us; }
     ) / 1000.0;
 }
 

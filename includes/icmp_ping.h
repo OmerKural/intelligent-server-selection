@@ -22,16 +22,16 @@
 
 using namespace std::chrono;
 
-#define INTERVAL 500 // ms
-
 class ICMPPing {
 public:
+    void set_interval(unsigned int value) { interval = milliseconds(value); }
+
     std::vector<PingResult> ping(Server& server, size_t count);
 
     ICMPPing(ICMPSocket& raw_sock);
 
 private:
-    const steady_clock::duration interval = milliseconds(INTERVAL);
+    steady_clock::duration interval = milliseconds(500);
 
     struct PendingPing{
         int seq;
