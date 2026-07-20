@@ -7,63 +7,80 @@
 
 ServerRecord::ServerRecord() {}
 
-// * RFC 4689 : "...jitter should be measured independently of packet loss.""
+// * RFC 4689 : "...jitter should be measured independently of packet loss."
 // Average jitter is defined as the average value of the jitter of consecutive packet pairs.
-float ServerRecord::calculate_jitter(std::vector<PingResult>& results) {
-    std::vector<int> clean_rtts_ms(received);
-    for (size_t i = 0, j = 0; i < sent; i++) {
-        if (results[i].is_received) {
-            clean_rtts_ms[j++] = results[i].rtt_us / 1000.f;
-        }
-    }
+float ServerRecord::calculate_jitter(const std::vector<PingResult>& valid) {
+    int received = get_total_received();
 
     float res = 0;
     for (size_t i = 1; i < received; i++) {
-        res += std::abs(clean_rtts_ms[i] - clean_rtts_ms[i - 1]);
+        res += std::abs(valid[i].rtt_us - valid[i - 1].rtt_us);
     }
     res /= (received - 1);
-
+    res /= 1000.0;
+    
     return res;
 }
 
-bool ServerRecord::calculate(std::vector<PingResult>& results) {
-    sent = results.size();
-    int lost = std::count_if(
-        results.begin(), results.end(),
-        [](PingResult& pr) { return pr.is_received == false; }
+int ServerRecord::calculate_loss(const std::vector<PingResult>& valid) {
+    return std::count_if(
+        valid.begin(), valid.end(),
+        [](const PingResult& pr) { return pr.is_received == false; }
     );
-    received = sent - lost;
+}
+
+std::pair<double, double> ServerRecord::calculate_minmax_rtt(const std::vector<PingResult>& valid) {
+    auto [min_it, max_it] = std::minmax_element(
+        valid.begin(), valid.end(),
+        [](const PingResult& a, const PingResult& b) {
+            return a.rtt_us < b.rtt_us;
+        }
+    );
+
+    return std::make_pair(
+        min_it->rtt_us / 1000.0,
+        max_it->rtt_us / 1000.0
+    );
+}
+
+double ServerRecord::calculate_total_rtt(const std::vector<PingResult>& valid) {
+    return std::accumulate(
+        valid.begin(), valid.end(),
+        0.0,
+        [](int total, const PingResult& pr) { return total + pr.rtt_us; }
+    ) / 1000.0;
+}
+
+bool ServerRecord::calculate(const std::vector<PingResult>& results) {
+    sent = results.size();
+    loss = calculate_loss(results);
+
+    int received = get_total_received();
 
     if (received == 0) {
-        loss_percentage = 100.f;
+        loss_percentage = 100;
         is_reachable = false;
         return false;
     }
 
-    min_rtt_ms = __INT_MAX__;
-    for (size_t i = 0; i < sent; i++) {
-        if (results[i].is_received) {
-            float rtti_ms = results[i].rtt_us / 1000.f;
-            min_rtt_ms = std::min(min_rtt_ms, rtti_ms);
+    std::vector<PingResult> valid;
+    for (const PingResult& r : results) {
+        if (r.is_received) {
+            valid.push_back(r);
         }
     }
 
-    max_rtt_ms = std::max_element(
-        results.begin(), results.end(),
-        [](PingResult& r1, PingResult& r2) { return r1.rtt_us < r2.rtt_us; }
-    )->rtt_us / 1000.f;
+    auto minmax = calculate_minmax_rtt(valid);
+    min_rtt_ms = minmax.first;
+    max_rtt_ms = minmax.second;
 
-    jitter_ms = calculate_jitter(results);
+    jitter_ms = calculate_jitter(valid);
 
-    total_rtt_ms = std::accumulate(
-        results.begin(), results.end(),
-        0.0f,
-        [](int total, PingResult& pr) { return total + pr.rtt_us; }
-    ) / 1000.f;
+    total_rtt_ms = calculate_total_rtt(valid);
 
     avg_rtt_ms = total_rtt_ms / received;
 
-    loss_percentage = 100.f * lost / sent;
+    loss_percentage = 100.f * loss / sent;
 
     is_reachable = true;
 

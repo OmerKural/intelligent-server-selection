@@ -7,18 +7,23 @@
 class ServerRecord {
 public:
     int sent = 0;
-    int received = 0;
+    int loss = 0;
 
-    float min_rtt_ms = 0.f, max_rtt_ms = 0.f, avg_rtt_ms = 0.f;
-    float total_rtt_ms = 0.f;
-    float jitter_ms = 0.f;
-    float loss_percentage = 0.f;
+    double min_rtt_ms = 0, max_rtt_ms = 0, avg_rtt_ms = 0;
+    double total_rtt_ms = 0;
+    double jitter_ms = 0;
+    double loss_percentage = 0;
 
     bool is_reachable = false;
 
     ServerRecord();
 
-    bool calculate(std::vector<PingResult>& results);
+    bool calculate(const std::vector<PingResult>& results);
+
+    int get_total_received() { return (sent - loss); };
 private:
-    float calculate_jitter(std::vector<PingResult>& results);
+    float calculate_jitter(const std::vector<PingResult>& valid);
+    int calculate_loss(const std::vector<PingResult>& valid);
+    std::pair<double, double> calculate_minmax_rtt(const std::vector<PingResult>& valid);
+    double calculate_total_rtt(const std::vector<PingResult>& valid);
 };
