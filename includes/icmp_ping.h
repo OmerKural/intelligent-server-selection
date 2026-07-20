@@ -19,14 +19,15 @@
 #include "icmp_header.h"
 #include "icmp_socket.h"
 #include "pending_ping.h"
+#include "ping_result.h"
 
 using namespace std::chrono;
 
-#define INTERVAL 30 // ms
+#define INTERVAL 500 // ms
 
 class ICMPPing {
 public:
-    void ping(Server& server, size_t count);
+    std::vector<PingResult> ping(Server& server, size_t count);
 
     ICMPPing(ICMPSocket& raw_sock);
 
@@ -34,7 +35,7 @@ private:
     const steady_clock::duration interval = milliseconds(INTERVAL);
 
     std::vector<PendingPing> pending;
-    std::vector<int> rtts;
+    std::vector<PingResult> results;
 
     steady_clock::time_point next_send_time;
 
@@ -45,5 +46,4 @@ private:
     int  calc_timeout();
     void receive_replies(Server& server);
     void expire_timeouts();
-    void report(Server& server, size_t count);
 };

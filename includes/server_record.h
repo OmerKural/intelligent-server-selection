@@ -2,6 +2,8 @@
 
 #include <vector>
 
+#include "ping_result.h"
+
 class ServerRecord {
 public:
     int sent;
@@ -16,7 +18,7 @@ public:
 
     ServerRecord();
 
-    int calculate(std::vector<int>& rtts);
+    bool calculate(std::vector<PingResult>& results);
 private:
-    float calculate_jitter(std::vector<int>& rtts);
+    float calculate_jitter(std::vector<PingResult>& results);
 };

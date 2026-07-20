@@ -13,6 +13,7 @@ add_executable(intelligent-server-selection
     src/server_pool.cpp
     src/icmp_header.cpp
     src/icmp_socket.cpp
+    src/printer.cpp
 )
 
 target_include_directories(intelligent-server-selection PRIVATE includes)

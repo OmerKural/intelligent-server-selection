@@ -2,14 +2,12 @@
 
 ICMPPing::ICMPPing(ICMPSocket& raw_sock) {
     pending = std::vector<PendingPing>();
-
     next_send_time = steady_clock::now();
-
-    this->sock = &raw_sock;
+    sock = &raw_sock;
 }
 
 void ICMPPing::reset(size_t count) {
-    rtts = std::vector<int>(count, -1);
+    results = std::vector<PingResult>(count, PingResult());
 }
 
 int ICMPPing::calc_timeout() {
@@ -65,11 +63,11 @@ void ICMPPing::receive_replies(Server& server) {
             );
 
             if (found != pending.end()) {
-                rtts[received_seq] = duration_cast<microseconds>(receive_time - found->send_time).count();
+                results[received_seq].is_received = true;
+                results[received_seq].seq = received_seq;
+                results[received_seq].bytes = received;
+                results[received_seq].rtt_us = duration_cast<microseconds>(receive_time - found->send_time).count();
                 pending.erase(found);
-                printf("%zu bytes from %s: icmp_seq=%u ttl=tbd time=%.2f ms\n",
-                    received, server.ip_str.c_str(), received_seq, /*result.ttl,*/ rtts[received_seq] / 1000.f
-                );
             }
         }
     }
@@ -79,26 +77,13 @@ void ICMPPing::expire_timeouts() {
     steady_clock::time_point now = steady_clock::now();
 
     while (!pending.empty() && pending.front().timeout <= now) {
-        rtts[pending.front().seq] = -1;
+        results[pending.front().seq].is_received = false;
         pending.erase(pending.begin());
     }
 }
 
-void ICMPPing::report(Server& server, size_t count) {
-    for (size_t i = 0; i < count; i++) {
-        if (rtts[i] != -1) std::cout << '!';
-        else std::cout << '.';
-    }
-    std::cout << '\n';
-
-    int flag = server.record.calculate(rtts);
-    server.print_record(flag);
-}
-
-void ICMPPing::ping(Server& server, size_t count) {
+std::vector<PingResult> ICMPPing::ping(Server& server, size_t count) {
     reset(count);
-
-    printf("PING %s (%s)\n", server.hostname.c_str(), server.ip_str.c_str());
 
     uint16_t seq = 0;
     while (seq < count || !pending.empty()) {
@@ -120,7 +105,8 @@ void ICMPPing::ping(Server& server, size_t count) {
             expire_timeouts();
         }
     }
-
-    report(server, count);
+    
     freeaddrinfo(server.ipinfo);
+
+    return std::move(results);
 }

@@ -1,6 +1,8 @@
 #include "icmp_ping.h"
 #include "utils.h"
 #include "server_pool.h"
+#include "ping_result.h"
+#include "printer.h"
 
 //* sudo ./exe hostname count
 // todo add flags
@@ -15,30 +17,26 @@ int main(int argc, char* argv[]) {
     //     throw std::runtime_error("<count> must be greater than zero.");
     // }
 
-    // const std::string servers_path = "data/servers.json";
-    // ServerPool pool;
-    // pool.load_from(servers_path);
+    const std::string servers_path = "data/servers.json";
+    ServerPool pool;
+    pool.load_from(servers_path);
 
     ICMPSocket sock;
     sock.init();
-    ICMPPing icmp(sock);
+    
+    for (Server& s : pool) {
+        // !Do you really need to create a new icmp object for each ping ?
+        ICMPPing icmp(sock);
+        auto r = icmp.ping(s, 10);        
+        bool is_reachable = s.record.calculate(r);
+        printer::print_ping_results(s, r);
+        printer::print_record(is_reachable, s.record);
+        s.save_record();
+    }
 
-    Server s("google.com");
-    icmp.ping(s, 10);
+    pool.rank();
 
-    // for (Server& s : pool) {
-    //     ! Do you really need to create a new icmp object for each ping?
-    //     todo Nonblocking I/O
-    //     ICMPPing icmp;
-    //     icmp.init();
-    //     icmp.ping(s, 10);
-    //     s.save_record();
-    //     icmp.cleanup();
-    // }
-
-    // pool.rank();
-
-    // pool.pretty_print();
+    pool.pretty_print();
 
     return 0;
 }

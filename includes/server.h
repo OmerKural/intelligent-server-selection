@@ -27,7 +27,6 @@ public:
     bool is_unreachable() { return !record.is_reachable; }
 
     void save_record();
-    void print_record(int flag);
 
     bool operator<(const Server& s) { return score < s.score; }
 
