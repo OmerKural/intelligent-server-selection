@@ -1,0 +1,30 @@
+[
+  {
+    "id": 6613,
+    "url": "http://minispeedtest.thecable.net:8080/speedtest/upload.php",
+    "lat": 17.3,
+    "lon": -62.7333,
+    "name": "Basseterre",
+    "country": "Saint Kitts and Nevis",
+    "cc": "KN",
+    "sponsor": "The Cable",
+    "isp_id": 12583,
+    "host": "minispeedtest.thecable.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 14915,
+    "url": "http://speedtestskn.discoverflow.co:8080/speedtest/upload.php",
+    "lat": 17.3026,
+    "lon": -62.7177,
+    "name": "Basseterre",
+    "country": "Saint Kitts and Nevis",
+    "cc": "KN",
+    "sponsor": "Flow St. Kitts",
+    "isp_id": 137475,
+    "host": "speedtestskn.discoverflow.co.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  }
+]

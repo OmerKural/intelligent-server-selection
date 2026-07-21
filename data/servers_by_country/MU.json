@@ -1,0 +1,72 @@
+[
+  {
+    "id": 13766,
+    "url": "http://speedtest-asn-10g.emtelnet.com:8080/speedtest/upload.php",
+    "lat": -20.1034,
+    "lon": 57.5391,
+    "name": "Arsenal",
+    "country": "Mauritius",
+    "cc": "MU",
+    "sponsor": "Emtel Ltd",
+    "isp_id": 86238,
+    "host": "speedtest-asn-10g.emtelnet.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "Seven seas (open ocean)",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 22557,
+    "url": "http://speedtestfl.telecom.mu:8080/speedtest/upload.php",
+    "lat": -20.1644,
+    "lon": 57.5041,
+    "name": "Floreal",
+    "country": "Mauritius",
+    "cc": "MU",
+    "sponsor": "Mauritius Telecom Ltd",
+    "isp_id": 93075,
+    "host": "speedtestfl.telecom.mu.prod.hosts.ooklaserver.net:8080",
+    "continent": "Seven seas (open ocean)",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 22559,
+    "url": "http://speedtestrh.telecom.mu:8080/speedtest/upload.php",
+    "lat": -20.223,
+    "lon": 57.4684,
+    "name": "Rose Hill",
+    "country": "Mauritius",
+    "cc": "MU",
+    "sponsor": "Mauritius Telecom Ltd",
+    "isp_id": 93075,
+    "host": "speedtestrh.telecom.mu.prod.hosts.ooklaserver.net:8080",
+    "continent": "Seven seas (open ocean)",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 24020,
+    "url": "http://speedtest-bdr-10g.emtelnet.com:8080/speedtest/upload.php",
+    "lat": -20.2675,
+    "lon": 57.4797,
+    "name": "Quatre Bornes",
+    "country": "Mauritius",
+    "cc": "MU",
+    "sponsor": "Emtel Ltd",
+    "isp_id": 86238,
+    "host": "speedtest-bdr-10g.emtelnet.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "Seven seas (open ocean)",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 31511,
+    "url": "http://speedtest.telecom.mu:8080/speedtest/upload.php",
+    "lat": -20.1644,
+    "lon": 57.5041,
+    "name": "Port Louis",
+    "country": "Mauritius",
+    "cc": "MU",
+    "sponsor": "Mauritius Telecom Ltd",
+    "isp_id": 93075,
+    "host": "speedtest.telecom.mu.prod.hosts.ooklaserver.net:8080",
+    "continent": "Seven seas (open ocean)",
+    "subregion": "Eastern Africa"
+  }
+]

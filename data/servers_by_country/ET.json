@@ -1,0 +1,30 @@
+[
+  {
+    "id": 48973,
+    "url": "http://ookla.ethiotelecom.et:8080/speedtest/upload.php",
+    "lat": 8.9806,
+    "lon": 38.7578,
+    "name": "Addis Ababa",
+    "country": "Ethiopia",
+    "cc": "ET",
+    "sponsor": "Ethio Telecom",
+    "isp_id": 14613,
+    "host": "ookla.ethiotelecom.et.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 52005,
+    "url": "https://speed.websprix.com:8080/speedtest/upload.php",
+    "lat": 8.9806,
+    "lon": 38.7578,
+    "name": "Addis Ababa",
+    "country": "Ethiopia",
+    "cc": "ET",
+    "sponsor": "WebSprix",
+    "isp_id": 294364,
+    "host": "speed.websprix.com:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  }
+]

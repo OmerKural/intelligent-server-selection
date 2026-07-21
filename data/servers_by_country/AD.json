@@ -1,0 +1,16 @@
+[
+  {
+    "id": 2530,
+    "url": "http://ooklaspeedtest1.andorratelecom.ad:8080/speedtest/upload.php",
+    "lat": 42.5063,
+    "lon": 1.5218,
+    "name": "Andorra la Vella",
+    "country": "Andorra",
+    "cc": "AD",
+    "sponsor": "Andorra Telecom",
+    "isp_id": 3332,
+    "host": "ooklaspeedtest1.andorratelecom.ad.prod.hosts.ooklaserver.net:8080",
+    "continent": "Europe",
+    "subregion": "Southern Europe"
+  }
+]

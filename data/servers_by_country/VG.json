@@ -1,0 +1,44 @@
+[
+  {
+    "id": 7633,
+    "url": "http://speedtest.cctwireless.com:8080/speedtest/upload.php",
+    "lat": 18.4333,
+    "lon": -64.6167,
+    "name": "Road Town",
+    "country": "Virgin Islands",
+    "cc": "VG",
+    "sponsor": "CCTBVI",
+    "isp_id": 40372,
+    "host": "speedtest.cctwireless.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 17056,
+    "url": "http://speedtestbvi.discoverflow.co:8080/speedtest/upload.php",
+    "lat": 18.4333,
+    "lon": -64.6167,
+    "name": "Road Town",
+    "country": "British Virgin Islands",
+    "cc": "VG",
+    "sponsor": "FLOW BVI",
+    "isp_id": 137508,
+    "host": "speedtestbvi.discoverflow.co.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 44368,
+    "url": "http://speedtest.digicelbvi.com:8080/speedtest/upload.php",
+    "lat": 18.4333,
+    "lon": -64.6167,
+    "name": "Road Town",
+    "country": "British Virgin Islands",
+    "cc": "VG",
+    "sponsor": "Digicel BVI",
+    "isp_id": 162850,
+    "host": "speedtest.digicelbvi.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  }
+]

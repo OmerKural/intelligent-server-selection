@@ -1,0 +1,72 @@
+[
+  {
+    "id": 15448,
+    "url": "http://speedtest.mtnbusiness.ci:8080/speedtest/upload.php",
+    "lat": 5.3333,
+    "lon": -4.0333,
+    "name": "Abidjan",
+    "country": "Côte d'Ivoire",
+    "cc": "CI",
+    "sponsor": "MTN COTE D'IVOIRE",
+    "isp_id": 33217,
+    "host": "speedtest.mtnbusiness.ci.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 30328,
+    "url": "http://speedtest.abj.ci.canalbox.net:8080/speedtest/upload.php",
+    "lat": 5.3333,
+    "lon": -4.0333,
+    "name": "Abidjan",
+    "country": "Côte d'Ivoire",
+    "cc": "CI",
+    "sponsor": "CanalBox",
+    "isp_id": 191743,
+    "host": "speedtest.abj.ci.canalbox.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 45390,
+    "url": "http://speedtest1.orange.ci:8080/speedtest/upload.php",
+    "lat": 5.36,
+    "lon": -4.0083,
+    "name": "Abidjan",
+    "country": "Côte d'Ivoire",
+    "cc": "CI",
+    "sponsor": "ORANGE CI - 10G",
+    "isp_id": 153730,
+    "host": "speedtest1.orange.ci.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 45391,
+    "url": "http://speedtest3.orange.ci:8080/speedtest/upload.php",
+    "lat": 5.2259,
+    "lon": -3.7537,
+    "name": "Bassam",
+    "country": "Côte d'Ivoire",
+    "cc": "CI",
+    "sponsor": "ORANGE CI",
+    "isp_id": 153730,
+    "host": "speedtest3.orange.ci.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 54009,
+    "url": "http://moovspeedtest.moov-africa.ci:8080/speedtest/upload.php",
+    "lat": 5.3333,
+    "lon": -4.0333,
+    "name": "Abidjan",
+    "country": "Côte d'Ivoire",
+    "cc": "CI",
+    "sponsor": "MOOV AFRICA CI",
+    "isp_id": 170198,
+    "host": "moovspeedtest.moov-africa.ci.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  }
+]

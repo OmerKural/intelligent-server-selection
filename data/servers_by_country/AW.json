@@ -1,0 +1,58 @@
+[
+  {
+    "id": 69342,
+    "url": "http://speedtestsnc.setarnet.aw:8080/speedtest/upload.php",
+    "lat": 12.4228,
+    "lon": -69.8776,
+    "name": "San Nicolas",
+    "country": "Aruba",
+    "cc": "AW",
+    "sponsor": "SETAR N.V.",
+    "isp_id": 4126,
+    "host": "speedtestsnc.setarnet.aw.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 69500,
+    "url": "http://speedteststc.setarnet.aw:8080/speedtest/upload.php",
+    "lat": 12.5046,
+    "lon": -69.9491,
+    "name": "Santa Cruz",
+    "country": "Aruba",
+    "cc": "AW",
+    "sponsor": "SETAR N.V.",
+    "isp_id": 4126,
+    "host": "speedteststc.setarnet.aw.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 69576,
+    "url": "http://speedtestnpb.setarnet.aw:8080/speedtest/upload.php",
+    "lat": 12.5634,
+    "lon": -70.0321,
+    "name": "Noord",
+    "country": "Aruba",
+    "cc": "AW",
+    "sponsor": "SETAR N.V.",
+    "isp_id": 4126,
+    "host": "speedtestnpb.setarnet.aw.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 73812,
+    "url": "http://speedtestors.setarnet.aw:8080/speedtest/upload.php",
+    "lat": 12.5227,
+    "lon": -70.0353,
+    "name": "Oranjestad",
+    "country": "Aruba",
+    "cc": "AW",
+    "sponsor": "Setar N.V.",
+    "isp_id": 4126,
+    "host": "speedtestors.setarnet.aw.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  }
+]

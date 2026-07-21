@@ -1,0 +1,44 @@
+[
+  {
+    "id": 5021,
+    "url": "http://speedtest.telekom.net.sb:8080/speedtest/upload.php",
+    "lat": -9.4351,
+    "lon": 159.9512,
+    "name": "Honiara",
+    "country": "Solomon Islands",
+    "cc": "SB",
+    "sponsor": "Solomon Telekom Company Ltd",
+    "isp_id": 16200,
+    "host": "speedtest.telekom.net.sb.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Melanesia"
+  },
+  {
+    "id": 29636,
+    "url": "http://speedtest.satsol.net:8080/speedtest/upload.php",
+    "lat": -9.4307,
+    "lon": 159.9527,
+    "name": "Honiara",
+    "country": "Solomon Islands",
+    "cc": "SB",
+    "sponsor": "SATSOL LTD",
+    "isp_id": 108306,
+    "host": "speedtest.satsol.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Melanesia"
+  },
+  {
+    "id": 29713,
+    "url": "http://speedtest.siscc.com.sb:8080/speedtest/upload.php",
+    "lat": -9.4456,
+    "lon": 159.9729,
+    "name": "Honiara",
+    "country": "Solomon Islands",
+    "cc": "SB",
+    "sponsor": "Solomon Islands Submarine Cable Co",
+    "isp_id": 191032,
+    "host": "speedtest.siscc.com.sb.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Melanesia"
+  }
+]

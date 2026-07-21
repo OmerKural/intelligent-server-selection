@@ -1,0 +1,58 @@
+[
+  {
+    "id": 3694,
+    "url": "http://speedtest.flowantigua.com:8080/speedtest/upload.php",
+    "lat": 17.1274,
+    "lon": -61.8468,
+    "name": "Saint John's",
+    "country": "Antigua",
+    "cc": "AG",
+    "sponsor": "FLOW Antigua",
+    "isp_id": 137484,
+    "host": "speedtest.flowantigua.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 11757,
+    "url": "http://speedtest.apuainet.ag:8080/speedtest/upload.php",
+    "lat": 17.1274,
+    "lon": -61.8468,
+    "name": "St. John",
+    "country": "Antigua and Barbuda",
+    "cc": "AG",
+    "sponsor": "APUA Inet",
+    "isp_id": 37336,
+    "host": "speedtest.apuainet.ag.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 37634,
+    "url": "http://speedtest.act2000.net:8080/speedtest/upload.php",
+    "lat": 17.1274,
+    "lon": -61.8468,
+    "name": "Saint John's",
+    "country": "Antigua and Barbuda",
+    "cc": "AG",
+    "sponsor": "Antigua Computer Technology",
+    "isp_id": 0,
+    "host": "speedtest.act2000.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 70869,
+    "url": "http://speedtest-ag.digicelgroup.com:8080/speedtest/upload.php",
+    "lat": 17.1274,
+    "lon": -61.8468,
+    "name": "Saint John's",
+    "country": "Antigua and Barbuda",
+    "cc": "AG",
+    "sponsor": "Digicel Antigua",
+    "isp_id": 162847,
+    "host": "speedtest-ag.digicelgroup.com:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  }
+]

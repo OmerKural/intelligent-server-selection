@@ -1,0 +1,16 @@
+[
+  {
+    "id": 55476,
+    "url": "http://speedtest.telma.km:8080/speedtest/upload.php",
+    "lat": -11.7061,
+    "lon": 43.2517,
+    "name": "Moroni",
+    "country": "Comoros",
+    "cc": "KM",
+    "sponsor": "Yas Comores",
+    "isp_id": 139000,
+    "host": "speedtest.telma.km.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  }
+]

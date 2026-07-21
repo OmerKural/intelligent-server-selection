@@ -1,0 +1,44 @@
+[
+  {
+    "id": 32148,
+    "url": "http://speedtest.flowgrenada.com:8080/speedtest/upload.php",
+    "lat": 12.0561,
+    "lon": -61.7488,
+    "name": "St. George's",
+    "country": "Grenada",
+    "cc": "GD",
+    "sponsor": "FLOW Grenada",
+    "isp_id": 35207,
+    "host": "speedtest.flowgrenada.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 54242,
+    "url": "http://speedtest.digicelgrenada.gd:8080/speedtest/upload.php",
+    "lat": 12.0714,
+    "lon": -61.7356,
+    "name": "St. George",
+    "country": "Grenada",
+    "cc": "GD",
+    "sponsor": "Digicel Grenada",
+    "isp_id": 162856,
+    "host": "speedtest.digicelgrenada.gd.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 60562,
+    "url": "http://speed.spice.gd:8080/speedtest/upload.php",
+    "lat": 12.0561,
+    "lon": -61.7488,
+    "name": "Saint George's",
+    "country": "Grenada",
+    "cc": "GD",
+    "sponsor": "GREX Grenada",
+    "isp_id": 149537,
+    "host": "speed.spice.gd.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  }
+]

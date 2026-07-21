@@ -1,0 +1,44 @@
+[
+  {
+    "id": 14005,
+    "url": "http://testedevelocidade.cvt.cv:8080/speedtest/upload.php",
+    "lat": 14.915,
+    "lon": -23.5119,
+    "name": "Praia",
+    "country": "Cape Verde",
+    "cc": "CV",
+    "sponsor": "ALOU",
+    "isp_id": 306906,
+    "host": "testedevelocidade.cvt.cv:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 27639,
+    "url": "http://speedtest.tmais.cv:8080/speedtest/upload.php",
+    "lat": 14.933,
+    "lon": -23.5133,
+    "name": "Praia",
+    "country": "Cape Verde",
+    "cc": "CV",
+    "sponsor": "Unitel T+ Telecomunicações",
+    "isp_id": 100744,
+    "host": "speedtest.tmais.cv:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 67638,
+    "url": "http://air.brsserver.com.br:8080/speedtest/upload.php",
+    "lat": 14.915,
+    "lon": -23.5119,
+    "name": "Praia",
+    "country": "Cape Verde",
+    "cc": "CV",
+    "sponsor": "AiR",
+    "isp_id": 253086,
+    "host": "air.brsserver.com.br:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  }
+]

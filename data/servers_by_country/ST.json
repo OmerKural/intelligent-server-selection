@@ -1,0 +1,16 @@
+[
+  {
+    "id": 24214,
+    "url": "http://speedtest.unitel.st:8080/speedtest/upload.php",
+    "lat": 0.3376,
+    "lon": 6.7299,
+    "name": "São Tomé",
+    "country": "São Tomé and Príncipe",
+    "cc": "ST",
+    "sponsor": "Unitel ST",
+    "isp_id": 118353,
+    "host": "speedtest.unitel.st.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Middle Africa"
+  }
+]

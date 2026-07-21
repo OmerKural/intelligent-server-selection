@@ -1,0 +1,16 @@
+[
+  {
+    "id": 15570,
+    "url": "http://speedtest.yemen.net.ye:8080/speedtest/upload.php",
+    "lat": 15.3694,
+    "lon": 44.191,
+    "name": "Sanaa",
+    "country": "Yemen",
+    "cc": "YE",
+    "sponsor": "Yemen Net",
+    "isp_id": 14875,
+    "host": "speedtest.yemen.net.ye:8080",
+    "continent": "Asia",
+    "subregion": "Western Asia"
+  }
+]

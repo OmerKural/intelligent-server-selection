@@ -1,0 +1,16 @@
+[
+  {
+    "id": 16100,
+    "url": "http://speedtest.cablebahamas.com:8080/speedtest/upload.php",
+    "lat": 25.06,
+    "lon": -77.345,
+    "name": "Nassau",
+    "country": "Bahamas",
+    "cc": "BS",
+    "sponsor": "AlivFibr",
+    "isp_id": 1638,
+    "host": "speedtest.cablebahamas.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": 3655,
+    "url": "http://speedracer.logic.ky:8080/speedtest/upload.php",
+    "lat": 19.3034,
+    "lon": -81.3863,
+    "name": "George Town",
+    "country": "Cayman Islands",
+    "cc": "KY",
+    "sponsor": "Logic",
+    "isp_id": 9384,
+    "host": "speedracer.logic.ky.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 14338,
+    "url": "http://speedtest.candw.ky:8080/speedtest/upload.php",
+    "lat": 19.2869,
+    "lon": -81.3674,
+    "name": "George Town",
+    "country": "Cayman Islands",
+    "cc": "KY",
+    "sponsor": "FLOW Cayman",
+    "isp_id": 32418,
+    "host": "speedtest.candw.ky.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 24580,
+    "url": "http://kyspeedtest0.digicelbroadband.com:8080/speedtest/upload.php",
+    "lat": 19.3034,
+    "lon": -81.3863,
+    "name": "George Town",
+    "country": "Cayman Islands",
+    "cc": "KY",
+    "sponsor": "Digicel Cayman Ltd",
+    "isp_id": 162848,
+    "host": "kyspeedtest0.digicelbroadband.com:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": 10540,
+    "url": "http://speedtest.mtncongo.net:8080/speedtest/upload.php",
+    "lat": -4.2634,
+    "lon": 15.2429,
+    "name": "Brazzaville",
+    "country": "Congo",
+    "cc": "CG",
+    "sponsor": "MTN Congo",
+    "isp_id": 81711,
+    "host": "speedtest.mtncongo.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Middle Africa"
+  },
+  {
+    "id": 24326,
+    "url": "http://speedtest.pnr.cg.canalbox.net:8080/speedtest/upload.php",
+    "lat": -4.7692,
+    "lon": 11.8664,
+    "name": "Pointe Noire",
+    "country": "Congo",
+    "cc": "CG",
+    "sponsor": "CanalBox",
+    "isp_id": 172100,
+    "host": "speedtest.pnr.cg.canalbox.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Middle Africa"
+  },
+  {
+    "id": 49667,
+    "url": "http://speedtest.bzv.cg.canalbox.net:8080/speedtest/upload.php",
+    "lat": -4.2634,
+    "lon": 15.2429,
+    "name": "Brazzaville",
+    "country": "Congo",
+    "cc": "CG",
+    "sponsor": "CanalBox",
+    "isp_id": 172100,
+    "host": "speedtest.bzv.cg.canalbox.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Middle Africa"
+  }
+]

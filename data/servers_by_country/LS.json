@@ -1,0 +1,30 @@
+[
+  {
+    "id": 2675,
+    "url": "http://speedtest.lecc.co.ls:8080/speedtest/speedtest/upload.php",
+    "lat": -29.3151,
+    "lon": 27.4869,
+    "name": "Maseru",
+    "country": "Lesotho",
+    "cc": "LS",
+    "sponsor": "LEC Communications",
+    "isp_id": 223229,
+    "host": "speedtest.lecc.co.ls.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Southern Africa"
+  },
+  {
+    "id": 70846,
+    "url": "http://speedtest3.etl.co.ls:8080/speedtest/upload.php",
+    "lat": -29.3151,
+    "lon": 27.4869,
+    "name": "Maseru",
+    "country": "Lesotho",
+    "cc": "LS",
+    "sponsor": "Econet Telecom Lesotho",
+    "isp_id": 120216,
+    "host": "speedtest3.etl.co.ls.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Southern Africa"
+  }
+]

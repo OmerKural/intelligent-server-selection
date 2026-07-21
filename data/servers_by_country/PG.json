@@ -1,0 +1,58 @@
+[
+  {
+    "id": 42900,
+    "url": "http://speedtest.pom.vodafone.com.pg:8080/speedtest/upload.php",
+    "lat": -9.5,
+    "lon": 147.1167,
+    "name": "Port Moresby",
+    "country": "Papua New Guinea",
+    "cc": "PG",
+    "sponsor": "Vodafone PNG",
+    "isp_id": 239714,
+    "host": "speedtest.pom.vodafone.com.pg.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Melanesia"
+  },
+  {
+    "id": 52047,
+    "url": "http://ookla1.pngdataco.net.pg:8080/speedtest/upload.php",
+    "lat": -9.4438,
+    "lon": 147.1803,
+    "name": "Port Moresby",
+    "country": "Papua New Guinea",
+    "cc": "PG",
+    "sponsor": "PNG DataCo",
+    "isp_id": 154604,
+    "host": "ookla1.pngdataco.net.pg.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Melanesia"
+  },
+  {
+    "id": 58584,
+    "url": "http://speedtest.lae.vodafone.com.pg:8080/speedtest/upload.php",
+    "lat": -6.7155,
+    "lon": 146.9999,
+    "name": "Lae",
+    "country": "Papua New Guinea",
+    "cc": "PG",
+    "sponsor": "Vodafone PNG",
+    "isp_id": 0,
+    "host": "speedtest.lae.vodafone.com.pg.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Melanesia"
+  },
+  {
+    "id": 73849,
+    "url": "http://speedtest.digicelpng.com:8080/speedtest/upload.php",
+    "lat": -9.479,
+    "lon": 147.1494,
+    "name": "Port Moresby",
+    "country": "Papua New Guinea",
+    "cc": "PG",
+    "sponsor": "Digicel Pacific",
+    "isp_id": 218973,
+    "host": "speedtest.digicelpng.com:8080",
+    "continent": "Oceania",
+    "subregion": "Melanesia"
+  }
+]

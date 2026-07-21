@@ -1,0 +1,30 @@
+[
+  {
+    "id": 70968,
+    "url": "http://dnsprive.moov-africa.cf:8080/speedtest/upload.php",
+    "lat": 4.3622,
+    "lon": 18.5828,
+    "name": "Bangui",
+    "country": "Central African Republic",
+    "cc": "CF",
+    "sponsor": "MOOV-AFRICA CENTRAFRIQUE",
+    "isp_id": 97883,
+    "host": "dnsprive.moov-africa.cf.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Middle Africa"
+  },
+  {
+    "id": 71623,
+    "url": "http://speedtest.ocf.orangerca.com:8080/speedtest/upload.php",
+    "lat": 4.3622,
+    "lon": 18.5828,
+    "name": "Bangui",
+    "country": "Central African Republic",
+    "cc": "CF",
+    "sponsor": "Orange Centrafrique",
+    "isp_id": 91964,
+    "host": "speedtest.ocf.orangerca.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Middle Africa"
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": 6720,
+    "url": "http://test.gabontelecom.ga:8080/speedtest/upload.php",
+    "lat": 0.3944,
+    "lon": 9.4625,
+    "name": "Libreville",
+    "country": "Gabon",
+    "cc": "GA",
+    "sponsor": "GabonTelecom",
+    "isp_id": 21958,
+    "host": "test.gabontelecom.ga.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Middle Africa"
+  },
+  {
+    "id": 13564,
+    "url": "http://speedtest.gabontelecom.ga:8080/speedtest/upload.php",
+    "lat": -0.7351,
+    "lon": 8.7591,
+    "name": "Port-Gentil",
+    "country": "Gabon",
+    "cc": "GA",
+    "sponsor": "GabonTelecom",
+    "isp_id": 21958,
+    "host": "speedtest.gabontelecom.ga.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Middle Africa"
+  },
+  {
+    "id": 14824,
+    "url": "http://speedtest.lbv.ga.canalbox.net:8080/speedtest/upload.php",
+    "lat": 0.4162,
+    "lon": 9.4673,
+    "name": "Libreville",
+    "country": "Gabon",
+    "cc": "GA",
+    "sponsor": "CanalBox",
+    "isp_id": 159034,
+    "host": "speedtest.lbv.ga.canalbox.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Middle Africa"
+  },
+  {
+    "id": 47735,
+    "url": "http://lambarenetest.gabontelecom.ga:8080/speedtest/upload.php",
+    "lat": -0.7015,
+    "lon": 10.2404,
+    "name": "Lambarene",
+    "country": "Gabon",
+    "cc": "GA",
+    "sponsor": "GabonTelecom",
+    "isp_id": 21958,
+    "host": "lambarenetest.gabontelecom.ga.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Middle Africa"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": 38220,
+    "url": "http://speedtest.nanoqmedia.gl:8080/speedtest/upload.php",
+    "lat": 64.175,
+    "lon": -51.7389,
+    "name": "Nuuk",
+    "country": "Greenland",
+    "cc": "GL",
+    "sponsor": "Nanoq Media",
+    "isp_id": 168940,
+    "host": "speedtest.nanoqmedia.gl.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Northern America"
+  },
+  {
+    "id": 50932,
+    "url": "http://speedtest.tusass.gl:8080/speedtest/upload.php",
+    "lat": 64.175,
+    "lon": -51.7389,
+    "name": "Nuuk",
+    "country": "Greenland",
+    "cc": "GL",
+    "sponsor": "Tusass A/S",
+    "isp_id": 33798,
+    "host": "speedtest.tusass.gl.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Northern America"
+  }
+]

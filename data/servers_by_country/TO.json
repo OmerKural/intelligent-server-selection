@@ -1,0 +1,30 @@
+[
+  {
+    "id": 52803,
+    "url": "http://speedtest.tokowireless.to:8080/speedtest/upload.php",
+    "lat": -21.1393,
+    "lon": -175.2049,
+    "name": "Nuku'alofa",
+    "country": "Tonga",
+    "cc": "TO",
+    "sponsor": "TokoWireless Ltd",
+    "isp_id": 151720,
+    "host": "speedtest.tokowireless.to.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Polynesia"
+  },
+  {
+    "id": 69637,
+    "url": "http://speedtest1.diginet.to:8080/speedtest/upload.php",
+    "lat": -21.1466,
+    "lon": -175.2515,
+    "name": "Tongatapu",
+    "country": "Tonga",
+    "cc": "TO",
+    "sponsor": "Digicel Tonga",
+    "isp_id": 99787,
+    "host": "speedtest1.diginet.to.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Polynesia"
+  }
+]

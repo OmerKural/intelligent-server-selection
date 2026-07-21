@@ -1,0 +1,30 @@
+[
+  {
+    "id": 26312,
+    "url": "http://speedtest.jtglobal.com:8080/speedtest/upload.php",
+    "lat": 49.187,
+    "lon": -2.107,
+    "name": "St Helier",
+    "country": "Jersey",
+    "cc": "JE",
+    "sponsor": "JT Global Limited",
+    "isp_id": 79837,
+    "host": "speedtest.jtglobal.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "Europe",
+    "subregion": "Northern Europe"
+  },
+  {
+    "id": 68439,
+    "url": "http://speedtest.homenet.je:8080/speedtest/upload.php",
+    "lat": 49.187,
+    "lon": -2.107,
+    "name": "St Helier",
+    "country": "Jersey",
+    "cc": "JE",
+    "sponsor": "Homenet Limited",
+    "isp_id": 1246,
+    "host": "speedtest.homenet.je.prod.hosts.ooklaserver.net:8080",
+    "continent": "Europe",
+    "subregion": "Northern Europe"
+  }
+]

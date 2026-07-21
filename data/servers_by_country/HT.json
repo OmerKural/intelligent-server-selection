@@ -1,0 +1,44 @@
+[
+  {
+    "id": 4098,
+    "url": "http://host1st.acn.ht:8080/speedtest/upload.php",
+    "lat": 18.5425,
+    "lon": -72.3386,
+    "name": "Port Au Prince",
+    "country": "Haiti",
+    "cc": "HT",
+    "sponsor": "Digicel Haiti",
+    "isp_id": 162860,
+    "host": "host1st.acn.ht.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 18625,
+    "url": "http://speedtesta.natcom.com.ht:8080/speedtest/upload.php",
+    "lat": 18.5425,
+    "lon": -72.3386,
+    "name": "Port Au Prince",
+    "country": "Haiti",
+    "cc": "HT",
+    "sponsor": "NATCOM S.A",
+    "isp_id": 166209,
+    "host": "speedtesta.natcom.com.ht.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 27740,
+    "url": "http://speedtest.accesshaiti.ht/speedtest/upload.php",
+    "lat": 19,
+    "lon": -72.4167,
+    "name": "Petion-Ville",
+    "country": "Haiti",
+    "cc": "HT",
+    "sponsor": "AccessHaiti",
+    "isp_id": 3219,
+    "host": "speedtest.accesshaiti.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  }
+]

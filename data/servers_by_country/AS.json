@@ -1,0 +1,16 @@
+[
+  {
+    "id": 8464,
+    "url": "http://sp1.bluesky.as:8080/speedtest/upload.php",
+    "lat": -14.2756,
+    "lon": -170.702,
+    "name": "Pago Pago",
+    "country": "American Samoa",
+    "cc": "AS",
+    "sponsor": "Bluesky Communications",
+    "isp_id": 36703,
+    "host": "sp1.bluesky.as.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Polynesia"
+  }
+]

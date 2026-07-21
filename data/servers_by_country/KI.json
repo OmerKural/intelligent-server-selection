@@ -1,0 +1,16 @@
+[
+  {
+    "id": 7462,
+    "url": "http://speedtest.vodafone.com.ki:8080/speedtest/upload.php",
+    "lat": 1.3291,
+    "lon": 172.9791,
+    "name": "Bairiki",
+    "country": "Kiribati",
+    "cc": "KI",
+    "sponsor": "Vodafone",
+    "isp_id": 115100,
+    "host": "speedtest.vodafone.com.ki.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Micronesia"
+  }
+]

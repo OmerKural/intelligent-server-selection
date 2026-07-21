@@ -1,0 +1,44 @@
+[
+  {
+    "id": 8736,
+    "url": "http://speed1.digicelguyana.net:8080/speedtest/upload.php",
+    "lat": 6.8,
+    "lon": -58.1667,
+    "name": "Georgetown",
+    "country": "Guyana",
+    "cc": "GY",
+    "sponsor": "Digicel Guyana",
+    "isp_id": 162861,
+    "host": "speed1.digicelguyana.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "South America",
+    "subregion": "South America"
+  },
+  {
+    "id": 29887,
+    "url": "http://speedtest.ewirelessgy.com:8080/speedtest/upload.php",
+    "lat": 6.8,
+    "lon": -58.1667,
+    "name": "Georgetown",
+    "country": "Guyana",
+    "cc": "GY",
+    "sponsor": "E-Networks Inc.",
+    "isp_id": 47266,
+    "host": "speedtest.ewirelessgy.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "South America",
+    "subregion": "South America"
+  },
+  {
+    "id": 37532,
+    "url": "http://speedtest2.gtt.co.gy:8080/speedtest/upload.php",
+    "lat": 6.8,
+    "lon": -58.1667,
+    "name": "Georgetown",
+    "country": "Guyana",
+    "cc": "GY",
+    "sponsor": "OneComm",
+    "isp_id": 15749,
+    "host": "speedtest2.gtt.co.gy.prod.hosts.ooklaserver.net:8080",
+    "continent": "South America",
+    "subregion": "South America"
+  }
+]

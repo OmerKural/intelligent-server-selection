@@ -1,0 +1,16 @@
+[
+  {
+    "id": 70963,
+    "url": "http://speedtest.tuvalutelecom.tv:8080/speedtest/upload.php",
+    "lat": -8.5211,
+    "lon": 179.1962,
+    "name": "Funafuti",
+    "country": "Tuvalu",
+    "cc": "TV",
+    "sponsor": "Tuvalu Telecom",
+    "isp_id": 197749,
+    "host": "speedtest.tuvalutelecom.tv.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Polynesia"
+  }
+]

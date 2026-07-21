@@ -1,0 +1,44 @@
+[
+  {
+    "id": 5373,
+    "url": "http://speedtest.t-com.me:8080/speedtest/upload.php",
+    "lat": 42.4411,
+    "lon": 19.2636,
+    "name": "Podgorica",
+    "country": "Montenegro",
+    "cc": "ME",
+    "sponsor": "Crnogorski Telekom AD",
+    "isp_id": 42861,
+    "host": "speedtest.t-com.me.prod.hosts.ooklaserver.net:8080",
+    "continent": "Europe",
+    "subregion": "Southern Europe"
+  },
+  {
+    "id": 8819,
+    "url": "http://62.4.62.62:8080/speedtest/upload.php",
+    "lat": 42.4411,
+    "lon": 19.2636,
+    "name": "Podgorica",
+    "country": "Montenegro",
+    "cc": "ME",
+    "sponsor": "m:tel doo",
+    "isp_id": 25074,
+    "host": "62.4.62.62.prod.hosts.ooklaserver.net:8080",
+    "continent": "Europe",
+    "subregion": "Southern Europe"
+  },
+  {
+    "id": 50445,
+    "url": "http://ookla.1.me:8080/speedtest/upload.php",
+    "lat": 42.4411,
+    "lon": 19.2636,
+    "name": "Podgorica",
+    "country": "Montenegro",
+    "cc": "ME",
+    "sponsor": "One Crna Gora DOO",
+    "isp_id": 26900,
+    "host": "ookla.1.me.prod.hosts.ooklaserver.net:8080",
+    "continent": "Europe",
+    "subregion": "Southern Europe"
+  }
+]

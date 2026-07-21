@@ -1,0 +1,16 @@
+[
+  {
+    "id": 73801,
+    "url": "http://speedtest.nta.mh:8080/speedtest/upload.php",
+    "lat": 7.0667,
+    "lon": 171.2667,
+    "name": "Majuro",
+    "country": "Marshall Islands",
+    "cc": "MH",
+    "sponsor": "Marshall Islands National Telecommunications Authority",
+    "isp_id": 111283,
+    "host": "speedtest.nta.mh.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Micronesia"
+  }
+]

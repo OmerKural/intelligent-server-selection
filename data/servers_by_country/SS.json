@@ -1,0 +1,44 @@
+[
+  {
+    "id": 24844,
+    "url": "http://speedtest1.mtn-ssd.com:8080/speedtest/upload.php",
+    "lat": 4.8594,
+    "lon": 31.5713,
+    "name": "Juba",
+    "country": "South Sudan",
+    "cc": "SS",
+    "sponsor": "MTN South Sudan",
+    "isp_id": 96461,
+    "host": "speedtest1.mtn-ssd.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 61711,
+    "url": "http://speedtest.digitelss.com:8080/speedtest/upload.php",
+    "lat": 4.8594,
+    "lon": 31.5713,
+    "name": "Juba",
+    "country": "South Sudan",
+    "cc": "SS",
+    "sponsor": "Digitel Holdings",
+    "isp_id": 228954,
+    "host": "speedtest.digitelss.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 62265,
+    "url": "http://speedtest.dishnetss.com:8080/speedtest/upload.php",
+    "lat": 4.8594,
+    "lon": 31.5713,
+    "name": "Juba",
+    "country": "South Sudan",
+    "cc": "SS",
+    "sponsor": "DishNet Africa Ltd",
+    "isp_id": 233633,
+    "host": "speedtest.dishnetss.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  }
+]

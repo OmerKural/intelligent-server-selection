@@ -1,0 +1,30 @@
+[
+  {
+    "id": 3060,
+    "url": "http://speedtest.cwseychelles.com:8080/speedtest/upload.php",
+    "lat": -4.6308,
+    "lon": 55.4619,
+    "name": "Victoria",
+    "country": "Seychelles",
+    "cc": "SC",
+    "sponsor": "Cable & Wireless Seychelles",
+    "isp_id": 138126,
+    "host": "speedtest.cwseychelles.com:8080",
+    "continent": "Seven seas (open ocean)",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 63798,
+    "url": "http://speedtest.intelvision.sc:8080/speedtest/upload.php",
+    "lat": -4.6537,
+    "lon": 55.4873,
+    "name": "Providence",
+    "country": "Seychelles",
+    "cc": "SC",
+    "sponsor": "Intelvision Ltd",
+    "isp_id": 38187,
+    "host": "speedtest.intelvision.sc.prod.hosts.ooklaserver.net:8080",
+    "continent": "Seven seas (open ocean)",
+    "subregion": "Eastern Africa"
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1428,
+    "url": "http://speedtest.rol.net.mv:8080/speedtest/upload.php",
+    "lat": 4.1667,
+    "lon": 73.5,
+    "name": "Male",
+    "country": "Maldives",
+    "cc": "MV",
+    "sponsor": "Raajje Online",
+    "isp_id": 8078,
+    "host": "speedtest.rol.net.mv:8080",
+    "continent": "Seven seas (open ocean)",
+    "subregion": "Southern Asia"
+  },
+  {
+    "id": 15434,
+    "url": "http://st01.ooredoo.mv:8080/speedtest/upload.php",
+    "lat": 4.1754,
+    "lon": 73.5093,
+    "name": "Malé",
+    "country": "Maldives",
+    "cc": "MV",
+    "sponsor": "Ooredoo Maldives",
+    "isp_id": 104817,
+    "host": "st01.ooredoo.mv.prod.hosts.ooklaserver.net:8080",
+    "continent": "Seven seas (open ocean)",
+    "subregion": "Southern Asia"
+  },
+  {
+    "id": 42379,
+    "url": "http://speedtest.satlinkonline.com:8080/speedtest/upload.php",
+    "lat": 4.1755,
+    "lon": 73.5093,
+    "name": "Malé",
+    "country": "Maldives",
+    "cc": "MV",
+    "sponsor": "SatLink Pvt Ltd",
+    "isp_id": 161622,
+    "host": "speedtest.satlinkonline.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "Seven seas (open ocean)",
+    "subregion": "Southern Asia"
+  },
+  {
+    "id": 61413,
+    "url": "http://speed.dhiraagu.com.mv:8080/speedtest/upload.php",
+    "lat": 4.1754,
+    "lon": 73.5093,
+    "name": "Malé",
+    "country": "Maldives",
+    "cc": "MV",
+    "sponsor": "DHIRAAGU",
+    "isp_id": 102252,
+    "host": "speed.dhiraagu.com.mv:8080",
+    "continent": "Seven seas (open ocean)",
+    "subregion": "Southern Asia"
+  }
+]

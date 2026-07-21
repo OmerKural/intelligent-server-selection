@@ -1,0 +1,30 @@
+[
+  {
+    "id": 32234,
+    "url": "http://speedtest.vodafone.com.vu:8080/speedtest/upload.php",
+    "lat": -17.7332,
+    "lon": 168.3273,
+    "name": "Port Vila",
+    "country": "Vanuatu",
+    "cc": "VU",
+    "sponsor": "Vodafone Vanuatu",
+    "isp_id": 274959,
+    "host": "speedtest.vodafone.com.vu.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Melanesia"
+  },
+  {
+    "id": 69960,
+    "url": "http://myspeedtest.wantok.vu:8080/speedtest/upload.php",
+    "lat": -17.7332,
+    "lon": 168.3273,
+    "name": "Port Vila",
+    "country": "Vanuatu",
+    "cc": "VU",
+    "sponsor": "WanTok Networks Limited",
+    "isp_id": 103994,
+    "host": "myspeedtest.wantok.vu.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Melanesia"
+  }
+]

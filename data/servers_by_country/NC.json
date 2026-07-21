@@ -1,0 +1,44 @@
+[
+  {
+    "id": 8840,
+    "url": "http://speedtest.nautile.net:8080/speedtest/upload.php",
+    "lat": -22.2758,
+    "lon": 166.4581,
+    "name": "Noumea",
+    "country": "New Caledonia",
+    "cc": "NC",
+    "sponsor": "Nautile",
+    "isp_id": 31141,
+    "host": "speedtest.nautile.net:8080",
+    "continent": "Oceania",
+    "subregion": "Melanesia"
+  },
+  {
+    "id": 21299,
+    "url": "http://ookla.lagoon.nc:8080/speedtest/upload.php",
+    "lat": -22.2758,
+    "lon": 166.4581,
+    "name": "Noumea",
+    "country": "New Caledonia",
+    "cc": "NC",
+    "sponsor": "OFFRATEL / LAGOON",
+    "isp_id": 43042,
+    "host": "ookla.lagoon.nc.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Melanesia"
+  },
+  {
+    "id": 31395,
+    "url": "http://speedtest.canl.nc:8080/speedtest/upload.php",
+    "lat": -22.2758,
+    "lon": 166.4581,
+    "name": "Noumea",
+    "country": "New Caledonia",
+    "cc": "NC",
+    "sponsor": "Can'l",
+    "isp_id": 33048,
+    "host": "speedtest.canl.nc:8080",
+    "continent": "Oceania",
+    "subregion": "Melanesia"
+  }
+]

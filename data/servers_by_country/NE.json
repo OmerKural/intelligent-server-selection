@@ -1,0 +1,30 @@
+[
+  {
+    "id": 15536,
+    "url": "http://speedtest.ne.airtel.com:8080/speedtest/upload.php",
+    "lat": 13.5116,
+    "lon": 2.1254,
+    "name": "Niamey",
+    "country": "Nigeria",
+    "cc": "NE",
+    "sponsor": "Airtel Niger",
+    "isp_id": 66647,
+    "host": "speedtest.ne.airtel.com:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 40758,
+    "url": "http://speedtest.nigertelecoms.ne:8080/speedtest/upload.php",
+    "lat": 13.5116,
+    "lon": 2.1254,
+    "name": "Niamey",
+    "country": "Niger",
+    "cc": "NE",
+    "sponsor": "NIGER TELECOMS",
+    "isp_id": 40312,
+    "host": "speedtest.nigertelecoms.ne.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  }
+]

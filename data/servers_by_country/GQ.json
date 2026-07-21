@@ -1,0 +1,16 @@
+[
+  {
+    "id": 35764,
+    "url": "http://speedtest2.muni-eg.com:8080/speedtest/upload.php",
+    "lat": 3.755,
+    "lon": 8.7821,
+    "name": "Malabo",
+    "country": "Equatorial Guinea",
+    "cc": "GQ",
+    "sponsor": "Muni SA",
+    "isp_id": 251410,
+    "host": "speedtest2.muni-eg.com:8080",
+    "continent": "Africa",
+    "subregion": "Middle Africa"
+  }
+]

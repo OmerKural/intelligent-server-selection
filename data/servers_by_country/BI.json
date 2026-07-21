@@ -1,0 +1,30 @@
+[
+  {
+    "id": 4368,
+    "url": "http://41.79.227.133:8080/speedtest/upload.php",
+    "lat": -3.3833,
+    "lon": 29.3667,
+    "name": "Bujumbura",
+    "country": "Burundi",
+    "cc": "BI",
+    "sponsor": "Burundi Backbone System S.M.",
+    "isp_id": 98497,
+    "host": "41.79.227.133.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 30064,
+    "url": "http://speedtest.lumitel.bi:8080/speedtest/upload.php",
+    "lat": -3.3614,
+    "lon": 29.3599,
+    "name": "Bujumbura",
+    "country": "Burundi",
+    "cc": "BI",
+    "sponsor": "Viettel Burundi SA",
+    "isp_id": 104498,
+    "host": "speedtest.lumitel.bi.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": 17987,
+    "url": "http://speedtest.telma.mg:8080/speedtest/upload.php",
+    "lat": -18.9167,
+    "lon": 47.5167,
+    "name": "Antananarivo",
+    "country": "Madagascar",
+    "cc": "MG",
+    "sponsor": "Yas Madagascar",
+    "isp_id": 174059,
+    "host": "speedtest.telma.mg:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 65510,
+    "url": "http://speedtest.blueline.mg:8080/speedtest/upload.php",
+    "lat": -18.9167,
+    "lon": 47.5167,
+    "name": "Antananarivo",
+    "country": "Madagascar",
+    "cc": "MG",
+    "sponsor": "Blueline Madagascar",
+    "isp_id": 984,
+    "host": "speedtest.blueline.mg:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  }
+]

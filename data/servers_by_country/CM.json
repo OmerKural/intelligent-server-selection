@@ -1,0 +1,16 @@
+[
+  {
+    "id": 17209,
+    "url": "http://speedtest1.orange.cm:8080/speedtest/upload.php",
+    "lat": 6,
+    "lon": 12.5,
+    "name": "Mbam",
+    "country": "Cameroon",
+    "cc": "CM",
+    "sponsor": "Orange Cameroun",
+    "isp_id": 73599,
+    "host": "speedtest1.orange.cm:8080",
+    "continent": "Africa",
+    "subregion": "Middle Africa"
+  }
+]

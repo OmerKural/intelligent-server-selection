@@ -1,0 +1,30 @@
+[
+  {
+    "id": 19008,
+    "url": "http://speedtest.pnccpalau.com:8080/speedtest/upload.php",
+    "lat": 7.3376,
+    "lon": 134.4889,
+    "name": "Koror",
+    "country": "Palau",
+    "cc": "PW",
+    "sponsor": "PNCC",
+    "isp_id": 22841,
+    "host": "speedtest.pnccpalau.com:8080",
+    "continent": "Oceania",
+    "subregion": "Micronesia"
+  },
+  {
+    "id": 19143,
+    "url": "http://speedtest.telco.pw:8080/speedtest/upload.php",
+    "lat": 7.3376,
+    "lon": 134.4889,
+    "name": "Koror",
+    "country": "Palau",
+    "cc": "PW",
+    "sponsor": "Palau Telecoms",
+    "isp_id": 104898,
+    "host": "speedtest.telco.pw.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Micronesia"
+  }
+]

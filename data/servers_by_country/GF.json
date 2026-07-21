@@ -1,0 +1,30 @@
+[
+  {
+    "id": 7325,
+    "url": "http://sp02.guyacom.net:8080/speedtest/upload.php",
+    "lat": 4.9372,
+    "lon": -52.326,
+    "name": "Cayenne",
+    "country": "French Guiana",
+    "cc": "GF",
+    "sponsor": "Guyacom",
+    "isp_id": 101178,
+    "host": "sp02.guyacom.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "",
+    "subregion": ""
+  },
+  {
+    "id": 29547,
+    "url": "http://guyane3.speedtest.orange.fr:8080/speedtest/upload.php",
+    "lat": 4.9372,
+    "lon": -52.326,
+    "name": "Cayenne",
+    "country": "French Guiana",
+    "cc": "GF",
+    "sponsor": "ORANGE",
+    "isp_id": 148895,
+    "host": "guyane3.speedtest.orange.fr.prod.hosts.ooklaserver.net:8080",
+    "continent": "",
+    "subregion": ""
+  }
+]

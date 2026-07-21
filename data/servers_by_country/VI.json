@@ -1,0 +1,44 @@
+[
+  {
+    "id": 2885,
+    "url": "http://speedteststx.broadband.vi:8080/speedtest/upload.php",
+    "lat": 17.75,
+    "lon": -64.75,
+    "name": "Saint Croix",
+    "country": "Virgin Islands",
+    "cc": "VI",
+    "sponsor": "LibertyVI",
+    "isp_id": 66369,
+    "host": "speedteststx.broadband.vi:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 2888,
+    "url": "http://stt-cha-speedtest.vipowernet.net:8080/speedtest/upload.php",
+    "lat": 18.3333,
+    "lon": -64.9167,
+    "name": "Saint Thomas",
+    "country": "Virgin Islands",
+    "cc": "VI",
+    "sponsor": "One Communications",
+    "isp_id": 53981,
+    "host": "stt-cha-speedtest.vipowernet.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 4470,
+    "url": "http://stx-fre-speedtest.vipowernet.net:8080/speedtest/upload.php",
+    "lat": 17.75,
+    "lon": -64.75,
+    "name": "Saint Croix",
+    "country": "Virgin Islands",
+    "cc": "VI",
+    "sponsor": "One Communications",
+    "isp_id": 53981,
+    "host": "stx-fre-speedtest.vipowernet.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": 34645,
+    "url": "http://speedtest.vodafone.com.ws:8080/speedtest/upload.php",
+    "lat": -13.8507,
+    "lon": -171.7514,
+    "name": "Apia",
+    "country": "Samoa",
+    "cc": "WS",
+    "sponsor": "Vodafone Samoa Ltd",
+    "isp_id": 204326,
+    "host": "speedtest.vodafone.com.ws.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Polynesia"
+  },
+  {
+    "id": 55870,
+    "url": "http://speedtest.digicelsamoa.ws:8080/speedtest/upload.php",
+    "lat": -13.8333,
+    "lon": -171.75,
+    "name": "Apia",
+    "country": "Samoa",
+    "cc": "WS",
+    "sponsor": "Digicel Samoa",
+    "isp_id": 27445,
+    "host": "speedtest.digicelsamoa.ws.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Polynesia"
+  }
+]

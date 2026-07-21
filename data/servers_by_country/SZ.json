@@ -1,0 +1,16 @@
+[
+  {
+    "id": 22484,
+    "url": "http://speedtest1.swazi.net:8080/speedtest/upload.php",
+    "lat": -26.3167,
+    "lon": 31.1333,
+    "name": "Mbabane",
+    "country": "Swaziland",
+    "cc": "SZ",
+    "sponsor": "Eswatini Posts and Telecommunications Corporation",
+    "isp_id": 19317,
+    "host": "speedtest1.swazi.net:8080",
+    "continent": "Africa",
+    "subregion": "Southern Africa"
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": 62431,
+    "url": "http://speedtest.connect.ax:8080/speedtest/upload.php",
+    "lat": 60.0971,
+    "lon": 19.9348,
+    "name": "Mariehamn",
+    "country": "Åland",
+    "cc": "AX",
+    "sponsor": "IP-Connect AB",
+    "isp_id": 95934,
+    "host": "speedtest.connect.ax:8080",
+    "continent": "Europe",
+    "subregion": "Northern Europe"
+  }
+]

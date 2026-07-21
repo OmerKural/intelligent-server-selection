@@ -1,0 +1,44 @@
+[
+  {
+    "id": 29644,
+    "url": "http://speedtest.kig.rw.canalbox.net:8080/speedtest/upload.php",
+    "lat": -1.9536,
+    "lon": 30.0606,
+    "name": "Kigali",
+    "country": "Rwanda",
+    "cc": "RW",
+    "sponsor": "CanalBox",
+    "isp_id": 191523,
+    "host": "speedtest.kig.rw.canalbox.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 31634,
+    "url": "http://ltrbandwidth.liquidtelecom.rw:8080/speedtest/upload.php",
+    "lat": -1.9536,
+    "lon": 30.0606,
+    "name": "Kigali",
+    "country": "Rwanda",
+    "cc": "RW",
+    "sponsor": "Liquid Intelligent Technologies",
+    "isp_id": 209975,
+    "host": "ltrbandwidth.liquidtelecom.rw.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 70407,
+    "url": "http://ooklaserver.trac.africa:8080/speedtest/upload.php",
+    "lat": -1.9536,
+    "lon": 30.0606,
+    "name": "Kigali",
+    "country": "Rwanda",
+    "cc": "RW",
+    "sponsor": "TransAfrica Communications",
+    "isp_id": 0,
+    "host": "ooklaserver.trac.africa.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  }
+]

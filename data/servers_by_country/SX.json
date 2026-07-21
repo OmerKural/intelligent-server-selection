@@ -1,0 +1,44 @@
+[
+  {
+    "id": 6001,
+    "url": "http://sp1.smitcoms.net:8080/speedtest/upload.php",
+    "lat": 18.0237,
+    "lon": -63.0458,
+    "name": "Philipsburg",
+    "country": "Sint Maarten",
+    "cc": "SX",
+    "sponsor": "Telem Group",
+    "isp_id": 9413,
+    "host": "sp1.smitcoms.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 16463,
+    "url": "http://speed.caribserve.net:8080/speedtest/upload.php",
+    "lat": 18.0296,
+    "lon": -63.0471,
+    "name": "Philipsburg",
+    "country": "Sint Maarten",
+    "cc": "SX",
+    "sponsor": "CaribServe.NET",
+    "isp_id": 3205,
+    "host": "speed.caribserve.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 73516,
+    "url": "http://speedtest1.coral-telecom.com:8080/speedtest/upload.php",
+    "lat": 18.0403,
+    "lon": -63.0825,
+    "name": "Cole Bay",
+    "country": "Sint Maarten",
+    "cc": "SX",
+    "sponsor": "Coral Telecom",
+    "isp_id": 165624,
+    "host": "speedtest1.coral-telecom.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  }
+]

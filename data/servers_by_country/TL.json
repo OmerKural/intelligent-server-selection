@@ -1,0 +1,30 @@
+[
+  {
+    "id": 11851,
+    "url": "http://speedtest.telemor.tl:8080/speedtest/upload.php",
+    "lat": -8.55,
+    "lon": 125.5667,
+    "name": "Dili",
+    "country": "Timor-Leste",
+    "cc": "TL",
+    "sponsor": "Telemor",
+    "isp_id": 101430,
+    "host": "speedtest.telemor.tl.prod.hosts.ooklaserver.net:8080",
+    "continent": "Asia",
+    "subregion": "South-Eastern Asia"
+  },
+  {
+    "id": 56156,
+    "url": "http://speedtest.telkomcel.net:8080/speedtest/upload.php",
+    "lat": -8.55,
+    "lon": 125.5667,
+    "name": "Dili",
+    "country": "Timor-Leste",
+    "cc": "TL",
+    "sponsor": "Telkomcel DC",
+    "isp_id": 167194,
+    "host": "speedtest.telkomcel.net:8080",
+    "continent": "Asia",
+    "subregion": "South-Eastern Asia"
+  }
+]

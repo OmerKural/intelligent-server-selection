@@ -1,0 +1,30 @@
+[
+  {
+    "id": 7338,
+    "url": "http://sp1.flamingotv.net:8080/speedtest/upload.php",
+    "lat": 12.1507,
+    "lon": -68.2767,
+    "name": "Kralendijk",
+    "country": "Bonaire",
+    "cc": "BQ",
+    "sponsor": "Flamingo Television Bonaire B.V.",
+    "isp_id": 25574,
+    "host": "sp1.flamingotv.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "",
+    "subregion": ""
+  },
+  {
+    "id": 35081,
+    "url": "http://speedtest.telbo.net:8080/speedtest/upload.php",
+    "lat": 12.1507,
+    "lon": -68.2767,
+    "name": "Kralendijk",
+    "country": "Caribbean Netherlands",
+    "cc": "BQ",
+    "sponsor": "Telbo NV",
+    "isp_id": 75115,
+    "host": "speedtest.telbo.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "",
+    "subregion": ""
+  }
+]

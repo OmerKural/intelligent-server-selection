@@ -1,0 +1,58 @@
+[
+  {
+    "id": 6193,
+    "url": "http://speedtest2a.ooredoo.qa:8080/speedtest/upload.php",
+    "lat": 25.2854,
+    "lon": 51.531,
+    "name": "Doha",
+    "country": "Qatar",
+    "cc": "QA",
+    "sponsor": "Ooredoo Qatar",
+    "isp_id": 96838,
+    "host": "speedtest2a.ooredoo.qa.prod.hosts.ooklaserver.net:8080",
+    "continent": "Asia",
+    "subregion": "Western Asia"
+  },
+  {
+    "id": 24742,
+    "url": "http://speedtest2.ooredoo.qa:8080/speedtest/upload.php",
+    "lat": 25.2523,
+    "lon": 51.4389,
+    "name": "Al Rayyan",
+    "country": "Qatar",
+    "cc": "QA",
+    "sponsor": "Ooredoo Qatar",
+    "isp_id": 96838,
+    "host": "speedtest2.ooredoo.qa.prod.hosts.ooklaserver.net:8080",
+    "continent": "Asia",
+    "subregion": "Western Asia"
+  },
+  {
+    "id": 51657,
+    "url": "http://speedtest02.vodafone.com.qa:8080/speedtest/upload.php",
+    "lat": 25.2523,
+    "lon": 51.4389,
+    "name": "Rayan",
+    "country": "Qatar",
+    "cc": "QA",
+    "sponsor": "Vodafone Qatar PQSC",
+    "isp_id": 37676,
+    "host": "speedtest02.vodafone.com.qa:8080",
+    "continent": "Asia",
+    "subregion": "Western Asia"
+  },
+  {
+    "id": 51669,
+    "url": "http://speedtest03.vodafone.com.qa:8080/speedtest/upload.php",
+    "lat": 25.4254,
+    "lon": 51.5045,
+    "name": "Lusail",
+    "country": "Qatar",
+    "cc": "QA",
+    "sponsor": "Vodafone Qatar PQSC",
+    "isp_id": 37676,
+    "host": "speedtest03.vodafone.com.qa:8080",
+    "continent": "Asia",
+    "subregion": "Western Asia"
+  }
+]

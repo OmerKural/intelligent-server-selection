@@ -1,0 +1,44 @@
+[
+  {
+    "id": 20275,
+    "url": "http://speedtest.bluenapamericas.com:8080/speedtest/upload.php",
+    "lat": 12.1224,
+    "lon": -68.8824,
+    "name": "Willemstad",
+    "country": "Curaçao",
+    "cc": "CW",
+    "sponsor": "Blue Nap Americas",
+    "isp_id": 87668,
+    "host": "speedtest.bluenapamericas.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 41878,
+    "url": "http://speed.digicelcuracao.net:8080/speedtest/upload.php",
+    "lat": 12.1224,
+    "lon": -68.8824,
+    "name": "Willemstad",
+    "country": "Curaçao",
+    "cc": "CW",
+    "sponsor": "Digicel Curaçao",
+    "isp_id": 180047,
+    "host": "speed.digicelcuracao.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 49141,
+    "url": "http://speedtest.sincere.cloud:8080/speedtest/upload.php",
+    "lat": 12.1167,
+    "lon": -68.9333,
+    "name": "Willemstad",
+    "country": "Curaçao",
+    "cc": "CW",
+    "sponsor": "Sincere Cloud",
+    "isp_id": 295146,
+    "host": "speedtest.sincere.cloud.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  }
+]

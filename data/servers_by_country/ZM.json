@@ -1,0 +1,44 @@
+[
+  {
+    "id": 11042,
+    "url": "http://sp1.liquidtelecom.zm:8080/speedtest/upload.php",
+    "lat": -15.4167,
+    "lon": 28.2833,
+    "name": "Lusaka",
+    "country": "Zambia",
+    "cc": "ZM",
+    "sponsor": "Liquid Intelligent Technologies",
+    "isp_id": 114428,
+    "host": "sp1.liquidtelecom.zm.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 11150,
+    "url": "http://speedtest.mtn.zm:8080/speedtest/upload.php",
+    "lat": -15.4167,
+    "lon": 28.2833,
+    "name": "Lusaka",
+    "country": "Zambia",
+    "cc": "ZM",
+    "sponsor": "MTN Zambia",
+    "isp_id": 35403,
+    "host": "speedtest.mtn.zm.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 67858,
+    "url": "http://speedtest.airlinkzambia.com:8080/speedtest/upload.php",
+    "lat": -15.4167,
+    "lon": 28.2833,
+    "name": "Lusaka",
+    "country": "Zambia",
+    "cc": "ZM",
+    "sponsor": "Airlink Broadband Limited",
+    "isp_id": 174252,
+    "host": "speedtest.airlinkzambia.com:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": 42702,
+    "url": "http://speedtest.digicelstvincent.vc:8080/speedtest/upload.php",
+    "lat": 13.1438,
+    "lon": -61.2088,
+    "name": "Arnos Vale",
+    "country": "Saint Vincent and the Grenadines",
+    "cc": "VC",
+    "sponsor": "Digicel St. Vincent",
+    "isp_id": 233062,
+    "host": "speedtest.digicelstvincent.vc.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  }
+]

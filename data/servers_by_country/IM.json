@@ -1,0 +1,30 @@
+[
+  {
+    "id": 3778,
+    "url": "http://speedtest.manx.net:8080/speedtest/upload.php",
+    "lat": 54.1675,
+    "lon": -4.4824,
+    "name": "Douglas",
+    "country": "Isle of Man",
+    "cc": "IM",
+    "sponsor": "Manx Telecom",
+    "isp_id": 25033,
+    "host": "speedtest.manx.net:8080",
+    "continent": "Europe",
+    "subregion": "Northern Europe"
+  },
+  {
+    "id": 37675,
+    "url": "http://speedtest.bwc.im:8080/speedtest/upload.php",
+    "lat": 54.1675,
+    "lon": -4.4824,
+    "name": "Douglas",
+    "country": "Isle of Man",
+    "cc": "IM",
+    "sponsor": "Bluewave Communications Limited",
+    "isp_id": 99004,
+    "host": "speedtest.bwc.im.prod.hosts.ooklaserver.net:8080",
+    "continent": "Europe",
+    "subregion": "Northern Europe"
+  }
+]

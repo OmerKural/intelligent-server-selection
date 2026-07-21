@@ -1,0 +1,44 @@
+[
+  {
+    "id": 15414,
+    "url": "http://speedtest.gibtelecom.net:8080/speedtest/upload.php",
+    "lat": 36.143,
+    "lon": -5.353,
+    "name": "Gibraltar",
+    "country": "Gibraltar",
+    "cc": "GI",
+    "sponsor": "Gibtelecom",
+    "isp_id": 25721,
+    "host": "speedtest.gibtelecom.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "",
+    "subregion": ""
+  },
+  {
+    "id": 26076,
+    "url": "http://speedtest.gibfibre.com:8080/speedtest/upload.php",
+    "lat": 36.143,
+    "lon": -5.353,
+    "name": "Gibraltar",
+    "country": "Gibraltar",
+    "cc": "GI",
+    "sponsor": "Gibfibre Ltd",
+    "isp_id": 160102,
+    "host": "speedtest.gibfibre.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "",
+    "subregion": ""
+  },
+  {
+    "id": 32984,
+    "url": "http://speedtest.u-mee.com:8080/speedtest/upload.php",
+    "lat": 36.143,
+    "lon": -5.353,
+    "name": "Gibraltar",
+    "country": "Gibraltar",
+    "cc": "GI",
+    "sponsor": "u-mee",
+    "isp_id": 16991,
+    "host": "speedtest.u-mee.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "",
+    "subregion": ""
+  }
+]

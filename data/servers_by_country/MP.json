@@ -1,0 +1,16 @@
+[
+  {
+    "id": 6793,
+    "url": "http://sp1.saipan.ite.net:8080/speedtest/upload.php",
+    "lat": 15.1609,
+    "lon": 145.7061,
+    "name": "Susupe",
+    "country": "Northern Mariana",
+    "cc": "MP",
+    "sponsor": "IT&E",
+    "isp_id": 207335,
+    "host": "sp1.saipan.ite.net:8080",
+    "continent": "Oceania",
+    "subregion": "Micronesia"
+  }
+]

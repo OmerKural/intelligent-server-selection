@@ -1,0 +1,72 @@
+[
+  {
+    "id": 4990,
+    "url": "http://speedtest.digicel.bm:8080/speedtest/upload.php",
+    "lat": 32.2948,
+    "lon": -64.7814,
+    "name": "Hamilton",
+    "country": "Bermuda",
+    "cc": "BM",
+    "sponsor": "Digicel Bermuda",
+    "isp_id": 26708,
+    "host": "speedtest.digicel.bm.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Northern America"
+  },
+  {
+    "id": 9337,
+    "url": "http://speedtest.link.bm:8080/speedtest/upload.php",
+    "lat": 32.3134,
+    "lon": -64.7311,
+    "name": "Smith's Parish",
+    "country": "Bermuda",
+    "cc": "BM",
+    "sponsor": "LinkBermuda Ltd.",
+    "isp_id": 94761,
+    "host": "speedtest.link.bm.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Northern America"
+  },
+  {
+    "id": 12881,
+    "url": "http://speedtest.bluewave.bm:8080/speedtest/upload.php",
+    "lat": 32.2948,
+    "lon": -64.7814,
+    "name": "Hamilton",
+    "country": "Bermuda",
+    "cc": "BM",
+    "sponsor": "Telecommunications Networks Limited",
+    "isp_id": 324308,
+    "host": "speedtest.bluewave.bm.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Northern America"
+  },
+  {
+    "id": 16008,
+    "url": "http://speedtest.onecomm.bm:8080/speedtest/upload.php",
+    "lat": 32.2948,
+    "lon": -64.7814,
+    "name": "Hamilton",
+    "country": "Bermuda",
+    "cc": "BM",
+    "sponsor": "One Communications Internet",
+    "isp_id": 7273,
+    "host": "speedtest.onecomm.bm.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Northern America"
+  },
+  {
+    "id": 16544,
+    "url": "http://speedtest.telebermuda.com:8080/speedtest/upload.php",
+    "lat": 32.382,
+    "lon": -64.677,
+    "name": "Saint Georges",
+    "country": "Bermuda",
+    "cc": "BM",
+    "sponsor": "TeleBermuda International Limited",
+    "isp_id": 324308,
+    "host": "speedtest.telebermuda.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Northern America"
+  }
+]

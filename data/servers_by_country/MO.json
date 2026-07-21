@@ -1,0 +1,44 @@
+[
+  {
+    "id": 33794,
+    "url": "http://speedtest2.macau.ctm.net:8080/speedtest/upload.php",
+    "lat": 22.1987,
+    "lon": 113.5439,
+    "name": "Macau",
+    "country": "Macau",
+    "cc": "MO",
+    "sponsor": "CTM Mobile Services",
+    "isp_id": 17487,
+    "host": "speedtest2.macau.ctm.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "Asia",
+    "subregion": "Eastern Asia"
+  },
+  {
+    "id": 69435,
+    "url": "http://speedtest6.macau.ctm.net:8080/speedtest/upload.php",
+    "lat": 22.1987,
+    "lon": 113.5439,
+    "name": "Macau",
+    "country": "Macau",
+    "cc": "MO",
+    "sponsor": "CTM Broadband",
+    "isp_id": 17487,
+    "host": "speedtest6.macau.ctm.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "Asia",
+    "subregion": "Eastern Asia"
+  },
+  {
+    "id": 71541,
+    "url": "http://mtelspeedtest1.cyberpig.tech:8080/speedtest/upload.php",
+    "lat": 22.1987,
+    "lon": 113.5439,
+    "name": "Macao",
+    "country": "Macau",
+    "cc": "MO",
+    "sponsor": "MTel Telecommunication Company Ltd.",
+    "isp_id": 111222,
+    "host": "mtelspeedtest1.cyberpig.tech:8080",
+    "continent": "Asia",
+    "subregion": "Eastern Asia"
+  }
+]

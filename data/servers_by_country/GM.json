@@ -1,0 +1,72 @@
+[
+  {
+    "id": 30762,
+    "url": "http://sp1.qcell.gm:8080/speedtest/upload.php",
+    "lat": 13.4503,
+    "lon": -16.6881,
+    "name": "Serekunda",
+    "country": "Gambia",
+    "cc": "GM",
+    "sponsor": "QCell Ltd",
+    "isp_id": 92012,
+    "host": "sp1.qcell.gm.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 48839,
+    "url": "https://speedtest3.africell.gm:8080/speedtest/upload.php",
+    "lat": 13.4503,
+    "lon": -16.6881,
+    "name": "Serekunda",
+    "country": "Gambia",
+    "cc": "GM",
+    "sponsor": "Africell Gambia",
+    "isp_id": 181695,
+    "host": "speedtest3.africell.gm.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 60380,
+    "url": "http://speedtest.unique.gm:8080/speedtest/upload.php",
+    "lat": 13.4544,
+    "lon": -16.5753,
+    "name": "Banjul",
+    "country": "Gambia",
+    "cc": "GM",
+    "sponsor": "Unique Solutions",
+    "isp_id": 87197,
+    "host": "speedtest.unique.gm.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 60582,
+    "url": "https://speedtest.comium.gm:8080/speedtest/upload.php",
+    "lat": 13.4544,
+    "lon": -16.5753,
+    "name": "Banjul",
+    "country": "Gambia",
+    "cc": "GM",
+    "sponsor": "Comium",
+    "isp_id": 10711,
+    "host": "speedtest.comium.gm:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 67599,
+    "url": "http://speed.netpage.info:8080/speedtest/upload.php",
+    "lat": 13.4545,
+    "lon": -16.6674,
+    "name": "Serrekunda",
+    "country": "Gambia",
+    "cc": "GM",
+    "sponsor": "NETPAGE COMPANY LTD",
+    "isp_id": 75104,
+    "host": "speed.netpage.info.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  }
+]

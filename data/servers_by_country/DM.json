@@ -1,0 +1,16 @@
+[
+  {
+    "id": 8567,
+    "url": "http://speedtest.digicelplay.dm:8080/speedtest/upload.php",
+    "lat": 15.3014,
+    "lon": -61.3883,
+    "name": "Roseau",
+    "country": "Dominica",
+    "cc": "DM",
+    "sponsor": "Digicel Dominica",
+    "isp_id": 162852,
+    "host": "speedtest.digicelplay.dm:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  }
+]

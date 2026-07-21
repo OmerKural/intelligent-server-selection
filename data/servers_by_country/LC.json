@@ -1,0 +1,16 @@
+[
+  {
+    "id": 42155,
+    "url": "http://speedtest.digicelstlucia.lc:8080/speedtest/upload.php",
+    "lat": 14.0844,
+    "lon": -60.9453,
+    "name": "Gros Islet",
+    "country": "Saint Lucia",
+    "cc": "LC",
+    "sponsor": "Digicel St. Lucia",
+    "isp_id": 162851,
+    "host": "speedtest.digicelstlucia.lc.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  }
+]

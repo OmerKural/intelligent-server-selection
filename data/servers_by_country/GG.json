@@ -1,0 +1,16 @@
+[
+  {
+    "id": 61124,
+    "url": "http://gsyspeedtest.isp.sure.com:8080/speedtest/upload.php",
+    "lat": 49.4542,
+    "lon": -2.5497,
+    "name": "St Peter Port",
+    "country": "Guernsey",
+    "cc": "GG",
+    "sponsor": "Sure (Guernsey) LTD",
+    "isp_id": 93048,
+    "host": "gsyspeedtest.isp.sure.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "Europe",
+    "subregion": "Northern Europe"
+  }
+]

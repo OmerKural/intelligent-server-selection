@@ -1,0 +1,30 @@
+[
+  {
+    "id": 29546,
+    "url": "http://caraibes3.speedtest.orange.fr:8080/speedtest/upload.php",
+    "lat": 14.6,
+    "lon": -61,
+    "name": "Le Lamentin",
+    "country": "Martinique",
+    "cc": "MQ",
+    "sponsor": "ORANGE",
+    "isp_id": 48496,
+    "host": "caraibes3.speedtest.orange.fr:8080",
+    "continent": "",
+    "subregion": ""
+  },
+  {
+    "id": 45543,
+    "url": "http://speedtest.digicelgroup.fr:8080/speedtest/upload.php",
+    "lat": 14.6276,
+    "lon": -60.9889,
+    "name": "Lamentin",
+    "country": "Martinique",
+    "cc": "MQ",
+    "sponsor": "DIGICEL AFG",
+    "isp_id": 180573,
+    "host": "speedtest.digicelgroup.fr.prod.hosts.ooklaserver.net:8080",
+    "continent": "",
+    "subregion": ""
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": 62774,
+    "url": "http://speedtest.telecomitalia.sm:8080/speedtest/upload.php",
+    "lat": 43.9575,
+    "lon": 12.4553,
+    "name": "Borgo Maggiore",
+    "country": "San Marino",
+    "cc": "SM",
+    "sponsor": "Tim San Marino S.p.A.",
+    "isp_id": 19816,
+    "host": "speedtest.telecomitalia.sm:8080",
+    "continent": "Europe",
+    "subregion": "Southern Europe"
+  }
+]

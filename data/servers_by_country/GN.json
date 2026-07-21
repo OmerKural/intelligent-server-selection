@@ -1,0 +1,44 @@
+[
+  {
+    "id": 54075,
+    "url": "http://fast.kagnytechnology.com:8080/speedtest/upload.php",
+    "lat": 9.5092,
+    "lon": -13.7122,
+    "name": "Conakry",
+    "country": "Guinea",
+    "cc": "GN",
+    "sponsor": "KAGNY",
+    "isp_id": 225676,
+    "host": "fast.kagnytechnology.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 54085,
+    "url": "http://speedtest.mounagroup.com:8080/speedtest/upload.php",
+    "lat": 9.5092,
+    "lon": -13.7122,
+    "name": "Conakry",
+    "country": "Guinea",
+    "cc": "GN",
+    "sponsor": "Mouna Group Technology",
+    "isp_id": 94367,
+    "host": "speedtest.mounagroup.com:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 73708,
+    "url": "http://speedtest.skyconnect-sa.com:8080/speedtest/upload.php",
+    "lat": 9.5092,
+    "lon": -13.7122,
+    "name": "Conakry",
+    "country": "Guinea",
+    "cc": "GN",
+    "sponsor": "SkyConnect SA",
+    "isp_id": 71017,
+    "host": "speedtest.skyconnect-sa.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  }
+]

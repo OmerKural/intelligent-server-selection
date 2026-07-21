@@ -1,0 +1,58 @@
+[
+  {
+    "id": 28221,
+    "url": "http://speedtest.cafe.tg:8080/speedtest/upload.php",
+    "lat": 6.1167,
+    "lon": 1.2167,
+    "name": "Lomé",
+    "country": "Togo",
+    "cc": "TG",
+    "sponsor": "CAFE INFORMATIQUE",
+    "isp_id": 18519,
+    "host": "speedtest.cafe.tg.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 38042,
+    "url": "http://togocom5G.togocom.tg:8080/speedtest/upload.php",
+    "lat": 6.1167,
+    "lon": 1.2167,
+    "name": "Lomé",
+    "country": "Togo",
+    "cc": "TG",
+    "sponsor": "TOGOCOM",
+    "isp_id": 13166,
+    "host": "togocom5G.togocom.tg:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 52474,
+    "url": "http://speedtest.moov-africa.tg:8080/speedtest/upload.php",
+    "lat": 6.1167,
+    "lon": 1.2167,
+    "name": "Lomé",
+    "country": "Togo",
+    "cc": "TG",
+    "sponsor": "MOOV AFRICA TOGO",
+    "isp_id": 181747,
+    "host": "speedtest.moov-africa.tg:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 56818,
+    "url": "http://speedtest02.lom.tg.canalbox.net:8080/speedtest/upload.php",
+    "lat": 6.1167,
+    "lon": 1.2167,
+    "name": "Lomé",
+    "country": "Togo",
+    "cc": "TG",
+    "sponsor": "CanalBox",
+    "isp_id": 162447,
+    "host": "speedtest02.lom.tg.canalbox.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  }
+]

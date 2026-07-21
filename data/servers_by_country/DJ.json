@@ -1,0 +1,30 @@
+[
+  {
+    "id": 41382,
+    "url": "http://speedtest.djiboutitelecom.dj:8080/speedtest/upload.php",
+    "lat": 11.5256,
+    "lon": 42.8479,
+    "name": "Arta",
+    "country": "Djibouti",
+    "cc": "DJ",
+    "sponsor": "Djibouti Telecom SA",
+    "isp_id": 15731,
+    "host": "speedtest.djiboutitelecom.dj:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 53420,
+    "url": "http://speedtest.djibtelecom.dj:8080/speedtest/upload.php",
+    "lat": 11.559,
+    "lon": 43.1034,
+    "name": "Djibouti",
+    "country": "Djibouti",
+    "cc": "DJ",
+    "sponsor": "Djibouti Telecom SA",
+    "isp_id": 15731,
+    "host": "speedtest.djibtelecom.dj:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  }
+]

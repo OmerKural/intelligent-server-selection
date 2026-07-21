@@ -1,0 +1,30 @@
+[
+  {
+    "id": 23522,
+    "url": "http://svr1.ilnet-telecoms.td:8080/speedtest/upload.php",
+    "lat": 12.1131,
+    "lon": 15.0492,
+    "name": "Ndjamena",
+    "country": "Chad",
+    "cc": "TD",
+    "sponsor": "ILNET TELECOMS",
+    "isp_id": 127749,
+    "host": "svr1.ilnet-telecoms.td:8080",
+    "continent": "Africa",
+    "subregion": "Middle Africa"
+  },
+  {
+    "id": 62807,
+    "url": "http://speedtest.safitelchad.com:8080/speedtest/upload.php",
+    "lat": 12.1131,
+    "lon": 15.0492,
+    "name": "Ndjamena",
+    "country": "Chad",
+    "cc": "TD",
+    "sponsor": "SAFITELCHAD NDJAMENA",
+    "isp_id": 305382,
+    "host": "speedtest.safitelchad.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Middle Africa"
+  }
+]

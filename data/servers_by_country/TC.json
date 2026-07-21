@@ -1,0 +1,16 @@
+[
+  {
+    "id": 14777,
+    "url": "http://speedtesttci.discoverflow.co:8080/speedtest/upload.php",
+    "lat": 21.4675,
+    "lon": -71.1389,
+    "name": "Grand Turk",
+    "country": "Turks and Caicos Islands",
+    "cc": "TC",
+    "sponsor": "FLOW TCI",
+    "isp_id": 25475,
+    "host": "speedtesttci.discoverflow.co.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  }
+]

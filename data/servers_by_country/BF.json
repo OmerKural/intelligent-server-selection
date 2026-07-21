@@ -1,0 +1,58 @@
+[
+  {
+    "id": 39997,
+    "url": "http://speedtest.oua.bf.canalbox.net:8080/speedtest/upload.php",
+    "lat": 12.1204,
+    "lon": -1.7841,
+    "name": "Ouagadougou",
+    "country": "Burkina Faso",
+    "cc": "BF",
+    "sponsor": "CanalBox",
+    "isp_id": 212309,
+    "host": "speedtest.oua.bf.canalbox.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 45061,
+    "url": "http://speedtest.mail-bf.com:8080/speedtest/upload.php",
+    "lat": 12.1204,
+    "lon": -1.7841,
+    "name": "Ouagadougou",
+    "country": "Burkina Faso",
+    "cc": "BF",
+    "sponsor": "IPSystems",
+    "isp_id": 86385,
+    "host": "speedtest.mail-bf.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 63988,
+    "url": "http://speedtest1.orange.bf:8080/speedtest/upload.php",
+    "lat": 12.1204,
+    "lon": -1.7841,
+    "name": "Ouagadougou",
+    "country": "Burkina Faso",
+    "cc": "BF",
+    "sponsor": "Orange Burkina",
+    "isp_id": 157629,
+    "host": "speedtest1.orange.bf:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 64668,
+    "url": "http://speedtest2.fasonet.bf:8080/speedtest/upload.php",
+    "lat": 12.3714,
+    "lon": -1.5197,
+    "name": "Ouagadougou",
+    "country": "Burkina Faso",
+    "cc": "BF",
+    "sponsor": "Moov Africa Burkina",
+    "isp_id": 86454,
+    "host": "speedtest2.fasonet.bf.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  }
+]

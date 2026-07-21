@@ -1,0 +1,44 @@
+[
+  {
+    "id": 68208,
+    "url": "http://speedtest2.telone.co.zw:8080/speedtest/upload.php",
+    "lat": -17.8514,
+    "lon": 31.0478,
+    "name": "Harare",
+    "country": "Zimbabwe",
+    "cc": "ZW",
+    "sponsor": "Telone",
+    "isp_id": 73687,
+    "host": "speedtest2.telone.co.zw.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 68435,
+    "url": "http://speedtest3.telone.co.zw:8080/speedtest/upload.php",
+    "lat": -20.1457,
+    "lon": 28.5873,
+    "name": "Bulawayo",
+    "country": "Zimbabwe",
+    "cc": "ZW",
+    "sponsor": "Telone",
+    "isp_id": 73687,
+    "host": "speedtest3.telone.co.zw.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 69004,
+    "url": "http://speedtestph.liquidtelecom.co.zw:8080/speedtest/upload.php",
+    "lat": -17.8514,
+    "lon": 31.0478,
+    "name": "Harare",
+    "country": "Zimbabwe",
+    "cc": "ZW",
+    "sponsor": "Liquid Intelligent Technologies",
+    "isp_id": 114428,
+    "host": "speedtestph.liquidtelecom.co.zw.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  }
+]

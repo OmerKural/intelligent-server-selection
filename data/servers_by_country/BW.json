@@ -1,0 +1,58 @@
+[
+  {
+    "id": 944,
+    "url": "http://speedtest.co.bw:8080/speedtest/upload.php",
+    "lat": -24.6581,
+    "lon": 25.9122,
+    "name": "Gaborone",
+    "country": "Botswana",
+    "cc": "BW",
+    "sponsor": "Botswana Telecom",
+    "isp_id": 86217,
+    "host": "speedtest.co.bw.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Southern Africa"
+  },
+  {
+    "id": 26317,
+    "url": "http://speedtest.mascom.bw:8080/speedtest/upload.php",
+    "lat": -24.6581,
+    "lon": 25.9122,
+    "name": "Gaborone",
+    "country": "Botswana",
+    "cc": "BW",
+    "sponsor": "MASCOM WIRELESS",
+    "isp_id": 29216,
+    "host": "speedtest.mascom.bw.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Southern Africa"
+  },
+  {
+    "id": 32452,
+    "url": "http://ooklasvr.webhosting.co.bw:8080/speedtest/upload.php",
+    "lat": -24.6581,
+    "lon": 25.9122,
+    "name": "Gaborone",
+    "country": "Botswana",
+    "cc": "BW",
+    "sponsor": "PARATUS Botswana",
+    "isp_id": 237147,
+    "host": "ooklasvr.webhosting.co.bw.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Southern Africa"
+  },
+  {
+    "id": 70188,
+    "url": "http://speedtest.orange.co.bw:8080/speedtest/upload.php",
+    "lat": -24.6581,
+    "lon": 25.9122,
+    "name": "Gaborone",
+    "country": "Botswana",
+    "cc": "BW",
+    "sponsor": "Orange Botswana",
+    "isp_id": 28314,
+    "host": "speedtest.orange.co.bw.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Southern Africa"
+  }
+]

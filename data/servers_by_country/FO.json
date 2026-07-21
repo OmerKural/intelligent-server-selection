@@ -1,0 +1,44 @@
+[
+  {
+    "id": 462,
+    "url": "http://speedtest1.internet.fo:8080/speedtest/upload.php",
+    "lat": 62,
+    "lon": -6.7833,
+    "name": "Tórshavn",
+    "country": "Faroe Islands",
+    "cc": "FO",
+    "sponsor": "Faroese Telecom",
+    "isp_id": 101248,
+    "host": "speedtest1.internet.fo.prod.hosts.ooklaserver.net:8080",
+    "continent": "Europe",
+    "subregion": "Northern Europe"
+  },
+  {
+    "id": 22203,
+    "url": "http://speedtest.nema.fo:8080/speedtest/upload.php",
+    "lat": 62,
+    "lon": -6.7833,
+    "name": "Tórshavn",
+    "country": "Faroe Islands",
+    "cc": "FO",
+    "sponsor": "NEMA",
+    "isp_id": 215069,
+    "host": "speedtest.nema.fo.prod.hosts.ooklaserver.net:8080",
+    "continent": "Europe",
+    "subregion": "Northern Europe"
+  },
+  {
+    "id": 58523,
+    "url": "http://sp.sudurnet.fo:8080/speedtest/upload.php",
+    "lat": 61.5983,
+    "lon": -6.957,
+    "name": "Hvalba",
+    "country": "Faroe Islands",
+    "cc": "FO",
+    "sponsor": "Suðurnet",
+    "isp_id": 215069,
+    "host": "sp.sudurnet.fo.prod.hosts.ooklaserver.net:8080",
+    "continent": "Europe",
+    "subregion": "Northern Europe"
+  }
+]

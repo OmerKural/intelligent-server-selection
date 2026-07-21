@@ -1,0 +1,44 @@
+[
+  {
+    "id": 2985,
+    "url": "http://speedtest1.ipb.na:8080/speedtest/upload.php",
+    "lat": -22.57,
+    "lon": 17.0836,
+    "name": "Windhoek",
+    "country": "Namibia",
+    "cc": "",
+    "sponsor": "Telecom Namibia",
+    "isp_id": 11106,
+    "host": "speedtest1.ipb.na.prod.hosts.ooklaserver.net:8080",
+    "continent": "",
+    "subregion": ""
+  },
+  {
+    "id": 3337,
+    "url": "http://speedtest.mtcmobile.com.na:8080/speedtest/upload.php",
+    "lat": -22.57,
+    "lon": 17.0836,
+    "name": "Windhoek",
+    "country": "Namibia",
+    "cc": "",
+    "sponsor": "Mobile Telecommunications Ltd.",
+    "isp_id": 82430,
+    "host": "speedtest.mtcmobile.com.na.prod.hosts.ooklaserver.net:8080",
+    "continent": "",
+    "subregion": ""
+  },
+  {
+    "id": 4255,
+    "url": "http://speedtest-na.paratus.africa:8080/speedtest/upload.php",
+    "lat": -22.57,
+    "lon": 17.0836,
+    "name": "Windhoek",
+    "country": "Namibia",
+    "cc": "",
+    "sponsor": "Paratus Africa",
+    "isp_id": 37943,
+    "host": "speedtest-na.paratus.africa:8080",
+    "continent": "",
+    "subregion": ""
+  }
+]

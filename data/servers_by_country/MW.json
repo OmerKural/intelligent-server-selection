@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1725,
+    "url": "http://ookla-blz.inq.mw:8080/speedtest/upload.php",
+    "lat": -15.7861,
+    "lon": 35.0058,
+    "name": "Blantyre",
+    "country": "Malawi",
+    "cc": "MW",
+    "sponsor": "inq. Digital Malawi",
+    "isp_id": 41219,
+    "host": "ookla-blz.inq.mw.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 51929,
+    "url": "http://speedtestbt.airtel.mw:8080/speedtest/upload.php",
+    "lat": -15.7861,
+    "lon": 35.0058,
+    "name": "Blantyre",
+    "country": "Malawi",
+    "cc": "MW",
+    "sponsor": "Airtel Malawi",
+    "isp_id": 180119,
+    "host": "speedtestbt.airtel.mw.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 58029,
+    "url": "http://bt-speedtest.tnm.co.mw:8080/speedtest/upload.php",
+    "lat": -15.7861,
+    "lon": 35.0058,
+    "name": "Blantyre",
+    "country": "Malawi",
+    "cc": "MW",
+    "sponsor": "Telekom Networks Malawi",
+    "isp_id": 149187,
+    "host": "bt-speedtest.tnm.co.mw.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "id": 64766,
+    "url": "http://ookla-llw.inq.mw:8080/speedtest/upload.php",
+    "lat": -13.9833,
+    "lon": 33.7833,
+    "name": "Lilongwe",
+    "country": "Malawi",
+    "cc": "MW",
+    "sponsor": "inq. Malawi",
+    "isp_id": 41219,
+    "host": "ookla-llw.inq.mw.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Eastern Africa"
+  }
+]

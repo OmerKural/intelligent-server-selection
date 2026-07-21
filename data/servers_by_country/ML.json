@@ -1,0 +1,44 @@
+[
+  {
+    "id": 21824,
+    "url": "http://mondebit.sotelma.ml:8080/upload.php",
+    "lat": 12.6458,
+    "lon": -7.9922,
+    "name": "Bamako",
+    "country": "Mali",
+    "cc": "ML",
+    "sponsor": "MALITEL",
+    "isp_id": 16706,
+    "host": "mondebit.sotelma.ml.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 42029,
+    "url": "http://assoumanew.orangemali.net:8080/speedtest/upload.php",
+    "lat": 12.6458,
+    "lon": -7.9922,
+    "name": "Bamako",
+    "country": "Mali",
+    "cc": "ML",
+    "sponsor": "Orange Mali SA",
+    "isp_id": 45467,
+    "host": "assoumanew.orangemali.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 49160,
+    "url": "http://speedtest.afribone.net:8080/speedtest/upload.php",
+    "lat": 12.6458,
+    "lon": -7.9922,
+    "name": "Bamako",
+    "country": "Mali",
+    "cc": "ML",
+    "sponsor": "Afribone Mali SA",
+    "isp_id": 18021,
+    "host": "speedtest.afribone.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  }
+]

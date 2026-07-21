@@ -1,0 +1,44 @@
+[
+  {
+    "id": 67564,
+    "url": "http://speedtest.moack.co.kr:8080/speedtest/upload.php",
+    "lat": 37.2362,
+    "lon": 127.1891,
+    "name": "Yongin-si",
+    "country": "South Korea",
+    "cc": "KR",
+    "sponsor": "MOACK Data Center",
+    "isp_id": 299295,
+    "host": "speedtest.moack.co.kr.prod.hosts.ooklaserver.net:8080",
+    "continent": "Asia",
+    "subregion": "Eastern Asia"
+  },
+  {
+    "id": 72753,
+    "url": "http://speedtest-kr.the.hosting:8080/speedtest/upload.php",
+    "lat": 37.5652,
+    "lon": 126.9774,
+    "name": "Seoul",
+    "country": "South Korea",
+    "cc": "KR",
+    "sponsor": "THE.Hosting",
+    "isp_id": 209351,
+    "host": "speedtest-kr.the.hosting.prod.hosts.ooklaserver.net:8080",
+    "continent": "Asia",
+    "subregion": "Eastern Asia"
+  },
+  {
+    "id": 73226,
+    "url": "http://seoul.speedtest.gslnetworks.com:8080/speedtest/upload.php",
+    "lat": 37.5652,
+    "lon": 126.9774,
+    "name": "Seoul",
+    "country": "South Korea",
+    "cc": "KR",
+    "sponsor": "GSL Networks",
+    "isp_id": 264728,
+    "host": "seoul.speedtest.gslnetworks.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "Asia",
+    "subregion": "Eastern Asia"
+  }
+]

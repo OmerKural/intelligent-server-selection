@@ -1,0 +1,72 @@
+[
+  {
+    "id": 27855,
+    "url": "http://spch1.chinguitel.mr:8080/speedtest/upload.php",
+    "lat": 18.0783,
+    "lon": -15.9744,
+    "name": "Nouakchott",
+    "country": "Mauritania",
+    "cc": "MR",
+    "sponsor": "Chinguitel",
+    "isp_id": 44093,
+    "host": "spch1.chinguitel.mr.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 48671,
+    "url": "http://speedtest.rimatel.mr:8080/speedtest/upload.php",
+    "lat": 18.0783,
+    "lon": -15.9744,
+    "name": "Nouakchott",
+    "country": "Mauritania",
+    "cc": "MR",
+    "sponsor": "RIMATEL",
+    "isp_id": 234257,
+    "host": "speedtest.rimatel.mr.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 55146,
+    "url": "http://speedtest.a2ict.com:8080/speedtest/upload.php",
+    "lat": 18.0783,
+    "lon": -15.9744,
+    "name": "Nouakchott",
+    "country": "Mauritania",
+    "cc": "MR",
+    "sponsor": "A2 Ltd",
+    "isp_id": 250450,
+    "host": "speedtest.a2ict.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 55491,
+    "url": "http://speedtest.mattel.mr:8080/speedtest/upload.php",
+    "lat": 18.0783,
+    "lon": -15.9744,
+    "name": "Nouakchott",
+    "country": "Mauritania",
+    "cc": "MR",
+    "sponsor": "MATTEL S.A.",
+    "isp_id": 8350,
+    "host": "speedtest.mattel.mr.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "id": 55711,
+    "url": "http://speed.mauritel.mr:8080/speedtest/upload.php",
+    "lat": 18.0783,
+    "lon": -15.9744,
+    "name": "Nouakchott",
+    "country": "Mauritania",
+    "cc": "MR",
+    "sponsor": "Moov-Mauritel",
+    "isp_id": 16185,
+    "host": "speed.mauritel.mr.prod.hosts.ooklaserver.net:8080",
+    "continent": "Africa",
+    "subregion": "Western Africa"
+  }
+]

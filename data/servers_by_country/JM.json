@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1576,
+    "url": "http://speedtest.digicelbroadband.com:8080/speedtest/upload.php",
+    "lat": 17.9833,
+    "lon": -76.8,
+    "name": "Kingston",
+    "country": "Jamaica",
+    "cc": "JM",
+    "sponsor": "Digicel Jamaica",
+    "isp_id": 19187,
+    "host": "speedtest.digicelbroadband.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 14260,
+    "url": "http://speedtest1.flowjamaica.com:8080/speedtest/upload.php",
+    "lat": 18.0179,
+    "lon": -76.7827,
+    "name": "Kingston",
+    "country": "Jamaica",
+    "cc": "JM",
+    "sponsor": "FLOW Jamaica",
+    "isp_id": 25049,
+    "host": "speedtest1.flowjamaica.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 14292,
+    "url": "http://speedtest2.flowjamaica.com:8080/speedtest/upload.php",
+    "lat": 18.4762,
+    "lon": -77.8938,
+    "name": "Montego Bay",
+    "country": "Jamaica",
+    "cc": "JM",
+    "sponsor": "FLOW Jamaica",
+    "isp_id": 25049,
+    "host": "speedtest2.flowjamaica.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 52613,
+    "url": "http://speedtest-cay.digicelbroadband.com:8080/speedtest/upload.php",
+    "lat": 18.0364,
+    "lon": -77.0564,
+    "name": "St. Catherine",
+    "country": "Jamaica",
+    "cc": "JM",
+    "sponsor": "Digicel Jamaica",
+    "isp_id": 19187,
+    "host": "speedtest-cay.digicelbroadband.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  }
+]

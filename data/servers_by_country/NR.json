@@ -1,0 +1,16 @@
+[
+  {
+    "id": 68760,
+    "url": "http://speedtest1.digicelnauru.com:8080/speedtest/upload.php",
+    "lat": -0.5418,
+    "lon": 166.911,
+    "name": "Boe",
+    "country": "Nauru",
+    "cc": "NR",
+    "sponsor": "Digicel Nauru",
+    "isp_id": 104978,
+    "host": "speedtest1.digicelnauru.com.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Micronesia"
+  }
+]

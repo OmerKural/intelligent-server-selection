@@ -1,0 +1,44 @@
+[
+  {
+    "id": 31118,
+    "url": "http://ookla.mana.pf:8080/speedtest/upload.php",
+    "lat": -17.535,
+    "lon": -149.5696,
+    "name": "Papeete",
+    "country": "French Polynesia",
+    "cc": "PF",
+    "sponsor": "Vini",
+    "isp_id": 99064,
+    "host": "ookla.mana.pf.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Polynesia"
+  },
+  {
+    "id": 33163,
+    "url": "http://speedtest.pmt.pf:8080/speedtest/upload.php",
+    "lat": -17.5602,
+    "lon": -149.6079,
+    "name": "Faaa",
+    "country": "French Polynesia",
+    "cc": "PF",
+    "sponsor": "Vodafone Polynésie",
+    "isp_id": 165416,
+    "host": "speedtest.pmt.pf.prod.hosts.ooklaserver.net:8080",
+    "continent": "Oceania",
+    "subregion": "Polynesia"
+  },
+  {
+    "id": 64886,
+    "url": "http://speedtest4.ora.pf:8080/speedtest/upload.php",
+    "lat": -17.535,
+    "lon": -149.5696,
+    "name": "Papeete",
+    "country": "French Polynesia",
+    "cc": "PF",
+    "sponsor": "Ora Mobile",
+    "isp_id": 54889,
+    "host": "speedtest4.ora.pf:8080",
+    "continent": "Oceania",
+    "subregion": "Polynesia"
+  }
+]

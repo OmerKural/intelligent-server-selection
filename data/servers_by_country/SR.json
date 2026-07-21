@@ -1,0 +1,72 @@
+[
+  {
+    "id": 4175,
+    "url": "http://testmyspeed.digicelsr.com:8080/speedtest/upload.php",
+    "lat": 5.8667,
+    "lon": -55.1667,
+    "name": "Paramaribo",
+    "country": "Suriname",
+    "cc": "SR",
+    "sponsor": "Digicel Suriname N.V.",
+    "isp_id": 88964,
+    "host": "testmyspeed.digicelsr.com:8080",
+    "continent": "South America",
+    "subregion": "South America"
+  },
+  {
+    "id": 38426,
+    "url": "http://latour.speedtest.sr:8080/speedtest/upload.php",
+    "lat": 5.7967,
+    "lon": -55.2066,
+    "name": "Latour",
+    "country": "Suriname",
+    "cc": "SR",
+    "sponsor": "Telesur",
+    "isp_id": 12936,
+    "host": "latour.speedtest.sr:8080",
+    "continent": "South America",
+    "subregion": "South America"
+  },
+  {
+    "id": 38427,
+    "url": "http://balona.speedtest.sr:8080/speedtest/upload.php",
+    "lat": 5.8231,
+    "lon": -55.1982,
+    "name": "Balona",
+    "country": "Suriname",
+    "cc": "SR",
+    "sponsor": "Telesur",
+    "isp_id": 12936,
+    "host": "balona.speedtest.sr:8080",
+    "continent": "South America",
+    "subregion": "South America"
+  },
+  {
+    "id": 38439,
+    "url": "http://nickerie.speedtest.sr:8080/speedtest/upload.php",
+    "lat": 5.5855,
+    "lon": -56.8311,
+    "name": "Nickerie",
+    "country": "Suriname",
+    "cc": "SR",
+    "sponsor": "Telesur",
+    "isp_id": 12936,
+    "host": "nickerie.speedtest.sr:8080",
+    "continent": "South America",
+    "subregion": "South America"
+  },
+  {
+    "id": 70519,
+    "url": "http://speedtest.parbo.net:8080/speedtest/upload.php",
+    "lat": 5.8667,
+    "lon": -55.1667,
+    "name": "Paramaribo",
+    "country": "Suriname",
+    "cc": "SR",
+    "sponsor": "RPBG Parbonet",
+    "isp_id": 16976,
+    "host": "speedtest.parbo.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "South America",
+    "subregion": "South America"
+  }
+]

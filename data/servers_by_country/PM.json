@@ -1,0 +1,16 @@
+[
+  {
+    "id": 24472,
+    "url": "http://speedtest-sp-02.cheznoo.net:8080/speedtest/upload.php",
+    "lat": 46.7758,
+    "lon": -56.1806,
+    "name": "Saint-Pierre",
+    "country": "Saint Pierre and Miquelon",
+    "cc": "PM",
+    "sponsor": "SPM Telecom",
+    "isp_id": 40987,
+    "host": "speedtest-sp-02.cheznoo.net:8080",
+    "continent": "North America",
+    "subregion": "Northern America"
+  }
+]

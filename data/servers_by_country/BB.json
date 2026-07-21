@@ -1,0 +1,30 @@
+[
+  {
+    "id": 13392,
+    "url": "http://speedtest.digicelbarbados.net:8080/speedtest/upload.jsp",
+    "lat": 13.1058,
+    "lon": -59.6131,
+    "name": "Bridgetown",
+    "country": "Barbados",
+    "cc": "BB",
+    "sponsor": "Digicel (Barbados)",
+    "isp_id": 30847,
+    "host": "speedtest.digicelbarbados.net.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  },
+  {
+    "id": 14751,
+    "url": "http://speedtest.flowbarbados.co:8080/speedtest/upload.php",
+    "lat": 13.0969,
+    "lon": -59.6145,
+    "name": "Bridgetown",
+    "country": "Barbados",
+    "cc": "BB",
+    "sponsor": "FLOW Barbados",
+    "isp_id": 137475,
+    "host": "speedtest.flowbarbados.co.prod.hosts.ooklaserver.net:8080",
+    "continent": "North America",
+    "subregion": "Caribbean"
+  }
+]
