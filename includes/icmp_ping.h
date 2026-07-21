@@ -22,6 +22,8 @@
 
 using namespace std::chrono;
 
+#define DEFAULT_INTERVAL_MS 100
+
 class ICMPPing {
 public:
     void set_interval(unsigned int value) { interval = milliseconds(value); }
@@ -31,7 +33,7 @@ public:
     ICMPPing(ICMPSocket& raw_sock);
 
 private:
-    steady_clock::duration interval = milliseconds(500);
+    steady_clock::duration interval = milliseconds(DEFAULT_INTERVAL_MS);
 
     struct PendingPing{
         int seq;

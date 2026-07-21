@@ -10,9 +10,10 @@ using json = nlohmann::json;
 
 class Server {
 public:
-    unsigned int id;
-    std::string city, country, sponsor;
-    std::string hostname, port;
+    double lat, lon;
+    std::string cc;
+    std::string host;
+    std::string sponsor;
 
     addrinfo* ipinfo;
     std::string ip_str;
@@ -23,7 +24,7 @@ public:
     double score;
 
     Server();
-    Server(std::string hostname);
+    Server(std::string host);
 
     bool is_unreachable() { return !record.is_reachable; }
 
@@ -31,7 +32,9 @@ public:
 
     bool operator<(const Server& s) { return score < s.score; }
 
-    void resolve_hostname();
+    int resolve_hostname();
+
+    void print();
 
 private:
     double calculate_score(json& data);

@@ -67,7 +67,7 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    const std::string servers_path = "data/servers.json";
+    const std::string servers_path = "data/test_servers.json";
     ServerPool pool;
     pool.load_from(servers_path);
     pool.load_history();

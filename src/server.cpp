@@ -28,24 +28,27 @@ double Server::calculate_score(json& data) {
     return score;
 }
 
-void Server::resolve_hostname() {
+int Server::resolve_hostname() {
     addrinfo hints{ .ai_family = AF_INET }; // * IPV4 but may also get IPV6... Must fix
 
     // NOTE: ICMP packets don't need ports, hence the nullptr.
-    int res = getaddrinfo(hostname.c_str(), nullptr, &hints, &ipinfo);
+    int res = getaddrinfo(host.c_str(), nullptr, &hints, &ipinfo);
     if (res != 0) {
-        throw std::runtime_error(std::string("getaddrinfo() failed: ") + gai_strerror(res));
+        printf("getaddrinfo() failed: %s\n", gai_strerror(res));
+        return -1;
     }
 
     sockaddr_in* ipv4 = reinterpret_cast<sockaddr_in*>(ipinfo->ai_addr);
     char ip_str_buffer[INET_ADDRSTRLEN];
     inet_ntop(AF_INET, &ipv4->sin_addr, ip_str_buffer, sizeof(ip_str_buffer));
     ip_str = ip_str_buffer;
+
+    return 0;
 }
 
 Server::Server() : record(ServerRecord{}), score(-1) {}
-Server::Server(std::string hostname) {
-    this->hostname = hostname;
+Server::Server(std::string host) {
+    this->host = host;
     resolve_hostname();
 }
 
@@ -98,4 +101,11 @@ void Server::save_record() {
     data[ip_str] = server_history;
 
     write_json("data/server_history.json", data);
+}
+
+void Server::print() {
+    std::cout << "Server: " << host << " (" << ip_str << ")\n";
+    std::cout << "Latitude: " << lat << ", Longitude: " << lon << "\n";
+    std::cout << "Country Code: " << cc << ", Sponsor: " << sponsor << "\n";
+    std::cout << "-----------------------------------\n";
 }

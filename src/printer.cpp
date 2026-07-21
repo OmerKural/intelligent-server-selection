@@ -1,7 +1,7 @@
 #include "printer.h"
 
 void printer::print_ping_results(const Server& server, const std::vector<PingResult>& results) {
-    std::cout << "\nPING " << server.hostname << " (" << server.ip_str << ")\n";
+    std::cout << "\nPING " << server.host << " (" << server.ip_str << ")\n";
 
     if (!server.record.is_reachable) {
         std::cout << "╭─────────────────────────╮\n";
@@ -60,7 +60,7 @@ void printer::print_ranking(ServerPool& pool) {
         else {
             std::cout <<
                 std::setw(4) << std::left << j++ << " | " <<
-                std::setw(100) << std::left << pool[i].hostname <<
+                std::setw(100) << std::left << pool[i].host <<
                 std::setw(20) << std::left << pool[i].ip_str << " | score: " <<
                 std::setw(10) << std::left << pool[i].score <<
                 '\n';
@@ -72,7 +72,7 @@ void printer::print_ranking(ServerPool& pool) {
     for (size_t i = 0; i < unreachable.size(); i++) {
         std::cout <<
             std::setw(4) << std::left << i << " | " <<
-            std::setw(100) << std::left << pool[i].hostname <<
+            std::setw(100) << std::left << pool[i].host <<
             std::setw(20) << std::left << pool[i].ip_str << " | score: " <<
             std::setw(10) << std::left << pool[i].score <<
             '\n';

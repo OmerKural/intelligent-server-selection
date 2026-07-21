@@ -7,24 +7,22 @@ void ServerPool::load_from(const std::string& path) {
     json data = parse_json(path);
     for (const auto& item : data) {
         Server s;
-        s.id = item.at("id").get<unsigned int>();
-        s.city = item.at("city").get<std::string>();
-        s.country = item.at("country").get<std::string>();
+        s.lat = item.at("lat").get<double>();
+        s.lon = item.at("lon").get<double>();
+        s.cc = item.at("cc").get<std::string>();
         s.sponsor = item.at("sponsor").get<std::string>();
 
         std::string host = item.at("host").get<std::string>();
         auto pos = host.find(':');
-        if (pos != std::string::npos) {
-            s.hostname = host.substr(0, pos);
-            s.port = host.substr(pos + 1, host.size() - pos - 1);
-        }
-        else {
-            s.hostname = host;
-            s.port = -1;
-            printf("No port found in host address %s\n", s.hostname.c_str());
-        }
+        s.host = host.substr(0, pos);
 
-        s.resolve_hostname();
+        int res = s.resolve_hostname();
+        if (res != 0) {
+            std::cout << "Skipping server due to hostname resolution failure: " << s.host << std::endl;
+            continue;
+        }
+        
+        s.print();
 
         pool.push_back(s);
     }
@@ -52,11 +50,11 @@ void ServerPool::save_ranking(const std::string& path) {
 
         json entry = {
             {"rank", place++},
-            {"id", s.id},
-            {"hostname", s.hostname},
+            {"lat", s.lat},
+            {"lon", s.lon},
+            {"host", s.host},
             {"ip", s.ip_str},
-            {"city", s.city},
-            {"country", s.country},
+            {"cc", s.cc},
             {"sponsor", s.sponsor},
             {"score", s.score},
             {"avg_rtt_ms", s.record.avg_rtt_ms},
