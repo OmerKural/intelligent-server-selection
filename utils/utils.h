@@ -29,7 +29,6 @@ inline json parse_json(const std::string& path) {
 
 inline void write_json(const std::string& path, json& data) {
     std::ofstream f(path);
-    std::cout << data.dump(4) << std::endl;
     f << data.dump(4);
     f.close();
 }

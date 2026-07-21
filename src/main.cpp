@@ -1,10 +1,40 @@
 #include <unistd.h>
+#include <cstdio>
+#include <cstring>
 
 #include "icmp_ping.h"
 #include "utils.h"
 #include "server_pool.h"
 #include "ping_result.h"
 #include "printer.h"
+
+void print_usage(const char* prog_name) {
+    printf(
+        "Usage: %s [OPTIONS]\n"
+        "\n"
+        "Measure network metrics (RTT, jitter, packet loss) against a pool of\n"
+        "SpeedTest servers and rank them by score.\n"
+        "\n"
+        "Options:\n"
+        "  -t              Test (ping) every server in data/servers.json and\n"
+        "                  save the results to data/server_history.json.\n"
+        "  -r              Rank servers using existing history data and print\n"
+        "                  the ranking to stdout.\n"
+        "  -i <seconds>    Interval between pings when testing (default: 0.5).\n"
+        "                  Minimum is 0.05 seconds. Requires -t.\n"
+        "  -o [filename]   Write the ranking to output/<filename> as JSON.\n"
+        "                  Defaults to \"ranking.json\" if no name is given.\n"
+        "                  Requires -r to produce a populated ranking.\n"
+        "  -h              Show this help message and exit.\n"
+        "\n"
+        "Examples:\n"
+        "  %s -t                    Test all servers with default interval\n"
+        "  %s -t -i 0.2             Test all servers, 200ms between pings\n"
+        "  %s -r                    Rank servers from existing history\n"
+        "  %s -t -r -o result.json  Test, rank, and save to output/result.json\n",
+        prog_name, prog_name, prog_name, prog_name, prog_name
+    );
+}
 
 void test_servers(ServerPool& pool, unsigned int interval) {
     ICMPSocket sock;
@@ -30,6 +60,13 @@ void rank_servers(ServerPool& pool) {
 }
 
 int main(int argc, char* argv[]) {
+    for (int i = 1; i < argc; i++) {
+        if (std::strcmp(argv[i], "--help") == 0) {
+            print_usage(argv[0]);
+            return EXIT_SUCCESS;
+        }
+    }
+
     const std::string servers_path = "data/servers.json";
     ServerPool pool;
     pool.load_from(servers_path);
@@ -42,9 +79,13 @@ int main(int argc, char* argv[]) {
     bool do_test = false;
     bool do_rank = false;
     bool do_output = false;
+    bool interval_set = false;
 
-    while ((opt = getopt(argc, argv, "tri:o:")) != -1) {
+    while ((opt = getopt(argc, argv, "htri:o:")) != -1) {
         switch (opt) {
+        case 'h':
+            print_usage(argv[0]);
+            return EXIT_SUCCESS;
         case 't':
             do_test = true;
             break;
@@ -58,17 +99,32 @@ int main(int argc, char* argv[]) {
                 throw std::runtime_error("Interval can be set to minimum 0.05 s.");
             }
             ping_interval_ms = value * 1000;
+            interval_set = true;
             break;
         }
         case 'o':
-            if (optarg != "") {
+            if (std::strcmp(optarg, "") != 0) {
                 output_filename = optarg;
             }
             do_output = true;
             break;
         default:
+            print_usage(argv[0]);
             exit(EXIT_FAILURE);
         }
+    }
+
+    if (interval_set && !do_test) {
+        throw std::runtime_error("-i has no effect without -t (nothing is being tested).");
+    }
+
+    if (do_output && !do_rank) {
+        throw std::runtime_error("-o requires -r (nothing to save without ranking first).");
+    }
+
+    if (!do_test && !do_rank && !do_output) {
+        print_usage(argv[0]);
+        return EXIT_SUCCESS;
     }
 
     if (do_test) {

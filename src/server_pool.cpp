@@ -42,10 +42,6 @@ void ServerPool::load_history() {
 }
 
 void ServerPool::save_ranking(const std::string& path) {
-    if (!std::is_sorted(pool.begin(), pool.end())) {
-        rank();
-    }
-
     json ranking = json::array();
     
     unsigned int place = 1;
@@ -72,4 +68,6 @@ void ServerPool::save_ranking(const std::string& path) {
     }
 
     write_json(path, ranking);
+
+    std::cout << "Ranking saved to " << path << '\n';
 }
