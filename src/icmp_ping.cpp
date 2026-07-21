@@ -88,8 +88,7 @@ std::vector<PingResult> ICMPPing::ping(Server& server, size_t count) {
     uint16_t seq = 0;
     while (seq < count || !pending.empty()) {
         send_next(server, seq, count);
-
-        // poll
+        
         int poll_timeout_ms = calc_timeout();
         pollfd pfd{ .fd = sock->get(), .events = POLLIN };
         int ret_poll = poll(&pfd, 1, poll_timeout_ms);

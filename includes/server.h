@@ -18,6 +18,7 @@ public:
     std::string ip_str;
 
     ServerRecord record;
+    bool is_tested = false;
 
     double score;
 

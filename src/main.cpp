@@ -16,6 +16,7 @@ void test_servers(ServerPool& pool, unsigned int interval) {
     for (Server& s : pool) {
         auto r = icmp.ping(s, 10);
         bool is_reachable = s.record.calculate(r);
+        s.is_tested = true;
         printer::print_ping_results(s, r);
         printer::print_record(is_reachable, s.record);
         s.save_record();
@@ -34,13 +35,15 @@ int main(int argc, char* argv[]) {
     pool.load_from(servers_path);
     pool.load_history();
 
+    std::string output_filename = "ranking.json";
     int ping_interval_ms = 500;
     int opt;
 
     bool do_test = false;
     bool do_rank = false;
+    bool do_output = false;
 
-    while ((opt = getopt(argc, argv, "tri:")) != -1) {
+    while ((opt = getopt(argc, argv, "tri:o:")) != -1) {
         switch (opt) {
         case 't':
             do_test = true;
@@ -57,6 +60,12 @@ int main(int argc, char* argv[]) {
             ping_interval_ms = value * 1000;
             break;
         }
+        case 'o':
+            if (optarg != "") {
+                output_filename = optarg;
+            }
+            do_output = true;
+            break;
         default:
             exit(EXIT_FAILURE);
         }
@@ -68,6 +77,10 @@ int main(int argc, char* argv[]) {
 
     if (do_rank) {
         rank_servers(pool);
+    }
+
+    if (do_output) {
+        pool.save_ranking("output/" + output_filename);
     }
 
     return 0;

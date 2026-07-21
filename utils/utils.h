@@ -5,6 +5,7 @@
 #include <fstream>
 #include <regex>
 #include <nlohmann/json.hpp>
+#include <iostream>
 
 #include "server.h"
 
@@ -26,8 +27,9 @@ inline json parse_json(const std::string& path) {
     return data;
 }
 
-inline void write_json(const std::string& path, json &data) {
+inline void write_json(const std::string& path, json& data) {
     std::ofstream f(path);
+    std::cout << data.dump(4) << std::endl;
     f << data.dump(4);
     f.close();
 }

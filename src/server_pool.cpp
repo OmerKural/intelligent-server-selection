@@ -33,7 +33,43 @@ void ServerPool::load_from(const std::string& path) {
 void ServerPool::load_history() {
     json data = parse_json("data/server_history.json");
     for (Server& s : pool) {
-        s.record.is_reachable = data.at(s.ip_str.c_str()).value("is_reachable", false);
-        s.score = data.at(s.ip_str.c_str()).value("score", -1);
+        if (data.find(s.ip_str.c_str()) != data.end()) {
+            s.is_tested = true;
+            s.record.is_reachable = data.at(s.ip_str.c_str()).value("is_reachable", false);
+            s.score = data.at(s.ip_str.c_str()).value("score", -1);
+        }
     }
+}
+
+void ServerPool::save_ranking(const std::string& path) {
+    if (!std::is_sorted(pool.begin(), pool.end())) {
+        rank();
+    }
+
+    json ranking = json::array();
+    
+    unsigned int place = 1;
+    for (auto& s : pool) {
+        if (s.is_unreachable()) {
+            continue;
+        }
+
+        json entry = {
+            {"rank", place++},
+            {"id", s.id},
+            {"hostname", s.hostname},
+            {"ip", s.ip_str},
+            {"city", s.city},
+            {"country", s.country},
+            {"sponsor", s.sponsor},
+            {"score", s.score},
+            {"avg_rtt_ms", s.record.avg_rtt_ms},
+            {"jitter_ms", s.record.jitter_ms},
+            {"loss_percentage", s.record.loss_percentage},
+        };
+
+        ranking.push_back(entry);
+    }
+
+    write_json(path, ranking);
 }
