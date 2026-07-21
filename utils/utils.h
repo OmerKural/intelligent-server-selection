@@ -7,11 +7,18 @@
 #include <nlohmann/json.hpp>
 #include <iostream>
 
+
 #include "server.h"
 
 using json = nlohmann::json;
 
 inline json parse_json(const std::string& path) {
+    if (!std::filesystem::exists(path) || std::filesystem::is_empty(path)) {
+        std::ofstream f(path);
+        f << "{}";
+        f.close();
+    }
+
     std::ifstream f(path);
 
     if (!f.is_open()) {

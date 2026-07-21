@@ -28,7 +28,7 @@ public:
 
     bool is_unreachable() { return !record.is_reachable; }
 
-    void save_record();
+    void save_record(const std::string& cc);
 
     bool operator<(const Server& s) { return score < s.score; }
 

@@ -34,8 +34,7 @@ int Server::resolve_hostname() {
     // NOTE: ICMP packets don't need ports, hence the nullptr.
     int res = getaddrinfo(host.c_str(), nullptr, &hints, &ipinfo);
     if (res != 0) {
-        printf("getaddrinfo() failed: %s\n", gai_strerror(res));
-        return -1;
+        return res;
     }
 
     sockaddr_in* ipv4 = reinterpret_cast<sockaddr_in*>(ipinfo->ai_addr);
@@ -64,9 +63,9 @@ Server::Server(std::string host) {
     ? maybe: all time min rtt, all time max rtt as tiebreaker
 }
 */
-void Server::save_record() {
+void Server::save_record(const std::string& cc) {
     // ! do this once rather than recording each time
-    json data = parse_json("data/server_history.json");
+    json data = parse_json("data/server_records_by_country/" + cc + ".json");
     if (data.is_null()) {
         data = json::object();
     }

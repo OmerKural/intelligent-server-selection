@@ -36,7 +36,7 @@ void print_usage(const char* prog_name) {
     );
 }
 
-void test_servers(ServerPool& pool, unsigned int interval) {
+void test_servers(ServerPool& pool, unsigned int interval, std::string& cc) {
     ICMPSocket sock;
     sock.init();
     ICMPPing icmp(sock);
@@ -49,7 +49,7 @@ void test_servers(ServerPool& pool, unsigned int interval) {
         s.is_tested = true;
         printer::print_ping_results(s, r);
         printer::print_record(is_reachable, s.record);
-        s.save_record();
+        s.save_record(cc);
     }
 }
 
@@ -57,6 +57,12 @@ void rank_servers(ServerPool& pool) {
     pool.load_history();
     pool.rank();
     printer::print_ranking(pool);
+}
+
+void load_servers(ServerPool& pool, const std::string& cc) {
+    pool.load_from("data/servers_by_country/" + cc + ".json");
+    pool.load_history();
+    pool.rank();
 }
 
 int main(int argc, char* argv[]) {
@@ -67,21 +73,18 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    const std::string servers_path = "data/test_servers.json";
-    ServerPool pool;
-    pool.load_from(servers_path);
-    pool.load_history();
-
     std::string output_filename = "ranking.json";
+    std::string country_code = "TR";
     int ping_interval_ms = 500;
     int opt;
 
     bool do_test = false;
     bool do_rank = false;
     bool do_output = false;
+    bool country_set = false;
     bool interval_set = false;
 
-    while ((opt = getopt(argc, argv, "htri:o:")) != -1) {
+    while ((opt = getopt(argc, argv, "htri:o:c:")) != -1) {
         switch (opt) {
         case 'h':
             print_usage(argv[0]);
@@ -108,11 +111,16 @@ int main(int argc, char* argv[]) {
             }
             do_output = true;
             break;
+        case 'c':
+            country_code = optarg;
+            country_set = true;
+            break;
         default:
             print_usage(argv[0]);
             exit(EXIT_FAILURE);
         }
     }
+
 
     if (interval_set && !do_test) {
         throw std::runtime_error("-i has no effect without -t (nothing is being tested).");
@@ -127,14 +135,20 @@ int main(int argc, char* argv[]) {
         return EXIT_SUCCESS;
     }
 
-    if (do_test) {
-        test_servers(pool, ping_interval_ms);
+    ServerPool pool;
+    if (country_set) {
+        std::cout << "Using country code: " << country_code << std::endl;
+    } else {
+        std::cout << "No country code specified, using default: " << country_code << std::endl;
     }
-
+    load_servers(pool, country_code);
+    
+    if (do_test) {
+        test_servers(pool, ping_interval_ms, country_code);
+    }
     if (do_rank) {
         rank_servers(pool);
     }
-
     if (do_output) {
         pool.save_ranking("output/" + output_filename);
     }

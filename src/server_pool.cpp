@@ -5,7 +5,19 @@
 
 void ServerPool::load_from(const std::string& path) {
     json data = parse_json(path);
+
+    std::vector<std::pair<std::string, int>> failed_hosts;
+
+    int todo = data.size();
+    int failed = 0;
+    int success = 0;
+    std::cout << "Loading " << todo << " servers from " << path << std::endl;
     for (const auto& item : data) {
+        std::cout << "\rProgress: " << (success + failed) << "/" << todo
+            << " (" << ((success + failed) * 100.0 / todo) << "%)"
+            << " | failed = " << failed << " | success = " << success << "   "
+            << std::flush;
+
         Server s;
         s.lat = item.at("lat").get<double>();
         s.lon = item.at("lon").get<double>();
@@ -18,13 +30,19 @@ void ServerPool::load_from(const std::string& path) {
 
         int res = s.resolve_hostname();
         if (res != 0) {
-            std::cout << "Skipping server due to hostname resolution failure: " << s.host << std::endl;
+            failed++;
+            failed_hosts.push_back({s.host, res});
             continue;
         }
-        
-        s.print();
-
+        success++;
         pool.push_back(s);
+    }
+    std::cout << "\rProgress: " << (success + failed) << "/" << todo
+        << " (" << ((success + failed) * 100.0 / todo) << "%)"
+        << " | failed = " << failed << " | success = " << success << "   "
+        << std::flush << "\n";
+    for (const auto& [host, res] : failed_hosts) {
+        printf("getaddrinfo() failed: %s. Host: %s\n", gai_strerror(res), host.c_str());
     }
 }
 
@@ -41,7 +59,7 @@ void ServerPool::load_history() {
 
 void ServerPool::save_ranking(const std::string& path) {
     json ranking = json::array();
-    
+
     unsigned int place = 1;
     for (auto& s : pool) {
         if (s.is_unreachable()) {
