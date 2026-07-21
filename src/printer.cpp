@@ -68,13 +68,13 @@ void printer::print_ranking(ServerPool& pool) {
     }
 
     std::cout << "--------------------------------------------------\n";
+    std::cout << "Unreachable servers:\n";
 
     for (size_t i = 0; i < unreachable.size(); i++) {
         std::cout <<
             std::setw(4) << std::left << i << " | " <<
             std::setw(100) << std::left << pool[i].host <<
-            std::setw(20) << std::left << pool[i].ip_str << " | score: " <<
-            std::setw(10) << std::left << pool[i].score <<
+            std::setw(20) << std::left << pool[i].ip_str <<
             '\n';
     }
 }

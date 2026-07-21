@@ -51,11 +51,11 @@ void ServerPool::load_history(const std::string& cc) {
     for (Server& s : pool) {
         if (data.find(s.ip_str.c_str()) != data.end()) {
             s.is_tested = true;
-            s.score = data.at(s.ip_str.c_str()).value("score", -1);
+            s.score = data.at(s.ip_str.c_str()).value("score", -1.0);
         }
         else {
             s.is_tested = false;
-            s.score = -1;
+            s.score = -1.0;
         }
     }
 }
