@@ -14,19 +14,17 @@ public:
     std::string cc;
     std::string host;
     std::string sponsor;
+    
+    bool is_reachable;
+    ServerRecord record;
+    bool is_tested = false;
+    double score;
 
     addrinfo* ipinfo;
     std::string ip_str;
 
-    ServerRecord record;
-    bool is_tested = false;
-
-    double score;
-
     Server();
     Server(std::string host);
-
-    bool is_unreachable() { return !record.is_reachable; }
 
     void save_record(const std::string& cc);
 

@@ -45,24 +45,23 @@ void test_servers(ServerPool& pool, unsigned int interval, std::string& cc) {
 
     for (Server& s : pool) {
         auto r = icmp.ping(s, 10);
-        bool is_reachable = s.record.calculate(r);
+        s.is_reachable = s.record.calculate(r);
         s.is_tested = true;
         printer::print_ping_results(s, r);
-        printer::print_record(is_reachable, s.record);
+        printer::print_record(s.is_reachable, s.record);
         s.save_record(cc);
     }
 }
 
-void rank_servers(ServerPool& pool) {
-    pool.load_history();
+void rank_servers(ServerPool& pool, const std::string& cc) {
+    pool.load_history(cc);
     pool.rank();
     printer::print_ranking(pool);
 }
 
 void load_servers(ServerPool& pool, const std::string& cc) {
     pool.load_from("data/servers_by_country/" + cc + ".json");
-    pool.load_history();
-    pool.rank();
+    pool.load_history(cc);
 }
 
 int main(int argc, char* argv[]) {
@@ -147,10 +146,10 @@ int main(int argc, char* argv[]) {
         test_servers(pool, ping_interval_ms, country_code);
     }
     if (do_rank) {
-        rank_servers(pool);
+        rank_servers(pool, country_code);
     }
     if (do_output) {
-        pool.save_ranking("output/" + output_filename);
+        pool.save_ranking_output("output/" + output_filename);
     }
 
     return 0;

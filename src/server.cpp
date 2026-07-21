@@ -15,11 +15,11 @@
 */
 double Server::calculate_score(json& data) {
     if (!data["is_reachable"]) {
-        return -1;
+        return -1.0;
     }
 
-    double avg_rtt = data.value("avg_rtt", 0);
-    double avg_jitter = data.value("avg_jitter", 0);
+    double avg_rtt = data.value("avg_rtt", 0.0);
+    double avg_jitter = data.value("avg_jitter", 0.0);
 
     double score =
         0.6 * avg_rtt +
@@ -80,10 +80,10 @@ void Server::save_record(const std::string& cc) {
     double avg_jitter = server_history.value("avg_jitter", 0.0);
     double avg_loss = server_history.value("avg_loss", 0.0);
 
-    if (record.is_reachable) {
-        avg_rtt = (avg_rtt * count + record.avg_rtt_ms) / (count + 1);
-        avg_jitter = (avg_jitter * count + record.jitter_ms) / (count + 1);
-        avg_loss = (avg_loss * count + record.loss_percentage) / (count + 1);
+    if (is_reachable) {
+        avg_rtt = (avg_rtt * count + record.avg_rtt_ms) / (count + 1.0);
+        avg_jitter = (avg_jitter * count + record.jitter_ms) / (count + 1.0);
+        avg_loss = (avg_loss * count + record.loss_percentage) / (count + 1.0);
         count += 1;
     }
 
@@ -91,7 +91,7 @@ void Server::save_record(const std::string& cc) {
     server_history["avg_rtt"] = avg_rtt;
     server_history["avg_jitter"] = avg_jitter;
     server_history["avg_loss"] = avg_loss;
-    server_history["is_reachable"] = record.is_reachable;
+    server_history["is_reachable"] = is_reachable;
 
     score = calculate_score(server_history);
 
@@ -99,7 +99,7 @@ void Server::save_record(const std::string& cc) {
 
     data[ip_str] = server_history;
 
-    write_json("data/server_history.json", data);
+    write_json("data/server_records_by_country/" + cc + ".json", data);
 }
 
 void Server::print() {

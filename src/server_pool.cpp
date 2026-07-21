@@ -31,7 +31,7 @@ void ServerPool::load_from(const std::string& path) {
         int res = s.resolve_hostname();
         if (res != 0) {
             failed++;
-            failed_hosts.push_back({s.host, res});
+            failed_hosts.push_back({ s.host, res });
             continue;
         }
         success++;
@@ -46,23 +46,26 @@ void ServerPool::load_from(const std::string& path) {
     }
 }
 
-void ServerPool::load_history() {
-    json data = parse_json("data/server_history.json");
+void ServerPool::load_history(const std::string& cc) {
+    json data = parse_json("data/server_records_by_country/" + cc + ".json");
     for (Server& s : pool) {
         if (data.find(s.ip_str.c_str()) != data.end()) {
             s.is_tested = true;
-            s.record.is_reachable = data.at(s.ip_str.c_str()).value("is_reachable", false);
             s.score = data.at(s.ip_str.c_str()).value("score", -1);
+        }
+        else {
+            s.is_tested = false;
+            s.score = -1;
         }
     }
 }
 
-void ServerPool::save_ranking(const std::string& path) {
+void ServerPool::save_ranking_output(const std::string& path) {
     json ranking = json::array();
 
     unsigned int place = 1;
     for (auto& s : pool) {
-        if (s.is_unreachable()) {
+        if (!s.is_reachable) {
             continue;
         }
 

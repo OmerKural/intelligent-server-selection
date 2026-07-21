@@ -3,7 +3,7 @@
 void printer::print_ping_results(const Server& server, const std::vector<PingResult>& results) {
     std::cout << "\nPING " << server.host << " (" << server.ip_str << ")\n";
 
-    if (!server.record.is_reachable) {
+    if (!server.is_reachable) {
         std::cout << "╭─────────────────────────╮\n";
         std::cout << "│ Server unreachable.     │\n";
         std::cout << "╰─────────────────────────╯\n";
@@ -31,7 +31,7 @@ void printer::print_ping_results(const Server& server, const std::vector<PingRes
         else {
             std::cout << std::left << std::setw(8) << "Timeout"
                 << std::right
-                << " │  - │   -  │      -     │\n";
+                <<                " │  -  │   -   │      -     │\n";
         }
     }
 
@@ -54,7 +54,7 @@ void printer::print_ranking(ServerPool& pool) {
     std::vector<Server> unreachable;
 
     for (size_t i = 0, j = 0; i < pool.size(); i++) {
-        if (pool[i].is_unreachable()) {
+        if (!pool[i].is_reachable) {
             unreachable.push_back(pool[i]);
         }
         else {

@@ -8,7 +8,7 @@
 class ServerPool {
 public:
     void load_from(const std::string& path);
-    void load_history();
+    void load_history(const std::string& cc);
     
     auto begin() { return pool.begin(); }
     auto end() { return pool.end();}
@@ -16,7 +16,7 @@ public:
     auto end() const { return pool.end(); }
     
     void rank() { std::sort(pool.begin(), pool.end()); }
-    void save_ranking(const std::string& path);
+    void save_ranking_output(const std::string& path);
         
     size_t size() { return pool.size(); }
 
