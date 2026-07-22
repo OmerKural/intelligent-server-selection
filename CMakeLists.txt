@@ -5,8 +5,18 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_executable(intelligent-server-selection 
-    src/main.cpp
+include(FetchContent)
+
+FetchContent_Declare(
+    json
+    URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+)
+
+FetchContent_MakeAvailable(json)
+
+
+# Reusable library
+add_library(core
     src/icmp_ping.cpp
     src/server.cpp
     src/server_record.cpp
@@ -16,12 +26,25 @@ add_executable(intelligent-server-selection
     src/printer.cpp
 )
 
-target_include_directories(intelligent-server-selection PRIVATE includes)
-target_include_directories(intelligent-server-selection PRIVATE utils)
+target_include_directories(core PUBLIC
+    ${PROJECT_SOURCE_DIR}/includes
+    ${PROJECT_SOURCE_DIR}/utils
+)
 
-include(FetchContent)
+target_link_libraries(core PUBLIC
+    nlohmann_json::nlohmann_json
+)
 
-FetchContent_Declare(json URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz)
-FetchContent_MakeAvailable(json)
 
-target_link_libraries(intelligent-server-selection PRIVATE nlohmann_json::nlohmann_json)
+# Main executable
+add_executable(intelligent-server-selection
+    src/main.cpp
+)
+
+target_link_libraries(intelligent-server-selection PRIVATE
+    core
+)
+
+
+# Tests
+add_subdirectory(tests)
