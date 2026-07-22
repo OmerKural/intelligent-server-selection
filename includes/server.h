@@ -22,6 +22,7 @@ public:
 
     addrinfo* ipinfo;
     std::string ip_str;
+    in_addr ip_addr;
 
     Server();
     Server(std::string host);

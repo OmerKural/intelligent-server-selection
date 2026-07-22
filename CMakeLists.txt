@@ -17,7 +17,8 @@ FetchContent_MakeAvailable(json)
 
 # Reusable library
 add_library(core
-    src/icmp_ping.cpp
+    src/ping_engine.cpp
+    src/ping_session.cpp
     src/server.cpp
     src/server_record.cpp
     src/server_pool.cpp

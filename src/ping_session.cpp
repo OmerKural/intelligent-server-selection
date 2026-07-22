@@ -2,22 +2,35 @@
 #include "icmp_header.h"
 
 PingSession::PingSession(Server& server, ICMPSocket& sock) : server(server), sock(sock) {
-    results = std::vector<PingResult>();
+    results = std::vector<PingResult>(count);
     timeout = steady_clock::now();
     seq = 0;
-    all_done = false;
-    is_pending = false;
+    pending_seq = -1;
+    done = false;
+    pending = false;
 }
 
-bool PingSession::is_ready() {
-    steady_clock::time_point now = steady_clock::now();
-    return (now >= timeout && !is_pending);
+void PingSession::expire() {
+    results[pending_seq].is_received = false;
+    pending = false;
 }
 
-void PingSession::send_ping() {
+void PingSession::send() {
     ICMPHeader hdr(seq);
     sock.send(server, hdr.get());
+    sent_at = steady_clock::now();
+    pending_seq = seq;
     timeout = steady_clock::now() + milliseconds(TIMEOUT_MS);
+    pending = true;
     seq = seq + 1;
-    is_pending = true;
+    
+    if (seq >= count) {
+        done = true;
+        return;
+    }
+}
+
+void PingSession::receive(PingResult& res) {
+    pending = false;
+    results[res.seq] = res;
 }

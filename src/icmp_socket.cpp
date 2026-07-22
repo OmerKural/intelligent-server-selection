@@ -29,7 +29,7 @@ void ICMPSocket::send(const Server& server, const icmphdr& hdr) const {
     }
 }
 
-int ICMPSocket::receive(icmphdr& rcv_icmphdr) {
+ReplyInfo ICMPSocket::receive() {
     char packet_buffer[1024]; // ip header
     sockaddr server_addr{};
     socklen_t server_addr_len = sizeof(server_addr);
@@ -45,19 +45,29 @@ int ICMPSocket::receive(icmphdr& rcv_icmphdr) {
 
     if (received == -1) {
         if (errno == EWOULDBLOCK || errno == EAGAIN) {
-            return -1;
+            return ReplyInfo{.flag = -1};
         }
         throw std::runtime_error(std::string("recvfrom() failed: ") + strerror(errno));
     }
 
-    if (received < sizeof(ip)) return 0;
+    if (received < sizeof(ip)) {
+        return ReplyInfo{.flag = 0};
+    }
 
     ip* rcv_ip_hdr = reinterpret_cast<ip*>(packet_buffer);
     unsigned int offset = rcv_ip_hdr->ip_hl * 4;
 
-    if (received < offset + sizeof(icmphdr)) return 0;
+    if (received < offset + sizeof(icmphdr)) {
+        return ReplyInfo{.flag = 0};
+    }
 
-    rcv_icmphdr = *reinterpret_cast<icmphdr*>(packet_buffer + offset);
+    icmphdr* rcv_icmphdr = reinterpret_cast<icmphdr*>(packet_buffer + offset);
 
-    return received;
+    return ReplyInfo{
+        .flag = 1,
+        .id = rcv_icmphdr->un.echo.id,
+        .seq = rcv_icmphdr->un.echo.sequence,
+        .type = rcv_icmphdr->type,
+        .ip_addr = rcv_ip_hdr->ip_src.s_addr
+    };
 }

@@ -78,3 +78,28 @@ void printer::print_ranking(ServerPool& pool) {
             '\n';
     }
 }
+
+void printer::print_ping_results(const std::vector<PingResult>& results)
+{
+    std::cout << "\n"
+              << "┌─────┬──────────┬───────┬─────┬─────────┐\n"
+              << "│ Seq │ Status   │ Bytes │ TTL │ RTT     │\n"
+              << "├─────┼──────────┼───────┼─────┼─────────┤\n";
+
+    for (const auto& r : results) {
+        std::cout << "│ "
+                  << std::setw(3) << r.seq << " │ "
+                  << std::setw(8) << (r.is_received ? "OK" : "LOST") << " │ "
+                  << std::setw(5) << (r.bytes == -1 ? 0 : r.bytes) << " │ "
+                  << std::setw(3) << (r.ttl == -1 ? 0 : r.ttl) << " │ ";
+
+        if (r.rtt_us >= 0)
+            std::cout << std::setw(5) << r.rtt_us / 1000.0 << " ms";
+        else
+            std::cout << std::setw(8) << "-";
+
+        std::cout << " │\n";
+    }
+
+    std::cout << "└─────┴──────────┴───────┴─────┴─────────┘\n";
+}

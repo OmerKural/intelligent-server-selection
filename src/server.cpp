@@ -38,9 +38,12 @@ int Server::resolve_hostname() {
     }
 
     sockaddr_in* ipv4 = reinterpret_cast<sockaddr_in*>(ipinfo->ai_addr);
+
     char ip_str_buffer[INET_ADDRSTRLEN];
     inet_ntop(AF_INET, &ipv4->sin_addr, ip_str_buffer, sizeof(ip_str_buffer));
     ip_str = ip_str_buffer;
+
+    ip_addr = ipv4->sin_addr;
 
     return 0;
 }

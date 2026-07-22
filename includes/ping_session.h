@@ -16,12 +16,21 @@ using namespace std::chrono;
 class PingSession {
 public:
     PingSession(Server& server, ICMPSocket& sock);
-    
-    void send_ping();
 
-    bool is_ready();
+    void send();
+    void receive(PingResult& res);
 
-    steady_clock::time_point next_wake() { return timeout; }
+    void expire();
+
+    bool is_timed_out() const { return (steady_clock::now() >= timeout); }
+    bool is_expired() const { return (is_timed_out() && pending); }
+    bool is_ready() const { return (is_timed_out() && !pending); }
+    bool is_done() const { return (done && !pending); }
+    uint32_t get_addr() const { return server.ip_addr.s_addr; }
+    uint16_t get_pending_seq() const { return pending_seq; }
+    std::vector<PingResult> get_results() { return std::move(results); }
+    steady_clock::time_point next_wake() const { return timeout; }
+    steady_clock::time_point get_sent_at() const { return sent_at; }
 
 private:
     std::vector<PingResult> results;
@@ -30,10 +39,13 @@ private:
 
     const ICMPSocket& sock;
     const Server& server;
-    
+
     steady_clock::time_point timeout;
+    steady_clock::time_point sent_at;
 
     uint16_t seq;
-    bool all_done;
-    bool is_pending;
+    uint16_t pending_seq;
+
+    bool done;
+    bool pending;
 };

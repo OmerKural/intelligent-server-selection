@@ -9,14 +9,19 @@ public:
     PingEngine(ServerPool& pool, ICMPSocket& sock);
     
     void start();
+    std::vector<std::vector<PingResult>> get_ping_results();
 
 private:
     std::vector<PingSession> sessions;
 
     ICMPSocket& sock;
     
-    void try_send(PingSession& session);
-    void try_receive(PingSession& session);
+    void try_send();
+    void try_receive();
+
+    bool all_sessions_done();
 
     int calc_timeout();
+    void expire_timeouts();
+
 };

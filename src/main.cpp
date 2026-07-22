@@ -2,7 +2,8 @@
 #include <cstdio>
 #include <cstring>
 
-#include "icmp_ping.h"
+#include "ping_engine.h"
+#include "ping_session.h"
 #include "utils.h"
 #include "server_pool.h"
 #include "ping_result.h"
@@ -42,19 +43,18 @@ void print_usage(const char* prog_name) {
 void test_servers(ServerPool& pool, unsigned int interval, std::string& cc) {
     ICMPSocket sock;
     sock.init();
-    ICMPPing icmp(sock);
+    PingEngine ping(pool, sock);
 
-    icmp.set_interval(interval);
+    // icmp.set_interval(interval);
 
-    for (Server& s : pool) {
-        float elapsed;
-        auto r = icmp.ping(s, 10, elapsed);
-        s.is_reachable = s.record.calculate(r);
-        s.is_tested = true;
-        printer::print_ping_results(s, r);
-        printer::print_statistics(s.is_reachable, s.record, elapsed);
-        s.save_record(cc);
-    }
+    float elapsed;
+    ping.start();
+    std::vector<std::vector<PingResult>> r = ping.get_ping_results();
+    // s.is_reachable = s.record.calculate(r);
+    // s.is_tested = true;
+    // printer::print_ping_results(s, r);
+    // printer::print_statistics(s.is_reachable, s.record, elapsed);
+    // s.save_record(cc);
 }
 
 void rank_servers(ServerPool& pool, const std::string& cc) {
