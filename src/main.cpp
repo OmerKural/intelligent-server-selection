@@ -16,23 +16,27 @@ void print_usage(const char* prog_name) {
         "SpeedTest servers and rank them by score.\n"
         "\n"
         "Options:\n"
-        "  -t              Test (ping) every server in data/servers.json and\n"
-        "                  save the results to data/server_history.json.\n"
+        "  -t              Test (ping) every server in the selected country and\n"
+        "                  save the results to data/server_history/.\n"
         "  -r              Rank servers using existing history data and print\n"
         "                  the ranking to stdout.\n"
+        "  -c <CC>         Two-letter ISO country code used to select the server\n"
+        "                  list (default: TR). Example: TR, DE, US.\n"
         "  -i <seconds>    Interval between pings when testing (default: 0.5).\n"
         "                  Minimum is 0.05 seconds. Requires -t.\n"
-        "  -o [filename]   Write the ranking to output/<filename> as JSON.\n"
+        "  -o [filename]   Save the ranking as JSON to output/<filename>.\n"
         "                  Defaults to \"ranking.json\" if no name is given.\n"
-        "                  Requires -r to produce a populated ranking.\n"
+        "                  Requires -r.\n"
         "  -h              Show this help message and exit.\n"
         "\n"
         "Examples:\n"
-        "  %s -t                    Test all servers with default interval\n"
-        "  %s -t -i 0.2             Test all servers, 200ms between pings\n"
-        "  %s -r                    Rank servers from existing history\n"
-        "  %s -t -r -o result.json  Test, rank, and save to output/result.json\n",
-        prog_name, prog_name, prog_name, prog_name, prog_name
+        "  %s -t                        Test Turkish servers\n"
+        "  %s -t -c DE                  Test German servers\n"
+        "  %s -t -i 0.2                 Test all servers, 200 ms between pings\n"
+        "  %s -r -c US                  Rank U.S. servers from history\n"
+        "  %s -t -r -c NL -o result.json\n"
+        "                               Test, rank, and save output/result.json\n",
+        prog_name, prog_name, prog_name, prog_name, prog_name, prog_name
     );
 }
 
@@ -119,7 +123,6 @@ int main(int argc, char* argv[]) {
             exit(EXIT_FAILURE);
         }
     }
-
 
     if (interval_set && !do_test) {
         throw std::runtime_error("-i has no effect without -t (nothing is being tested).");
