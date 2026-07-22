@@ -6,7 +6,6 @@
 #include "ping_session.h"
 #include "utils.h"
 #include "server_pool.h"
-#include "ping_result.h"
 #include "printer.h"
 
 void print_usage(const char* prog_name) {

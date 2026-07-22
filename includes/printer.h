@@ -4,7 +4,6 @@
 #include <vector>
 #include <iomanip>
 
-#include "ping_result.h"
 #include "server_record.h"
 #include "server.h"
 #include "server_pool.h"

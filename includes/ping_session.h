@@ -5,7 +5,6 @@
 #include <chrono>
 
 #include "server.h"
-#include "ping_result.h"
 #include "icmp_socket.h"
 
 #define PING_COUNT 10
