@@ -30,12 +30,11 @@ void print_usage(const char* prog_name) {
         "  -h              Show this help message and exit.\n"
         "\n"
         "Examples:\n"
-        "  %s -t                        Test Turkish servers\n"
-        "  %s -t -c DE                  Test German servers\n"
-        "  %s -t -i 0.2                 Test all servers, 200 ms between pings\n"
-        "  %s -r -c US                  Rank U.S. servers from history\n"
-        "  %s -t -r -c NL -o result.json\n"
-        "                               Test, rank, and save output/result.json\n",
+        "  %s -t                            Test Turkish servers\n"
+        "  %s -t -c DE                      Test German servers\n"
+        "  %s -t -i 0.2                     Test all servers, 200 ms between pings\n"
+        "  %s -r -c US                      Rank U.S. servers from history\n"
+        "  %s -t -r -c NL -o result.json    Test, rank, and save output/result.json\n",
         prog_name, prog_name, prog_name, prog_name, prog_name, prog_name
     );
 }
@@ -48,11 +47,12 @@ void test_servers(ServerPool& pool, unsigned int interval, std::string& cc) {
     icmp.set_interval(interval);
 
     for (Server& s : pool) {
-        auto r = icmp.ping(s, 10);
+        float elapsed;
+        auto r = icmp.ping(s, 10, elapsed);
         s.is_reachable = s.record.calculate(r);
         s.is_tested = true;
         printer::print_ping_results(s, r);
-        printer::print_record(s.is_reachable, s.record);
+        printer::print_statistics(s.is_reachable, s.record, elapsed);
         s.save_record(cc);
     }
 }

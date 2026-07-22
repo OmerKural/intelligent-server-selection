@@ -47,17 +47,19 @@ std::pair<double, double> ServerRecord::calculate_minmax_rtt(const std::vector<P
     );
 }
 
-double ServerRecord::calculate_total_rtt(const std::vector<PingResult>& valid) {
-    return std::accumulate(
+double ServerRecord::calculate_avg_rtt(const std::vector<PingResult>& valid) {
+    double total = std::accumulate(
         valid.begin(), valid.end(),
         0.0,
         [](double total, const PingResult& pr) { return total + pr.rtt_us; }
     ) / 1000.0;
+
+    return total / (sent - lost);
 }
 
 bool ServerRecord::calculate(const std::vector<PingResult>& results) {
     sent = results.size();
-    loss = calculate_loss(results);
+    lost = calculate_loss(results);
 
     int received = get_total_received();
 
@@ -79,11 +81,9 @@ bool ServerRecord::calculate(const std::vector<PingResult>& results) {
 
     jitter_ms = calculate_jitter(valid);
 
-    total_rtt_ms = calculate_total_rtt(valid);
+    avg_rtt_ms = calculate_avg_rtt(valid);
 
-    avg_rtt_ms = total_rtt_ms / received;
-
-    loss_percentage = 100.f * loss / sent;
+    loss_percentage = 100.f * lost / sent;
 
     return true;
 }

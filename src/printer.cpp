@@ -38,9 +38,9 @@ void printer::print_ping_results(const Server& server, const std::vector<PingRes
     std::cout << "╰──────┴──────────┴─────┴───────┴────────────╯\n";
 }
 
-void printer::print_record(int is_reachable, ServerRecord& record) {
+void printer::print_statistics(int is_reachable, ServerRecord& record, float elapsed) {
     printf("%u packets transmitted, %u received, %.2f%% packet loss, time %.3fms\n",
-        record.sent, record.get_total_received(), record.loss_percentage, record.total_rtt_ms
+        record.sent, record.get_total_received(), record.loss_percentage, elapsed
     );
     if (is_reachable) {
         printf("rtt min/avg/max/jitter = %.3f/%.3f/%.3f/%.3f ms\n",

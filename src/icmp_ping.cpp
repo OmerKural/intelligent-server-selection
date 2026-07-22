@@ -27,9 +27,10 @@ int ICMPPing::calc_timeout() {
     return poll_timeout_ms;
 }
 
-void ICMPPing::send_next(Server& server, uint16_t& seq, size_t count) {
-    steady_clock::time_point now = steady_clock::now();
-    if (seq < count && now >= next_send_time) {
+void ICMPPing::send_all(Server& server, size_t count) {
+    uint16_t seq = 0;
+    while (seq < count) {
+        steady_clock::time_point now = steady_clock::now();
         ICMPHeader hdr(seq);
         sock->send(server, *hdr.get());
         PendingPing p{
@@ -39,7 +40,6 @@ void ICMPPing::send_next(Server& server, uint16_t& seq, size_t count) {
         };
         pending.push_back(p);
         seq++;
-        next_send_time = now + interval;
     }
 }
 
@@ -82,12 +82,15 @@ void ICMPPing::expire_timeouts() {
     }
 }
 
-std::vector<PingResult> ICMPPing::ping(Server& server, size_t count) {
+std::vector<PingResult> ICMPPing::ping(Server& server, size_t count, float& elapsed) {
     reset(count);
 
+    steady_clock::time_point before = steady_clock::now();
+
+    send_all(server, count);
+
     uint16_t seq = 0;
-    while (seq < count || !pending.empty()) {
-        send_next(server, seq, count);
+    while (!pending.empty()) {
         
         int poll_timeout_ms = calc_timeout();
         pollfd pfd{ .fd = sock->get(), .events = POLLIN };
@@ -104,6 +107,10 @@ std::vector<PingResult> ICMPPing::ping(Server& server, size_t count) {
             expire_timeouts();
         }
     }
+
+    steady_clock::time_point after = steady_clock::now();
+    
+    elapsed = duration_cast<milliseconds>(after - before).count();
     
     freeaddrinfo(server.ipinfo);
 
