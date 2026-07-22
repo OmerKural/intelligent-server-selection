@@ -1,6 +1,5 @@
 #pragma once
 
-#include <sys/socket.h>
 #include <cstdint>
 #include <vector>
 #include <chrono>
@@ -9,25 +8,32 @@
 #include "ping_result.h"
 #include "icmp_socket.h"
 
+#define PING_COUNT 10
+#define TIMEOUT_MS 100
+
 using namespace std::chrono;
 
 class PingSession {
 public:
-    PingSession(Server& server);
+    PingSession(Server& server, ICMPSocket& sock);
     
     void send_ping();
 
     bool is_ready();
 
+    steady_clock::time_point next_wake() { return timeout; }
+
 private:
     std::vector<PingResult> results;
-    
-    Server* server;
+
+    const int count = PING_COUNT;
+
+    const ICMPSocket& sock;
+    const Server& server;
     
     steady_clock::time_point timeout;
 
     uint16_t seq;
-    bool is_done;
+    bool all_done;
     bool is_pending;
-
 };

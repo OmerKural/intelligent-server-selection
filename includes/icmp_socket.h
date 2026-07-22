@@ -8,7 +8,7 @@ class ICMPSocket {
 public:
     void init();
     void cleanup();
-    void send(Server& server, const icmphdr& hdr);
+    void send(const Server& server, const icmphdr& hdr) const;
     int receive(icmphdr& rcv_icmphdr);
 
     int get() { return raw_socket; }

@@ -22,7 +22,7 @@ void ICMPSocket::cleanup() {
     }
 }
 
-void ICMPSocket::send(Server& server, const icmphdr& hdr) {
+void ICMPSocket::send(const Server& server, const icmphdr& hdr) const {
     int bytes_sent = sendto(raw_socket, &hdr, sizeof(hdr), 0, server.ipinfo->ai_addr, server.ipinfo->ai_addrlen);
     if (bytes_sent == -1) {
         throw std::runtime_error(std::string("sendto() failed: ") + strerror(errno));

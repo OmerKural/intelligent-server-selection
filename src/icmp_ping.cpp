@@ -32,7 +32,7 @@ void ICMPPing::send_all(Server& server, size_t count) {
     while (seq < count) {
         steady_clock::time_point now = steady_clock::now();
         ICMPHeader hdr(seq);
-        sock->send(server, *hdr.get());
+        sock->send(server, hdr.get());
         PendingPing p{
             .seq = seq,
             .send_time = now,
@@ -91,7 +91,6 @@ std::vector<PingResult> ICMPPing::ping(Server& server, size_t count, float& elap
 
     uint16_t seq = 0;
     while (!pending.empty()) {
-        
         int poll_timeout_ms = calc_timeout();
         pollfd pfd{ .fd = sock->get(), .events = POLLIN };
         int ret_poll = poll(&pfd, 1, poll_timeout_ms);

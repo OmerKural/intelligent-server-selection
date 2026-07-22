@@ -6,7 +6,7 @@ class ICMPHeader {
 public:
     ICMPHeader(uint16_t seq);
 
-    icmphdr* get() { return &hdr; }
+    icmphdr& get() { return hdr; }
 
 private:
     icmphdr hdr;
