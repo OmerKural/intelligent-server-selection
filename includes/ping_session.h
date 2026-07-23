@@ -30,6 +30,7 @@ public:
     std::vector<PingResult> move_results() { return std::move(results); }
     steady_clock::time_point next_wake() const { return timeout; }
     steady_clock::time_point get_sent_at() const { return sent_at; }
+    double get_avg_rtt() const { return avg_rtt_info.second; }
 
 private:
     std::vector<PingResult> results;
@@ -44,6 +45,8 @@ private:
 
     uint16_t seq;
     uint16_t pending_seq;
+
+    std::pair<int, bool> avg_rtt_info;
 
     bool done;
     bool pending;

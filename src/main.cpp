@@ -50,10 +50,11 @@ void test_servers(ServerPool& pool, unsigned int interval, std::string& cc) {
     steady_clock::time_point after = steady_clock::now();
     float elapsed = duration_cast<milliseconds>(after - before).count();
 
-    std::vector<PingSession> sessions = ping.move_sessions();
-    for (PingSession& session : sessions) {
-        std::vector<PingResult> res = session.move_results();
-        Server& s = pool.get(session.get_ipaddr());
+    std::vector<PingSession*> sessions = ping.move_candidates();
+    std::cout << "Moved candidate count : " << sessions.size() << '\n';
+    for (PingSession* session : sessions) {
+        std::vector<PingResult> res = session->move_results();
+        Server& s = pool.get(session->get_ipaddr());
         s.calculate_record(res);
         s.save_record(cc);
         s.is_tested = true;
