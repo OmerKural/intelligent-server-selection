@@ -1,2 +1,4 @@
 /build
 /.vscode
+output/*
+data/server_records_by_country/*
