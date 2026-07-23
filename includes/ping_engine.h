@@ -8,7 +8,7 @@ class PingEngine {
 public:
     PingEngine(ServerPool& pool, ICMPSocket& sock);
     
-    void start();
+    void run();
     std::vector<std::vector<PingResult>> get_ping_results();
 
 private:

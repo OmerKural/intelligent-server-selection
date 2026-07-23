@@ -41,14 +41,16 @@ void print_usage(const char* prog_name) {
 
 void test_servers(ServerPool& pool, unsigned int interval, std::string& cc) {
     ICMPSocket sock;
-    sock.init();
     PingEngine ping(pool, sock);
 
     // icmp.set_interval(interval);
 
     float elapsed;
-    ping.start();
-    std::vector<std::vector<PingResult>> r = ping.get_ping_results();
+    ping.run();
+    std::vector<std::vector<PingResult>> res = ping.get_ping_results();
+    for (std::vector<PingResult>& r : res) {
+        printer::print_ping_results(r);
+    }
     // s.is_reachable = s.record.calculate(r);
     // s.is_tested = true;
     // printer::print_ping_results(s, r);

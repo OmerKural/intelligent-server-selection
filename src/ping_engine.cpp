@@ -86,7 +86,7 @@ std::vector<std::vector<PingResult>> PingEngine::get_ping_results() {
     return std::move(res);
 }
 
-void PingEngine::start() {
+void PingEngine::run() {
     while (!all_sessions_done()) {
         try_send();
 
@@ -104,10 +104,5 @@ void PingEngine::start() {
         else if (ret_poll == 0) {
             expire_timeouts();
         }
-    }
-
-    std::vector<std::vector<PingResult>> res = get_ping_results();
-    for (std::vector<PingResult>& r : res) {
-        printer::print_ping_results(r);
     }
 }
