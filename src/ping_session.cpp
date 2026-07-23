@@ -34,6 +34,4 @@ void PingSession::send() {
 void PingSession::receive(PingResult& res) {
     pending = false;
     results[res.seq] = res;
-    avg_rtt_info.second = (avg_rtt_info.second * avg_rtt_info.first + res.rtt_us) / (avg_rtt_info.first + 1);
-    avg_rtt_info.first++;
 }

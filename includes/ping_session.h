@@ -31,8 +31,6 @@ public:
     steady_clock::time_point next_wake() const { return timeout; }
     steady_clock::time_point get_sent_at() const { return sent_at; }
 
-    bool operator< (const PingSession& s) { return avg_rtt_info.second < s.avg_rtt_info.second; }
-
 private:
     std::vector<PingResult> results;
 
@@ -46,8 +44,6 @@ private:
 
     uint16_t seq;
     uint16_t pending_seq;
-
-    std::pair<int, double> avg_rtt_info; // cnt, avg
 
     bool done;
     bool pending;
