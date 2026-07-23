@@ -115,10 +115,3 @@ void Server::save_record(const std::string& cc) {
 
     write_json("data/server_records_by_country/" + cc + ".json", data);
 }
-
-void Server::print() {
-    std::cout << "Server: " << host << " (" << ip_str << ")\n";
-    std::cout << "Latitude: " << lat << ", Longitude: " << lon << "\n";
-    std::cout << "Country Code: " << cc << ", Sponsor: " << sponsor << "\n";
-    std::cout << "-----------------------------------\n";
-}

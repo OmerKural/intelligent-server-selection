@@ -38,7 +38,7 @@ void printer::print_ping_results(const Server& server, const std::vector<PingRes
     std::cout << "╰──────┴──────────┴─────┴───────┴────────────╯\n";
 }
 
-void printer::print_statistics(int is_reachable, ServerRecord& record) {
+void printer::print_statistics(const bool is_reachable, const ServerRecord& record) {
     printf("%u packets transmitted, %u received, %.2f%% packet loss\n",
         record.sent, record.get_received(), record.loss_percentage 
     );

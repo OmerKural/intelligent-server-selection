@@ -16,7 +16,7 @@ public:
     auto end() const { return pool.end(); }
     
     void rank() { std::sort(pool.begin(), pool.end()); }
-    void save_ranking_output(const std::string& path);
+    void save_ranking_output(const std::string& path) const;
         
     size_t size() const { return pool.size(); }
 

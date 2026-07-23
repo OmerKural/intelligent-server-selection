@@ -60,11 +60,11 @@ void ServerPool::load_history(const std::string& cc) {
     }
 }
 
-void ServerPool::save_ranking_output(const std::string& path) {
+void ServerPool::save_ranking_output(const std::string& path) const {
     json ranking = json::array();
 
     unsigned int place = 1;
-    for (auto& s : pool) {
+    for (const Server& s : pool) {
         if (!s.is_reachable) {
             continue;
         }

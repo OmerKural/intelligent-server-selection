@@ -21,7 +21,7 @@ public:
     double jitter_ms = -1;
     double loss_percentage = -1;
     
-    int get_received() { return (sent - lost); };
+    int get_received() const { return (sent - lost); };
     void calculate(const std::vector<PingResult>& results);
     
 private:

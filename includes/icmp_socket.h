@@ -21,7 +21,7 @@ public:
 
     ICMPSocket();
     ~ICMPSocket();
-
+    
 private:
     int raw_socket;
 };

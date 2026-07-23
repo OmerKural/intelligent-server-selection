@@ -34,7 +34,6 @@ public:
     int resolve_hostname();
 
     bool operator<(const Server& s) { return score < s.score; }
-    void print();
 
     uint32_t get_ipaddr() const { return ip_addr.s_addr; }
     
