@@ -7,9 +7,7 @@
 
 #include "icmp_socket.h"
 
-ICMPSocket::ICMPSocket() : raw_socket(-1) {}
-
-void ICMPSocket::init() {
+ICMPSocket::ICMPSocket() {
     raw_socket = socket(AF_INET, SOCK_RAW | SOCK_NONBLOCK, IPPROTO_ICMP);
     if (raw_socket == -1) {
         throw std::runtime_error(std::string("socket() failed: ") + std::strerror(errno));

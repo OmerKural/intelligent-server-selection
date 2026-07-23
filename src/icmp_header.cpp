@@ -3,7 +3,7 @@
 #include "icmp_header.h"
 
 /* Copy pasted. */
-uint16_t ICMPHeader::calculate_checksum(void* data, int len) {
+uint16_t const ICMPHeader::calculate_checksum(void* data, int len) const {
     uint16_t* buf = static_cast<uint16_t*>(data);
     uint32_t sum = 0;
 

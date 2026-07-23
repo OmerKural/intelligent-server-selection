@@ -23,5 +23,4 @@ private:
 
     int calc_timeout();
     void expire_timeouts();
-
 };

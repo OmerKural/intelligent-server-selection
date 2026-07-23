@@ -6,10 +6,10 @@ class ICMPHeader {
 public:
     ICMPHeader(uint16_t seq);
 
-    icmphdr& get() { return hdr; }
+    const icmphdr& get() const { return hdr; }
 
 private:
     icmphdr hdr;
 
-    uint16_t calculate_checksum(void* data, int len);
+    uint16_t const calculate_checksum(void* data, int len) const;
 };

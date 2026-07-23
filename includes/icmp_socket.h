@@ -14,12 +14,11 @@ struct ReplyInfo {
 
 class ICMPSocket {
 public:
-    void init();
     void cleanup();
     void send(const Server& server, const icmphdr& hdr) const;
     ReplyInfo receive();
 
-    int get() { return raw_socket; }
+    int const get() const { return raw_socket; }
 
     ICMPSocket();
 
