@@ -18,10 +18,11 @@ public:
     void rank() { std::sort(pool.begin(), pool.end()); }
     void save_ranking_output(const std::string& path);
         
-    size_t size() { return pool.size(); }
+    size_t size() const { return pool.size(); }
 
     Server& get(const uint32_t ipaddr);
     Server& operator[] (size_t i) { return pool[i]; }
+    const Server& at(size_t i) const { return pool[i]; }
 
 private:
     std::vector<Server> pool;

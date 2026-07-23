@@ -55,19 +55,19 @@ void printer::print_statistics(int is_reachable, ServerRecord& record, float ela
 }
 
 
-void printer::print_ranking(ServerPool& pool) {
+void printer::print_ranking(const ServerPool& pool) {
     std::vector<Server> unreachable;
 
     for (size_t i = 0, j = 0; i < pool.size(); i++) {
-        if (!pool[i].is_reachable) {
-            unreachable.push_back(pool[i]);
+        if (!pool.at(i).is_reachable) {
+            unreachable.push_back(pool.at(i));
         }
         else {
             std::cout <<
                 std::setw(4) << std::left << j++ << " | " <<
-                std::setw(100) << std::left << pool[i].host <<
-                std::setw(20) << std::left << pool[i].ip_str << " | score: " <<
-                std::setw(10) << std::left << pool[i].score <<
+                std::setw(100) << std::left << pool.at(i).host <<
+                std::setw(20) << std::left << pool.at(i).ip_str << " | score: " <<
+                std::setw(10) << std::left << pool.at(i).score <<
                 '\n';
         }
     }
@@ -78,8 +78,8 @@ void printer::print_ranking(ServerPool& pool) {
     for (size_t i = 0; i < unreachable.size(); i++) {
         std::cout <<
             std::setw(4) << std::left << i << " | " <<
-            std::setw(100) << std::left << pool[i].host <<
-            std::setw(20) << std::left << pool[i].ip_str <<
+            std::setw(100) << std::left << pool.at(i).host <<
+            std::setw(20) << std::left << pool.at(i).ip_str <<
             '\n';
     }
 }
