@@ -14,7 +14,7 @@ ICMPSocket::ICMPSocket() {
     }
 }
 
-void ICMPSocket::cleanup() {
+ICMPSocket::~ICMPSocket() {
     if (raw_socket != -1) {
         close(raw_socket);
     }
