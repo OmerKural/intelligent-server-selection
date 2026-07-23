@@ -54,6 +54,17 @@ Server::Server(std::string host) {
     resolve_hostname();
 }
 
+
+void Server::calculate_record(const std::vector<PingResult>& results) {
+    record.calculate(results);
+    if (record.get_received() == 0) {
+        is_reachable = false;
+    }
+    else {
+        is_reachable = true;
+    }
+}
+
 /*
 "server_hostname" :{
     count,

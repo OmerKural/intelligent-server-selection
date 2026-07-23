@@ -20,6 +20,7 @@ public:
         
     size_t size() { return pool.size(); }
 
+    Server& get(const uint32_t ipaddr);
     Server& operator[] (size_t i) { return pool[i]; }
 
 private:

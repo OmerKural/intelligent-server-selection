@@ -59,7 +59,7 @@ void PingEngine::try_receive() {
         if (ntohs(rcv.id) == id && rcv.type == ICMP_ECHOREPLY) {
             for (PingSession& session : sessions) {
                 if (session.is_done()) continue;
-                if (session.get_addr() == rcv.ip_addr && session.get_pending_seq() == ntohs(rcv.seq)) {
+                if (session.get_ipaddr() == rcv.ip_addr && session.get_pending_seq() == ntohs(rcv.seq)) {
                     int rtt_us = duration_cast<microseconds>(receive_time - session.get_sent_at()).count();
                     PingResult res{ .is_received = true, .seq = ntohs(rcv.seq), .rtt_us = rtt_us};
                     session.receive(res);
@@ -76,14 +76,6 @@ bool PingEngine::all_sessions_done() {
         }
     }
     return true;
-}
-
-std::vector<std::vector<PingResult>> PingEngine::get_ping_results() {
-    std::vector<std::vector<PingResult>> res;
-    for (PingSession& session : sessions) {
-        res.push_back(session.get_results());
-    }
-    return std::move(res);
 }
 
 void PingEngine::run() {

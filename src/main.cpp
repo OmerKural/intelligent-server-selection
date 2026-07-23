@@ -47,15 +47,16 @@ void test_servers(ServerPool& pool, unsigned int interval, std::string& cc) {
 
     float elapsed;
     ping.run();
-    std::vector<std::vector<PingResult>> res = ping.get_ping_results();
-    for (std::vector<PingResult>& r : res) {
-        printer::print_ping_results(r);
+    std::vector<PingSession> sessions = ping.move_sessions();
+    for (PingSession& session : sessions) {
+        std::vector<PingResult> res = session.move_results();
+        Server& s = pool.get(session.get_ipaddr());
+        s.calculate_record(res);
+        s.save_record(cc);
+        s.is_tested = true;
+        printer::print_ping_results(s, res);
+        printer::print_statistics(s.is_reachable, s.record, elapsed);
     }
-    // s.is_reachable = s.record.calculate(r);
-    // s.is_tested = true;
-    // printer::print_ping_results(s, r);
-    // printer::print_statistics(s.is_reachable, s.record, elapsed);
-    // s.save_record(cc);
 }
 
 void rank_servers(ServerPool& pool, const std::string& cc) {

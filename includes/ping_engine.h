@@ -9,7 +9,7 @@ public:
     PingEngine(ServerPool& pool, ICMPSocket& sock);
     
     void run();
-    std::vector<std::vector<PingResult>> get_ping_results();
+    std::vector<PingSession> move_sessions() const { return std::move(sessions); }
 
 private:
     std::vector<PingSession> sessions;

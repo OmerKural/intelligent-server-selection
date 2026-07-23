@@ -5,12 +5,10 @@
 #include "server_record.h"
 #include "utils.h"
 
-ServerRecord::ServerRecord() {}
-
 // * RFC 4689 : "...jitter should be measured independently of packet loss."
 // Average jitter is defined as the average value of the jitter of consecutive packet pairs.
 double ServerRecord::calculate_jitter(const std::vector<PingResult>& valid) {
-    int received = get_total_received();
+    int received = get_received();
 
     if (received < 2) {
         return 0.0;
@@ -57,15 +55,15 @@ double ServerRecord::calculate_avg_rtt(const std::vector<PingResult>& valid) {
     return total / (sent - lost);
 }
 
-bool ServerRecord::calculate(const std::vector<PingResult>& results) {
+void ServerRecord::calculate(const std::vector<PingResult>& results) {
     sent = results.size();
     lost = calculate_loss(results);
 
-    int received = get_total_received();
+    int received = get_received();
 
     if (received == 0) {
         loss_percentage = 100;
-        return false;
+        return;
     }
 
     std::vector<PingResult> valid;
@@ -84,6 +82,4 @@ bool ServerRecord::calculate(const std::vector<PingResult>& results) {
     avg_rtt_ms = calculate_avg_rtt(valid);
 
     loss_percentage = 100.f * lost / sent;
-
-    return true;
 }

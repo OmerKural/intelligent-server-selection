@@ -90,3 +90,13 @@ void ServerPool::save_ranking_output(const std::string& path) {
 
     std::cout << "Ranking saved to " << path << '\n';
 }
+
+Server& ServerPool::get(const uint32_t ipaddr) {
+    for (Server& s : pool) {
+        if (s.get_ipaddr() == ipaddr) {
+            return s;
+        }
+    }
+
+    throw std::runtime_error(std::string("No server with ip address %u found.", ipaddr));
+}
