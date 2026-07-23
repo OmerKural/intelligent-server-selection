@@ -6,13 +6,14 @@ PingSession::PingSession(Server& server, ICMPSocket& sock) : server(server), soc
     timeout = steady_clock::now();
     seq = 0;
     pending_seq = -1;
+    avg_rtt_info = std::make_pair(0, 0.0);
     done = false;
     pending = false;
 }
 
 void PingSession::expire() {
-    results[pending_seq].is_received = false;
     pending = false;
+    results[pending_seq].is_received = false;
 }
 
 void PingSession::send() {
@@ -33,4 +34,6 @@ void PingSession::send() {
 void PingSession::receive(PingResult& res) {
     pending = false;
     results[res.seq] = res;
+    avg_rtt_info.second = (avg_rtt_info.second * avg_rtt_info.first + res.rtt_us) / (avg_rtt_info.first + 1);
+    avg_rtt_info.first++;
 }
