@@ -6,9 +6,11 @@
 
 struct ReplyInfo {
     int flag;
+    ssize_t bytes;
     uint16_t id;
     uint16_t seq;
     uint8_t type;
+    uint8_t ttl;
     uint32_t ip_addr;
 };
 

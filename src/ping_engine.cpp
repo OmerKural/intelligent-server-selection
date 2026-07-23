@@ -61,7 +61,13 @@ void PingEngine::try_receive() {
                 if (session.is_done()) continue;
                 if (session.get_ipaddr() == rcv.ip_addr && session.get_pending_seq() == ntohs(rcv.seq)) {
                     int rtt_us = duration_cast<microseconds>(receive_time - session.get_sent_at()).count();
-                    PingResult res{ .is_received = true, .seq = ntohs(rcv.seq), .rtt_us = rtt_us};
+                    PingResult res{
+                        .is_received = true,
+                        .seq = ntohs(rcv.seq),
+                        .bytes = rcv.bytes,
+                        .ttl = rcv.ttl,
+                        .rtt_us = rtt_us
+                    };
                     session.receive(res);
                 }
             }

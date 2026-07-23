@@ -1,12 +1,13 @@
 #pragma once
 
 #include <vector>
+#include <cstdint>
 
 struct PingResult {
     bool is_received = false;
-    int seq = -1;
-    int bytes = -1;
-    int ttl = -1;
+    uint16_t seq = -1;
+    ssize_t bytes = -1;
+    uint8_t ttl = -1;
     int rtt_us = -1;
 };
 

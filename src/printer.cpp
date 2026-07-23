@@ -21,7 +21,7 @@ void printer::print_ping_results(const Server& server, const std::vector<PingRes
         if (r.is_received) {
             std::cout << std::left << std::setw(8) << "Reply"
                 << std::right << " │ "
-                << std::setw(3) << r.ttl << " │ "
+                << std::setw(3) << static_cast<int>(r.ttl) << " │ "
                 << std::setw(5) << r.bytes << " │ "
                 << std::setw(10)
                 << std::fixed << std::setprecision(3)

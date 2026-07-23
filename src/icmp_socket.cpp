@@ -63,9 +63,11 @@ ReplyInfo ICMPSocket::receive() {
 
     return ReplyInfo{
         .flag = 1,
+        .bytes = received,
         .id = rcv_icmphdr->un.echo.id,
         .seq = rcv_icmphdr->un.echo.sequence,
         .type = rcv_icmphdr->type,
+        .ttl = rcv_ip_hdr->ip_ttl,
         .ip_addr = rcv_ip_hdr->ip_src.s_addr
     };
 }
