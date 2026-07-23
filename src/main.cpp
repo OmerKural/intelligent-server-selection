@@ -45,8 +45,11 @@ void test_servers(ServerPool& pool, unsigned int interval, std::string& cc) {
 
     // icmp.set_interval(interval);
 
-    float elapsed;
+    steady_clock::time_point before = steady_clock::now();
     ping.run();
+    steady_clock::time_point after = steady_clock::now();
+    float elapsed = duration_cast<milliseconds>(after - before).count();
+
     std::vector<PingSession> sessions = ping.move_sessions();
     for (PingSession& session : sessions) {
         std::vector<PingResult> res = session.move_results();
@@ -55,8 +58,9 @@ void test_servers(ServerPool& pool, unsigned int interval, std::string& cc) {
         s.save_record(cc);
         s.is_tested = true;
         printer::print_ping_results(s, res);
-        printer::print_statistics(s.is_reachable, s.record, elapsed);
+        printer::print_statistics(s.is_reachable, s.record);
     }
+    std::cout << "Done in " << (elapsed / 1000) << " seconds.\n";
 }
 
 void rank_servers(ServerPool& pool, const std::string& cc) {
