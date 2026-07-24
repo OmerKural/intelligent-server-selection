@@ -15,11 +15,10 @@ void printer::print_ping_results(const Server& server, const std::vector<PingRes
     std::cout << "├──────┼──────────┼─────┼───────┼────────────┤\n";
 
     for (const auto& r : results) {
-        std::cout << "│ "
-            << std::setw(4) << r.seq << " │ ";
-
         if (r.is_received) {
-            std::cout << std::left << std::setw(8) << "Reply"
+            std::cout << "│ "
+                << std::setw(4) << r.seq << " │ "
+                << std::left << std::setw(8) << "Reply"
                 << std::right << " │ "
                 << std::setw(3) << static_cast<int>(r.ttl) << " │ "
                 << std::setw(5) << r.bytes << " │ "
@@ -29,9 +28,8 @@ void printer::print_ping_results(const Server& server, const std::vector<PingRes
                 << " │\n";
         }
         else {
-            std::cout << std::left << std::setw(8) << "Timeout"
-                << std::right
-                << " │  -  │   -   │      -     │\n";
+            std::cout <<
+                 "|  --  │ Timeout  |  -  │   -   │      -     │\n";
         }
     }
 
@@ -40,7 +38,7 @@ void printer::print_ping_results(const Server& server, const std::vector<PingRes
 
 void printer::print_statistics(const bool is_reachable, const ServerRecord& record) {
     printf("%u packets transmitted, %u received, %.2f%% packet loss\n",
-        record.sent, record.get_received(), record.loss_percentage 
+        record.sent, record.get_received(), record.loss_percentage
     );
     if (is_reachable) {
         printf("rtt min/avg/max/jitter = %.3f/%.3f/%.3f/%.3f ms\n",
