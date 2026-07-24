@@ -17,7 +17,7 @@ void PingSession::expire() {
     pending = false;
     results[pending_seq].is_received = false;
 
-    std::string log = std::format("TIMEOUT INFO: Host={}, SEQ={}, TIME={}",
+    std::string log = std::format("TIMEOUT INFO: Host={}, SEQ={}, TIME={}\n",
         server.host,
         seq,
         timestamp_ms()

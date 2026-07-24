@@ -29,8 +29,7 @@ double Server::calculate_score(json& data) {
 }
 
 int Server::resolve_hostname() {
-    addrinfo hints{ .ai_family = AF_INET }; // * IPV4 but may also get IPV6... Must fix
-
+    addrinfo hints{ .ai_family = AF_INET };
     // NOTE: ICMP packets don't need ports, hence the nullptr.
     int res = getaddrinfo(host.c_str(), nullptr, &hints, &ipinfo);
     if (res != 0) {
