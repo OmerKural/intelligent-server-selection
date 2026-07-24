@@ -1,6 +1,7 @@
 #include "ping_session.h"
 #include "icmp_header.h"
 #include "output.h"
+#include "utils.h"
 
 PingSession::PingSession(Server& server, ICMPSocket& sock) : server(server), sock(sock) {
     results = std::vector<PingResult>(count);
@@ -15,6 +16,13 @@ PingSession::PingSession(Server& server, ICMPSocket& sock) : server(server), soc
 void PingSession::expire() {
     pending = false;
     results[pending_seq].is_received = false;
+
+    std::string log = std::format("TIMEOUT INFO: Host={}, SEQ={}, TIME={}",
+        server.host,
+        seq,
+        timestamp_ms()
+    );
+    logger::log(log);
 }
 
 void PingSession::send() {

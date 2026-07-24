@@ -46,8 +46,6 @@ int PingEngine::calc_timeout(std::vector<PingSession*>& s) {
 }
 
 void PingEngine::expire_timeouts(std::vector<PingSession*>& s) {
-    steady_clock::time_point now = steady_clock::now();
-
     for (PingSession* session : s) {
         if (session->is_expired()) {
             session->expire();

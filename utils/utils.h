@@ -6,7 +6,7 @@
 #include <regex>
 #include <nlohmann/json.hpp>
 #include <iostream>
-
+#include <chrono>
 
 #include "server.h"
 
@@ -38,4 +38,10 @@ inline void write_json(const std::string& path, json& data) {
     std::ofstream f(path);
     f << data.dump(4);
     f.close();
+}
+
+inline long long timestamp_ms() {
+    return std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::system_clock::now().time_since_epoch()
+    ).count();
 }
