@@ -1,4 +1,4 @@
-#include "printer.h"
+#include "output.h"
 
 void printer::print_ping_results(const Server& server, const std::vector<PingResult>& results) {
     std::cout << "\nPING " << server.host << " (" << server.ip_str << ")\n";
@@ -29,7 +29,7 @@ void printer::print_ping_results(const Server& server, const std::vector<PingRes
         }
         else {
             std::cout <<
-                 "│  --  │ Timeout  │  -  │   -   │      -     │\n";
+                "│  --  │ Timeout  │  -  │   -   │      -     │\n";
         }
     }
 
@@ -47,7 +47,6 @@ void printer::print_statistics(const bool is_reachable, const ServerRecord& reco
     }
 }
 
-
 void printer::print_ranking(const ServerPool& pool) {
     std::vector<Server> unreachable;
 
@@ -56,11 +55,12 @@ void printer::print_ranking(const ServerPool& pool) {
             unreachable.push_back(pool.at(i));
         }
         else {
-            std::cout <<
+            std::cout << std::setprecision(2) <<
                 std::setw(4) << std::left << j++ << " | " <<
-                std::setw(100) << std::left << pool.at(i).host <<
-                std::setw(20) << std::left << pool.at(i).ip_str << " | score: " <<
-                std::setw(10) << std::left << pool.at(i).score <<
+                std::setw(70) << std::left << pool.at(i).host <<
+                std::setw(20) << std::left << pool.at(i).ip_str << " | score=" <<
+                std::setw(10) << std::left << pool.at(i).score << " | loss=" <<
+                std::setw(10) << std::left << pool.at(i).record.loss_percentage <<
                 '\n';
         }
     }
@@ -71,8 +71,21 @@ void printer::print_ranking(const ServerPool& pool) {
     for (size_t i = 0; i < unreachable.size(); i++) {
         std::cout <<
             std::setw(4) << std::left << i << " | " <<
-            std::setw(100) << std::left << pool.at(i).host <<
+            std::setw(70) << std::left << pool.at(i).host <<
             std::setw(20) << std::left << pool.at(i).ip_str <<
             '\n';
+    }
+}
+
+void logger::log(const std::string& row) {
+    log_file << row;
+    log_file.flush(); 
+}
+
+void logger::clear_log() {
+    std::ofstream file("output/log.txt", std::ios::trunc);
+
+    if (!file) {
+        throw std::runtime_error("Failed to clear log file");
     }
 }

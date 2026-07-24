@@ -25,6 +25,7 @@ public:
     bool is_expired() const { return (is_timed_out() && pending); }
     bool is_ready() const { return (is_timed_out() && !pending); }
     bool is_done() const { return (done && !pending); }
+    bool is_pending() const { return pending; }
     uint32_t get_ipaddr() const { return server.get_ipaddr(); }
     uint16_t get_pending_seq() const { return pending_seq; }
     std::vector<PingResult> move_results() { return std::move(results); }
@@ -46,7 +47,7 @@ private:
     uint16_t seq;
     uint16_t pending_seq;
 
-    std::pair<int, bool> avg_rtt_info;
+    std::pair<int, double> avg_rtt_info;
 
     bool done;
     bool pending;

@@ -1,8 +1,8 @@
 #include <unistd.h>
 #include <poll.h> 
+#include <iostream>
 
 #include "ping_engine.h"
-#include "printer.h"
 
 PingEngine::PingEngine(ServerPool& pool, ICMPSocket& sock) :
     sock(sock),
@@ -137,7 +137,6 @@ void PingEngine::ping(std::vector<PingSession*>& s) {
 }
 
 void PingEngine::run() {
-    // warmup
     for (size_t i = 0; i < 3; i++) {
         ping(warmup);
     }

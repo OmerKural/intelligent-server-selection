@@ -1,5 +1,6 @@
 #include "ping_session.h"
 #include "icmp_header.h"
+#include "output.h"
 
 PingSession::PingSession(Server& server, ICMPSocket& sock) : server(server), sock(sock) {
     results = std::vector<PingResult>(count);
@@ -24,11 +25,19 @@ void PingSession::send() {
     timeout = steady_clock::now() + milliseconds(TIMEOUT_MS);
     pending = true;
     seq = seq + 1;
-    
+
     if (seq >= count) {
         done = true;
         return;
     }
+
+    std::string log = std::format(
+        "SND INFO: Host={}, SEQ={}\n",
+        server.host,
+        seq
+    );
+
+    logger::log(log);
 }
 
 void PingSession::receive(PingResult& res) {
@@ -36,4 +45,12 @@ void PingSession::receive(PingResult& res) {
     results[res.seq] = res;
     avg_rtt_info.second = (avg_rtt_info.second * avg_rtt_info.first + res.rtt_us) / (avg_rtt_info.first + 1);
     avg_rtt_info.first++;
+
+    std::string log = std::format(
+        "RCV INFO: Host={}, SEQ={}\n",
+        server.host,
+        seq
+    );
+
+    logger::log(log);
 }

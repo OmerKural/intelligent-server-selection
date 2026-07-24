@@ -6,7 +6,7 @@
 #include "ping_session.h"
 #include "utils.h"
 #include "server_pool.h"
-#include "printer.h"
+#include "output.h"
 
 void print_usage(const char* prog_name) {
     printf(
@@ -40,6 +40,7 @@ void print_usage(const char* prog_name) {
 }
 
 void test_servers(ServerPool& pool, unsigned int interval, std::string& cc) {
+    logger::clear_log();
     ICMPSocket sock;
     PingEngine ping(pool, sock);
 

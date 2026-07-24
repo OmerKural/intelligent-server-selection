@@ -25,7 +25,7 @@ add_library(core
     src/server_pool.cpp
     src/icmp_header.cpp
     src/icmp_socket.cpp
-    src/printer.cpp
+    src/output.cpp
 )
 
 target_include_directories(core PUBLIC
