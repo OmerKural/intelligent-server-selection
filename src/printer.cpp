@@ -29,7 +29,7 @@ void printer::print_ping_results(const Server& server, const std::vector<PingRes
         }
         else {
             std::cout <<
-                 "|  --  │ Timeout  |  -  │   -   │      -     │\n";
+                 "│  --  │ Timeout  │  -  │   -   │      -     │\n";
         }
     }
 
