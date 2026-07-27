@@ -14,28 +14,13 @@ ICMPSocket::ICMPSocket() {
         throw std::runtime_error(std::string("socket() failed: ") + std::strerror(errno));
     }
 
-    int massive_size = 104857600; // Force exactly 100 MB
-
-    // Force Receive Buffer
-    if (setsockopt(raw_socket, SOL_SOCKET, SO_RCVBUFFORCE, &massive_size, sizeof(massive_size)) < 0) {
-        perror("Failed to force SO_RCVBUF");
+    int new_size = 4194304; // 4 MB
+    if (setsockopt(raw_socket, SOL_SOCKET, SO_RCVBUF, &new_size, sizeof(new_size)) < 0) {
+        perror("Failed to set SO_RCVBUF");
     }
-
-    // Force Send Buffer
-    if (setsockopt(raw_socket, SOL_SOCKET, SO_SNDBUFFORCE, &massive_size, sizeof(massive_size)) < 0) {
-        perror("Failed to force SO_SNDBUF");
+    if (setsockopt(raw_socket, SOL_SOCKET, SO_SNDBUF, &new_size, sizeof(new_size)) < 0) {
+        perror("Failed to set SO_SNDBUF");
     }
-
-    // 4. Verify the actual buffer sizes granted by the kernel
-    int actual_rcvbuf = 0;
-    int actual_sndbuf = 0;
-    socklen_t optlen = sizeof(actual_rcvbuf);
-
-    getsockopt(raw_socket, SOL_SOCKET, SO_RCVBUF, &actual_rcvbuf, &optlen);
-    getsockopt(raw_socket, SOL_SOCKET, SO_SNDBUF, &actual_sndbuf, &optlen);
-
-    std::cout << "Actual Receive Buffer Size: " << actual_rcvbuf << " bytes\n";
-    std::cout << "Actual Send Buffer Size:    " << actual_sndbuf << " bytes\n";
 }
 
 ICMPSocket::~ICMPSocket() {
