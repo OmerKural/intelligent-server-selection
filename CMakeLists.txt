@@ -26,6 +26,7 @@ add_library(core
     src/icmp_header.cpp
     src/icmp_socket.cpp
     src/output.cpp
+    src/dns_resolver.cpp
 )
 
 target_include_directories(core PUBLIC
