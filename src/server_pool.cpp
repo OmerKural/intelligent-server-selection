@@ -4,7 +4,7 @@
 #include "utils.h"
 #include "dns_resolver.h"
 
-void ServerPool::load_servers(const std::string& cc) {
+void ServerPool::load_servers(const std::string& cc, bool retry_unreachable) {
     std::string server_db_path = "data/servers_by_country/" + cc + ".json";
     json server_db = parse_json(server_db_path);
 
@@ -32,9 +32,8 @@ void ServerPool::load_servers(const std::string& cc) {
         auto pos = host.find(':');
         s.host = host.substr(0, pos);
 
-        int res = dns.resolve(s);
-
-        // int res = s.reconstruct_addr_from(dns_cache);
+        int res = dns.resolve(s, retry_unreachable);
+        
         if (res != 0) {
             failed++;
             failed_hosts.push_back({ s.host, res });

@@ -12,19 +12,28 @@ DNSResolver::DNSResolver(const std::string& cc) :
     load_cache();
 }
 
-int DNSResolver::resolve(Server& server) {
-    return reconstruct_from_cache(server);
+int DNSResolver::resolve(Server& server, bool retry_unreachable) {
+    return reconstruct_from_cache(server, retry_unreachable);
 }
 
 /*
 @return 0 success, -1 hostname not found in cache, -2 cached ip invalid, -3 cache expired
 */
-int DNSResolver::reconstruct_from_cache(Server& server) {
+int DNSResolver::reconstruct_from_cache(Server& server, bool retry_unreachable) {
     if (dns_cache.find(server.host) == dns_cache.end()) {
         return resolve_hostname(server);
     }
 
     json entry = dns_cache[server.host];
+
+    if (!entry["is_reachable"]) {
+        if (retry_unreachable) {
+            return resolve_hostname(server);
+        }
+        else {
+            return 0;
+        }
+    }
 
     if (timestamp_ms() > entry["expires"]) {
         std::string prompt = std::format("\nCACHE: {} cache expired. Update? [y/n]: ", server.host);
@@ -61,6 +70,11 @@ int DNSResolver::resolve_hostname(Server& server) {
     // NOTE: ICMP packets don't need ports, hence the nullptr.
     int res = getaddrinfo(server.host.c_str(), nullptr, &hints, &result);
     if (res != 0) {
+        json entry = {
+            {"host", server.host},
+            {"is_reachable", false}
+        };
+        write_line(entry);
         return res;
     }
 
@@ -81,7 +95,8 @@ int DNSResolver::resolve_hostname(Server& server) {
             {"host", server.host},
             {"ip", server.ip_str},
             {"family", server.addr.ss_family},
-            {"expires", timestamp_ms() + DNS_CACHE_TTL}
+            {"expires", timestamp_ms() + DNS_CACHE_TTL},
+            {"is_reachable", true}
     };
 
     write_line(entry);

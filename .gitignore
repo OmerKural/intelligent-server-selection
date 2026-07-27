@@ -2,3 +2,4 @@
 /.vscode
 output/*
 data/server_records_by_country/*
+data/dns_cache_by_country/*
