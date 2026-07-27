@@ -52,7 +52,7 @@ void test_servers(ServerPool& pool, unsigned int interval, std::string& cc) {
     float elapsed = duration_cast<milliseconds>(after - before).count();
 
     std::vector<PingSession*> sessions = ping.move_candidates();
-    std::cout << "Moved candidate count : " << sessions.size() << '\n';
+    std::cout << "\nTotal candidate count : " << sessions.size() << '\n';
     for (PingSession* session : sessions) {
         std::vector<PingResult> res = session->move_results();
         Server& s = pool.get(session->get_ipaddr());
@@ -60,7 +60,7 @@ void test_servers(ServerPool& pool, unsigned int interval, std::string& cc) {
         s.save_record(cc);
         s.is_tested = true;
         printer::print_ping_results(s, res);
-        printer::print_statistics(s.is_reachable, s.record);
+        printer::print_statistics(s);
     }
     std::cout << "Done in " << (elapsed / 1000) << " seconds.\n";
 }
@@ -151,9 +151,9 @@ int main(int argc, char* argv[]) {
     } else {
         std::cout << "No country code specified, using default: " << country_code << std::endl;
     }
-    load_servers(pool, country_code);
     
     if (do_test) {
+        load_servers(pool, country_code);
         test_servers(pool, ping_interval_ms, country_code);
     }
     if (do_rank) {

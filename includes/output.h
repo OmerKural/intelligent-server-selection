@@ -11,7 +11,7 @@
 #include "server_pool.h"
 
 namespace printer {
-    void print_statistics(const bool is_reachable, const ServerRecord& record);
+    void print_statistics(const Server& server);
     void print_ping_results(const Server& server, const std::vector<PingResult>& results);
     void print_ranking(const ServerPool& pool);
 };
