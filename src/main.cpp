@@ -72,8 +72,9 @@ void rank_servers(ServerPool& pool, const std::string& cc) {
 }
 
 void load_servers(ServerPool& pool, const std::string& cc) {
-    pool.load_from("data/servers_by_country/" + cc + ".json");
+    pool.load_servers(cc);
     pool.load_history(cc);
+    pool.save_cache(cc);
 }
 
 int main(int argc, char* argv[]) {

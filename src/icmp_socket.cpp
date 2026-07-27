@@ -31,7 +31,14 @@ ICMPSocket::~ICMPSocket() {
 }
 
 void ICMPSocket::send(const Server& server, const icmphdr& hdr) const {
-    int bytes_sent = sendto(raw_socket, &hdr, sizeof(hdr), 0, server.ipinfo->ai_addr, server.ipinfo->ai_addrlen);
+    int bytes_sent = sendto(
+        raw_socket,
+        &hdr,
+        sizeof(hdr),
+        0,
+        reinterpret_cast<const sockaddr*>(&server.addr),
+        server.addr_len
+    );
     if (bytes_sent == -1) {
         throw std::runtime_error(std::string("sendto() failed: ") + strerror(errno));
     }

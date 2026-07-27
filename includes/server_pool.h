@@ -7,9 +7,10 @@
 
 class ServerPool {
 public:
-    void load_from(const std::string& path);
+    void load_servers(const std::string& cc);
     void load_history(const std::string& cc);
-    
+    void save_cache(const std::string& cc);
+
     auto begin() { return pool.begin(); }
     auto end() { return pool.end();}
     auto begin() const { return pool.begin(); }

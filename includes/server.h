@@ -22,21 +22,24 @@ public:
     bool is_reachable;
     bool is_tested;
 
-    addrinfo* ipinfo;
+    sockaddr_storage addr;
+    socklen_t addr_len;
     std::string ip_str;
-    in_addr ip_addr;
     
     Server();
     Server(std::string host); // for testing
     
     void calculate_record(const std::vector<PingResult>& results);
     void save_record(const std::string& cc);
-    int resolve_hostname();
-
+    int reconstruct_addr_from(const json& data);
+    
     bool operator<(const Server& s) { return score < s.score; }
-
+    
     uint32_t get_ipaddr() const { return ip_addr.s_addr; }
     
-private:
+    private:
+    in_addr ip_addr;
+    
     double calculate_score(json& data);
+    int resolve_hostname();
 };

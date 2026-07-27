@@ -3,16 +3,20 @@
 #include "server_pool.h"
 #include "utils.h"
 
-void ServerPool::load_from(const std::string& path) {
-    json data = parse_json(path);
+void ServerPool::load_servers(const std::string& cc) {
+    std::string server_db_path = "data/servers_by_country/" + cc + ".json";
+    json server_db = parse_json(server_db_path);
+
+    std::string dns_cache_path = "data/dns_cache_by_country/" + cc + ".json";
+    json dns_cache = parse_json(dns_cache_path);
 
     std::vector<std::pair<std::string, int>> failed_hosts;
 
-    int todo = data.size();
+    int todo = server_db.size();
     int failed = 0;
     int success = 0;
-    std::cout << "Loading " << todo << " servers from " << path << std::endl;
-    for (const auto& item : data) {
+    std::cout << "Loading " << todo << " servers from " << server_db_path << std::endl;
+    for (const auto& item : server_db) {
         std::cout << "\rProgress: " << (success + failed) << "/" << todo
             << " (" << ((success + failed) * 100.0 / todo) << "%)"
             << " | failed = " << failed << " | success = " << success << "   "
@@ -28,7 +32,7 @@ void ServerPool::load_from(const std::string& path) {
         auto pos = host.find(':');
         s.host = host.substr(0, pos);
 
-        int res = s.resolve_hostname();
+        int res = s.reconstruct_addr_from(dns_cache);
         if (res != 0) {
             failed++;
             failed_hosts.push_back({ s.host, res });
@@ -37,6 +41,7 @@ void ServerPool::load_from(const std::string& path) {
         success++;
         pool.push_back(s);
     }
+
     std::cout << "\rProgress: " << (success + failed) << "/" << todo
         << " (" << ((success + failed) * 100.0 / todo) << "%)"
         << " | failed = " << failed << " | success = " << success << "   "
@@ -58,6 +63,26 @@ void ServerPool::load_history(const std::string& cc) {
             s.score = -1.0;
         }
     }
+}
+
+void ServerPool::save_cache(const std::string& cc) {
+    constexpr long DNS_CACHE_TTL = 7 * 24 * 3600; // 1 week
+
+    std::string path = "data/dns_cache_by_country/" + cc + ".json";
+
+    json cache = parse_json(path);
+
+    for (const Server& s : pool) {
+        json entry = {
+            {"ip", s.ip_str},
+            {"family", s.addr.ss_family},
+            {"expires", timestamp_ms() + DNS_CACHE_TTL}
+        };
+
+        cache[s.host] = entry;
+    }
+    
+    write_json(path, cache);
 }
 
 void ServerPool::save_ranking_output(const std::string& path) const {
