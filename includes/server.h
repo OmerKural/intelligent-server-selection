@@ -18,7 +18,8 @@ public:
     std::string cc;
     std::string host;
     std::string sponsor;
-    
+
+    bool is_selected;
     bool is_reachable;
     bool is_tested;
 

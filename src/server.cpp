@@ -5,7 +5,10 @@
 #include <fstream>
 #include <arpa/inet.h>
 
-Server::Server() : record(ServerRecord{}), score(-1) {}
+Server::Server() :
+    record(ServerRecord{}),
+    score(-1),
+    is_selected(false) {}
 
 /*
  Server Score =

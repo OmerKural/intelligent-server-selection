@@ -48,31 +48,15 @@ void printer::print_statistics(const Server& server) {
 }
 
 void printer::print_ranking(const ServerPool& pool) {
-    std::vector<Server> unreachable;
-
     for (size_t i = 0, j = 0; i < pool.size(); i++) {
-        if (!pool.at(i).is_reachable) {
-            unreachable.push_back(pool.at(i));
-        }
-        else {
-            std::cout << std::setprecision(2) <<
-                std::setw(4) << std::left << j++ << " | " <<
-                std::setw(70) << std::left << pool.at(i).host <<
-                std::setw(20) << std::left << pool.at(i).ip_str << " | score=" <<
-                std::setw(10) << std::left << pool.at(i).score << " | loss=" <<
-                std::setw(10) << std::left << pool.at(i).record.loss_percentage <<
-                '\n';
-        }
-    }
-
-    std::cout << "--------------------------------------------------\n";
-    std::cout << "Unreachable servers:\n";
-
-    for (size_t i = 0; i < unreachable.size(); i++) {
-        std::cout <<
-            std::setw(4) << std::left << i << " | " <<
+        if (!pool.at(i).is_selected) continue;
+        
+        std::cout << std::setprecision(2) <<
+            std::setw(4) << std::left << j++ << " | " <<
             std::setw(70) << std::left << pool.at(i).host <<
-            std::setw(20) << std::left << pool.at(i).ip_str <<
+            std::setw(20) << std::left << pool.at(i).ip_str << " | score=" <<
+            std::setw(10) << std::left << pool.at(i).score << " | loss=" <<
+            std::setw(10) << std::left << pool.at(i).record.loss_percentage <<
             '\n';
     }
 }

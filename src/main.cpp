@@ -59,6 +59,7 @@ void test_servers(ServerPool& pool, unsigned int interval, std::string& cc) {
         s.calculate_record(res);
         s.save_record(cc);
         s.is_tested = true;
+        s.is_selected = true;
         printer::print_ping_results(s, res);
         printer::print_statistics(s);
     }
