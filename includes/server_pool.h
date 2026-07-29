@@ -7,7 +7,7 @@
 
 class ServerPool {
 public:
-    void load_servers(const std::string& cc, bool retry_unreachable);
+    void load_servers(const std::string& cc);
     void load_history(const std::string& cc);
 
     auto begin() { return pool.begin(); }

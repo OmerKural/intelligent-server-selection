@@ -70,8 +70,8 @@ void rank_servers(ServerPool& pool, const std::string& cc) {
     printer::print_ranking(pool);
 }
 
-void load_servers(ServerPool& pool, const std::string& cc, bool retry_unreachable) {
-    pool.load_servers(cc, retry_unreachable);
+void load_servers(ServerPool& pool, const std::string& cc) {
+    pool.load_servers(cc);
     pool.load_history(cc);
 }
 
@@ -88,7 +88,6 @@ int main(int argc, char* argv[]) {
     int ping_interval_ms = 500;
     size_t candidate_cnt = DEFAULT_CANDIDATE_CNT;
 
-    bool retry_unreachable = true;
     bool do_test = false;
     bool do_rank = false;
     bool do_output = false;
@@ -96,13 +95,11 @@ int main(int argc, char* argv[]) {
     bool interval_set = false;
 
     int opt;
-    while ((opt = getopt(argc, argv, "nhtri:o:c:x:")) != -1) {
+    while ((opt = getopt(argc, argv, "htri:o:c:x:")) != -1) {
         switch (opt) {
         case 'h':
             print_usage(argv[0]);
             return EXIT_SUCCESS;
-        case 'n':
-            retry_unreachable = false;
             break;
         case 't':
             do_test = true;
@@ -167,7 +164,7 @@ int main(int argc, char* argv[]) {
     }
 
     if (do_test) {
-        load_servers(pool, country_code, retry_unreachable);
+        load_servers(pool, country_code);
         test_servers(pool, country_code, candidate_cnt);
     }
     if (do_rank) {

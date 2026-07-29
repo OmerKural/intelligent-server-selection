@@ -4,7 +4,7 @@
 #include "utils.h"
 #include "dns_resolver.h"
 
-void ServerPool::load_servers(const std::string& cc, bool retry_unreachable) {
+void ServerPool::load_servers(const std::string& cc) {
     std::string server_db_path = "data/servers_by_country/" + cc + ".json";
     json server_db = parse_json(server_db_path);
 
@@ -33,7 +33,7 @@ void ServerPool::load_servers(const std::string& cc, bool retry_unreachable) {
             host.substr(0, pos)
         );
 
-        int res = dns.resolve(s, retry_unreachable);
+        int res = dns.resolve(s);
 
         if (res != 0) {
             failed++;
@@ -50,6 +50,24 @@ void ServerPool::load_servers(const std::string& cc, bool retry_unreachable) {
         << std::flush << "\n";
     for (const auto& [host, res] : failed_hosts) {
         printf("getaddrinfo() failed: %s. Host: %s\n", gai_strerror(res), host.c_str());
+    }
+
+    std::vector<Server> unreachable = dns.move_unreachable();
+    std::vector<Server> expired = dns.move_expired();
+
+    if (unreachable.size() > 0) {
+        std::string prompt = std::format("{} servers unreachable from before, retry now? [y/n]: ", unreachable.size());
+        char ans = prompt_get(prompt, "yn");
+        if (ans == 'y') {
+            dns.retry_hosts(unreachable);
+        }
+    }
+    if (expired.size() > 0) {
+        std::string prompt = std::format("{} servers expired in cache, update now? [y/n]: ", expired.size());
+        char ans = prompt_get(prompt, "yn");
+        if (ans == 'y') {
+            dns.retry_hosts(unreachable);
+        }
     }
 }
 

@@ -13,15 +13,20 @@ class DNSResolver {
 public:
     DNSResolver(const std::string& path);
 
-    int resolve(Server& server, bool retry_unreachable);
+    int resolve(Server& server);
+    
+    std::vector<Server> move_unreachable() const { return std::move(unreachable); }
+    std::vector<Server> move_expired() const { return std::move(expired); }
+
+    void retry_hosts(std::vector<Server>& hosts);
 
 private:
     json dns_cache;
     const std::string cc;
     const std::string dns_cache_path;
 
-    int reconstruct_from_cache(Server& server, bool retry_unreachable);
+    std::vector<Server> unreachable;
+    std::vector<Server> expired;
+    
     int resolve_hostname(Server& server);
-    void load_cache();
-    void write_line(const json& entry);
 };

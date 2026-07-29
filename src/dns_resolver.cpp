@@ -7,16 +7,12 @@
 #include <format>
 
 DNSResolver::DNSResolver(const std::string& cc) :
-    dns_cache_path(CACHE_DIR + cc + ".jsonl"),
+    dns_cache_path(CACHE_DIR + cc + ".json"),
     cc(cc) {
-    load_cache();
+    dns_cache = parse_json(dns_cache_path);
 }
 
-int DNSResolver::resolve(Server& server, bool retry_unreachable) {
-    return reconstruct_from_cache(server, retry_unreachable);
-}
-
-int DNSResolver::reconstruct_from_cache(Server& server, bool retry_unreachable) {
+int DNSResolver::resolve(Server& server) {
     if (dns_cache.find(server.host) == dns_cache.end()) {
         return resolve_hostname(server);
     }
@@ -24,20 +20,13 @@ int DNSResolver::reconstruct_from_cache(Server& server, bool retry_unreachable) 
     json entry = dns_cache[server.host];
 
     if (!entry["is_reachable"]) {
-        if (retry_unreachable) {
-            return resolve_hostname(server);
-        }
-        else {
-            return 0;
-        }
+        unreachable.push_back(server);
+        return -1;
     }
 
     if (timestamp_ms() > entry["expires"]) {
-        std::string prompt = std::format("\nCACHE: {} cache expired. Update? [y/n]: ", server.host);
-        char ans = tolower(prompt_get(prompt, "yn"));
-        if (ans == 'y') {
-            return resolve_hostname(server);
-        }
+        expired.push_back(server);
+        return 1;
     }
 
     int cached_family = entry["family"];
@@ -64,60 +53,40 @@ int DNSResolver::resolve_hostname(Server& server) {
     addrinfo* result;
     addrinfo hints{ .ai_family = AF_INET };
 
+    json entry;
+
     // NOTE: ICMP packets don't need ports, hence the nullptr.
     int res = getaddrinfo(server.host.c_str(), nullptr, &hints, &result);
     if (res != 0) {
-        
-        json entry = {
-            {"host", server.host},
-            {"is_reachable", false}
-        };
-        write_line(entry);
-        return res;
+        entry["is_reachable"] = false;
+    }
+    else {
+        memcpy(&server.addr, result->ai_addr, result->ai_addrlen);
+        server.addr_len = result->ai_addrlen;
+
+        sockaddr_in* ipv4 = reinterpret_cast<sockaddr_in*>(result->ai_addr);
+
+        char ip_str_buffer[INET_ADDRSTRLEN];
+        inet_ntop(AF_INET, &ipv4->sin_addr, ip_str_buffer, sizeof(ip_str_buffer));
+        server.ip_str = ip_str_buffer;
+        server.ip_addr = ipv4->sin_addr;
+
+        freeaddrinfo(result);
+
+        entry["is_reachable"] = true;
+        entry["ip"] = server.ip_str;
+        entry["family"] = server.addr.ss_family;
+        entry["expires"] = timestamp_ms() + DNS_CACHE_TTL;
     }
 
-    memcpy(&server.addr, result->ai_addr, result->ai_addrlen);
-    server.addr_len = result->ai_addrlen;
+    dns_cache[server.host] = entry;
+    write_json(dns_cache_path, dns_cache);
 
-    sockaddr_in* ipv4 = reinterpret_cast<sockaddr_in*>(result->ai_addr);
-
-    char ip_str_buffer[INET_ADDRSTRLEN];
-    inet_ntop(AF_INET, &ipv4->sin_addr, ip_str_buffer, sizeof(ip_str_buffer));
-    server.ip_str = ip_str_buffer;
-
-    server.ip_addr = ipv4->sin_addr;
-
-    freeaddrinfo(result);
-
-    json entry = {
-            {"host", server.host},
-            {"ip", server.ip_str},
-            {"family", server.addr.ss_family},
-            {"expires", timestamp_ms() + DNS_CACHE_TTL},
-            {"is_reachable", true}
-    };
-
-    write_line(entry);
-
-    return 0;
+    return res;
 }
 
-void DNSResolver::load_cache() {
-    std::ifstream f(dns_cache_path);
-    std::string line;
-    while (std::getline(f, line)) {
-        if (line.empty()) {
-            continue;
-        }
-        json entry = json::parse(line);
-        std::string hostname = entry["host"];
-        dns_cache[hostname] = entry;
+void DNSResolver::retry_hosts(std::vector<Server>& hosts) {
+    for (size_t i = 0; i < hosts.size(); i++) {
+        resolve_hostname(hosts[i]);
     }
-    f.close();
-}
-
-void DNSResolver::write_line(const json& entry) {
-    std::ofstream f(dns_cache_path, std::ios::app);
-    f << entry.dump() << '\n';
-    f.close();
 }
