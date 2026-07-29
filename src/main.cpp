@@ -39,12 +39,10 @@ void print_usage(const char* prog_name) {
     );
 }
 
-void test_servers(ServerPool& pool, unsigned int interval, std::string& cc) {
+void test_servers(ServerPool& pool, std::string& cc, size_t candidate_cnt) {
     logger::clear_log();
     ICMPSocket sock;
-    PingEngine ping(pool, sock);
-
-    // icmp.set_interval(interval);
+    PingEngine ping(pool, sock, candidate_cnt);
 
     steady_clock::time_point before = steady_clock::now();
     ping.run();
@@ -88,7 +86,7 @@ int main(int argc, char* argv[]) {
     std::string output_filename = "ranking.json";
     std::string country_code = "TR";
     int ping_interval_ms = 500;
-    int opt;
+    size_t candidate_cnt = DEFAULT_CANDIDATE_CNT;
 
     bool retry_unreachable = true;
     bool do_test = false;
@@ -97,7 +95,8 @@ int main(int argc, char* argv[]) {
     bool country_set = false;
     bool interval_set = false;
 
-    while ((opt = getopt(argc, argv, "nhtri:o:c:")) != -1) {
+    int opt;
+    while ((opt = getopt(argc, argv, "nhtri:o:c:x:")) != -1) {
         switch (opt) {
         case 'h':
             print_usage(argv[0]);
@@ -131,6 +130,15 @@ int main(int argc, char* argv[]) {
             country_code = optarg;
             country_set = true;
             break;
+        case 'x':
+        {
+            int value = std::stoi(optarg);
+            if (!(value >= 5 && value <= 100)) {
+                throw std::runtime_error("Candidate count can be between 5 and 100.");
+            }
+            candidate_cnt = value;
+            break;
+        }
         default:
             print_usage(argv[0]);
             exit(EXIT_FAILURE);
@@ -153,13 +161,14 @@ int main(int argc, char* argv[]) {
     ServerPool pool;
     if (country_set) {
         std::cout << "Using country code: " << country_code << std::endl;
-    } else {
+    }
+    else {
         std::cout << "No country code specified, using default: " << country_code << std::endl;
     }
-    
+
     if (do_test) {
         load_servers(pool, country_code, retry_unreachable);
-        test_servers(pool, ping_interval_ms, country_code);
+        test_servers(pool, country_code, candidate_cnt);
     }
     if (do_rank) {
         rank_servers(pool, country_code);

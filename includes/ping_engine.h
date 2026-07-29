@@ -10,8 +10,7 @@
 
 class PingEngine {
 public:
-    PingEngine(ServerPool& pool, ICMPSocket& sock);
-    PingEngine(ServerPool& pool, ICMPSocket& sock, size_t candidate_cnt);
+    PingEngine(ServerPool& pool, ICMPSocket& sock, size_t given_cnt);
 
     void run();
     std::vector<PingSession*> move_candidates() const { return std::move(candidates); }
@@ -49,6 +48,7 @@ private:
 
     bool all_candidates_done();
 
+    size_t determine_candidate_cnt(ServerPool& pool, size_t given_cnt);
     int calc_timeout(std::vector<PingSession*>& s);
     void expire_timeouts(std::vector<PingSession*>& s);
 };

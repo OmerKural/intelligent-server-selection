@@ -4,9 +4,9 @@
 
 #include "ping_engine.h"
 
-PingEngine::PingEngine(ServerPool& pool, ICMPSocket& sock) :
+PingEngine::PingEngine(ServerPool& pool, ICMPSocket& sock, size_t given_cnt) :
     sock(sock),
-    candidate_cnt(DEFAULT_CANDIDATE_CNT) {
+    candidate_cnt(determine_candidate_cnt(pool, given_cnt)) {
     sessions.reserve(pool.size());
     warmup.reserve(pool.size());
     for (Server& server : pool) {
@@ -15,14 +15,17 @@ PingEngine::PingEngine(ServerPool& pool, ICMPSocket& sock) :
     }
 }
 
-PingEngine::PingEngine(ServerPool& pool, ICMPSocket& sock, size_t candidate_cnt) :
-    sock(sock),
-    candidate_cnt(candidate_cnt) {
-    sessions.reserve(pool.size());
-    warmup.reserve(pool.size());
-    for (Server& server : pool) {
-        sessions.emplace_back(server, sock);
-        warmup.emplace_back(&sessions.back());
+size_t PingEngine::determine_candidate_cnt(ServerPool& pool, size_t given_cnt) {
+    if (given_cnt > pool.size()) {
+        printf(
+            "WARNING: Provided candidate count {%ld} is larger than the server pool size {%ld}.\n"
+            "Using server pool size {%ld} as the candidate count.",
+            given_cnt, pool.size(), pool.size()
+        );
+        return pool.size();
+    }
+    else {
+        return given_cnt;
     }
 }
 
