@@ -8,7 +8,6 @@ PingSession::PingSession(Server& server, ICMPSocket& sock) : server(server), soc
     timeout = steady_clock::now();
     seq = 0;
     pending_seq = -1;
-    avg_rtt_info = std::make_pair(0, 0.0);
     done = false;
     pending = false;
 }
@@ -16,6 +15,9 @@ PingSession::PingSession(Server& server, ICMPSocket& sock) : server(server), soc
 void PingSession::expire() {
     pending = false;
     results[pending_seq].is_received = false;
+
+    PingResult res{.is_received = false, .seq = pending_seq};
+    server.push_result(res);
 
     std::string log = std::format("TIMEOUT INFO: Host={}, SEQ={}, TIME={}\n",
         server.host,
@@ -48,11 +50,10 @@ void PingSession::send() {
     logger::log(log);
 }
 
-void PingSession::receive(PingResult& res) {
+void PingSession::receive(const PingResult& res) {
     pending = false;
     results[res.seq] = res;
-    avg_rtt_info.second = (avg_rtt_info.second * avg_rtt_info.first + res.rtt_us) / (avg_rtt_info.first + 1);
-    avg_rtt_info.first++;
+    server.push_result(res);
 
     std::string log = std::format(
         "RCV INFO: Host={}, SEQ={}\n",

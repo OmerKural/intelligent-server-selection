@@ -48,20 +48,20 @@ void test_servers(ServerPool& pool, std::string& cc, size_t candidate_cnt) {
     ping.run();
     steady_clock::time_point after = steady_clock::now();
     float elapsed = duration_cast<milliseconds>(after - before).count();
+    std::cout << "Done in " << (elapsed / 1000) << " seconds.\n";
 
     std::vector<PingSession*> sessions = ping.move_candidates();
     std::cout << "\nTotal candidate count : " << sessions.size() << '\n';
+
     for (PingSession* session : sessions) {
         std::vector<PingResult> res = session->move_results();
-        Server& s = pool.get(session->get_ipaddr());
-        s.calculate_record(res);
+        Server& s = session->get_server();
         s.save_record(cc);
         s.is_tested = true;
         s.is_selected = true;
         printer::print_ping_results(s, res);
         printer::print_statistics(s);
     }
-    std::cout << "Done in " << (elapsed / 1000) << " seconds.\n";
 }
 
 void rank_servers(ServerPool& pool, const std::string& cc) {

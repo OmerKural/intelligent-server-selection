@@ -5,42 +5,33 @@
 #include <fstream>
 #include <arpa/inet.h>
 
-Server::Server() :
+Server::Server(double lat, double lon, std::string cc, std::string sponsor, std::string host) :
+    lat(lat), lon(lon), cc(cc), sponsor(sponsor), host(host),
     record(ServerRecord{}),
     score(-1),
-    is_selected(false) {}
+    is_selected(false),
+    is_reachable(false),
+    is_tested(false) {}
 
-/*
- Server Score =
- * (0.40 × Latency Score) | using rtt instead of latency for now
- + (0.25 × Jitter Score)
- ! + (0.20 × Congestion Score) | what is congestion?
- + (0.15 × Historical Performance Score)
- ! what about loss?
-*/
-double Server::calculate_score(json& data) {
-    if (!data["is_reachable"]) {
-        return -1.0;
-    }
-
-    double avg_rtt = data.value("avg_rtt", 0.0);
-    double avg_jitter = data.value("avg_jitter", 0.0);
-
-    double score =
-        0.6 * avg_rtt +
-        0.4 * avg_jitter
-        ;
-    return score;
-}
-
-void Server::calculate_record(const std::vector<PingResult>& results) {
-    record.calculate(results);
-    if (record.get_received() == 0) {
-        is_reachable = false;
-    }
-    else {
+void Server::push_result(const PingResult& result) {
+    if (result.is_received) {
         is_reachable = true;
     }
+    record.push(result);
+}
+
+double Server::get_score() const {
+    if (!is_reachable) {
+        return INT_MAX;
+    }
+
+    // Base score <= 1
+    double base_score = (0.6 * record.avg_rtt_ms) + (0.4 * record.jitter_ms);
+
+    // Example: 0% loss = 1.0 multiplier, 10% loss = ~1.48x penalty
+    double loss_factor = 1.0 + (record.loss_pct / 10.0) * (record.loss_pct / 10.0);
+
+    return base_score * loss_factor;
 }
 
 /*
@@ -75,7 +66,7 @@ void Server::save_record(const std::string& cc) {
     if (is_reachable) {
         avg_rtt = (avg_rtt * count + record.avg_rtt_ms) / (count + 1.0);
         avg_jitter = (avg_jitter * count + record.jitter_ms) / (count + 1.0);
-        avg_loss = (avg_loss * count + record.loss_percentage) / (count + 1.0);
+        avg_loss = (avg_loss * count + record.loss_pct) / (count + 1.0);
         count += 1;
     }
 
@@ -85,9 +76,9 @@ void Server::save_record(const std::string& cc) {
     server_history["avg_loss"] = avg_loss;
     server_history["is_reachable"] = is_reachable;
 
-    score = calculate_score(server_history);
+    score = get_score();
 
-    server_history["score"] = score;
+    server_history["score"] = get_score();
 
     data[ip_str] = server_history;
 

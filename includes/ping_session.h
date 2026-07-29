@@ -17,7 +17,7 @@ public:
     PingSession(Server& server, ICMPSocket& sock);
 
     void send();
-    void receive(PingResult& res);
+    void receive(const PingResult& res);
 
     void expire();
 
@@ -26,12 +26,14 @@ public:
     bool is_ready() const { return (is_timed_out() && !pending); }
     bool is_done() const { return (done && !pending); }
     bool is_pending() const { return pending; }
+    bool is_unreachable() const { return !server.is_reachable; }
     uint32_t get_ipaddr() const { return server.get_ipaddr(); }
     uint16_t get_pending_seq() const { return pending_seq; }
     std::vector<PingResult> move_results() { return std::move(results); }
     steady_clock::time_point next_wake() const { return timeout; }
     steady_clock::time_point get_sent_at() const { return sent_at; }
-    double get_avg_rtt() const { return avg_rtt_info.second; }
+    double get_score() const { return server.get_score(); }
+    Server& get_server() const { return server; }
 
 private:
     std::vector<PingResult> results;
@@ -39,15 +41,13 @@ private:
     const int count = PING_COUNT;
 
     const ICMPSocket& sock;
-    const Server& server;
+    Server& server;
 
     steady_clock::time_point timeout;
     steady_clock::time_point sent_at;
 
     uint16_t seq;
     uint16_t pending_seq;
-
-    std::pair<int, double> avg_rtt_info;
 
     bool done;
     bool pending;

@@ -2,6 +2,7 @@
 
 #include <vector>
 #include <cstdint>
+#include <climits>
 
 struct PingResult {
     bool is_received = false;
@@ -12,22 +13,18 @@ struct PingResult {
 };
 
 class ServerRecord {
-public:    
+public:
     int sent = 0;
     int lost = 0;
-    
-    double min_rtt_ms = -1;
-    double avg_rtt_ms = -1;
+    int received = 0;
+    double loss_pct = 0;
+
+    double last_rtt_ms = -1;
+
+    double min_rtt_ms = INT_MAX;
+    double avg_rtt_ms = 0;
     double max_rtt_ms = -1;
-    double jitter_ms = -1;
-    double loss_percentage = -1;
-    
-    int get_received() const { return (sent - lost); };
-    void calculate(const std::vector<PingResult>& results);
-    
-private:
-    double calculate_jitter(const std::vector<PingResult>& valid);
-    int calculate_loss(const std::vector<PingResult>& valid);
-    std::pair<double, double> calculate_minmax_rtt(const std::vector<PingResult>& valid);
-    double calculate_avg_rtt(const std::vector<PingResult>& valid);
+    double jitter_ms = 0;
+
+    void push(const PingResult& result);
 };

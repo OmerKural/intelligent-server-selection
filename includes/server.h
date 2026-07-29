@@ -12,32 +12,29 @@ class Server {
 public:
     double score;
     double lat, lon;
-
-    ServerRecord record;
-
+    
     std::string cc;
-    std::string host;
     std::string sponsor;
-
+    std::string host;
+    
     bool is_selected;
     bool is_reachable;
     bool is_tested;
 
+    ServerRecord record;
     sockaddr_storage addr;
     socklen_t addr_len;
     std::string ip_str;
     
-    Server();
+    Server(double lat, double lon, std::string cc, std::string sponsor, std::string host);
     
-    void calculate_record(const std::vector<PingResult>& results);
+    void push_result(const PingResult& result);
     void save_record(const std::string& cc);
     
     bool operator<(const Server& s) { return score < s.score; }
     
     uint32_t get_ipaddr() const { return ip_addr.s_addr; }
-    
-    in_addr ip_addr;
+    double get_score() const;
 
-private:
-    double calculate_score(json& data);
+    in_addr ip_addr;
 };

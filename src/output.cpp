@@ -38,7 +38,7 @@ void printer::print_ping_results(const Server& server, const std::vector<PingRes
 
 void printer::print_statistics(const Server& server) {
     printf("%u packets transmitted, %u received, %.2f%% packet loss\n",
-        server.record.sent, server.record.get_received(), server.record.loss_percentage
+        server.record.sent, server.record.received, server.record.loss_pct
     );
     if (server.is_reachable) {
         printf("rtt min/avg/max/jitter = %.3f/%.3f/%.3f/%.3f ms\n",
@@ -49,14 +49,16 @@ void printer::print_statistics(const Server& server) {
 
 void printer::print_ranking(const ServerPool& pool) {
     for (size_t i = 0, j = 0; i < pool.size(); i++) {
-        if (!pool.at(i).is_selected) continue;
+        if (!pool.at(i).is_reachable) continue;
         
         std::cout << std::setprecision(2) <<
             std::setw(4) << std::left << j++ << " | " <<
             std::setw(70) << std::left << pool.at(i).host <<
             std::setw(20) << std::left << pool.at(i).ip_str << " | score=" <<
-            std::setw(10) << std::left << pool.at(i).score << " | loss=" <<
-            std::setw(10) << std::left << pool.at(i).record.loss_percentage <<
+            std::setw(8) << std::left << pool.at(i).score << " | loss=" <<
+            std::setw(8) << std::left << pool.at(i).record.loss_pct << " | avg_rtt=" <<
+            std::setw(8) << std::left << pool.at(i).record.avg_rtt_ms << " | jitter=" << 
+            std::setw(8) << std::left << pool.at(i).record.jitter_ms <<
             '\n';
     }
 }

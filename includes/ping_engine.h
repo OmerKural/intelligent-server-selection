@@ -18,14 +18,8 @@ public:
 private:
     struct PingSessionCompare {
         bool operator()(const PingSession* a, const PingSession* b) const {
-            double x = a->get_avg_rtt();
-            double y = b->get_avg_rtt();
-            if (x == 0) {
-                x = INT_MAX;
-            }
-            if (y == 0){
-                y = INT_MAX;
-            }
+            double x = a->is_unreachable() ? INT_MAX : a->get_score();
+            double y = b->is_unreachable() ? INT_MAX : b->get_score();
             return x > y;
         }
     };

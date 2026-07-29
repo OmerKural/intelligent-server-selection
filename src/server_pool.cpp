@@ -22,18 +22,19 @@ void ServerPool::load_servers(const std::string& cc, bool retry_unreachable) {
             << " | failed = " << failed << " | success = " << success << "   "
             << std::flush;
 
-        Server s;
-        s.lat = item.at("lat").get<double>();
-        s.lon = item.at("lon").get<double>();
-        s.cc = item.at("cc").get<std::string>();
-        s.sponsor = item.at("sponsor").get<std::string>();
 
         std::string host = item.at("host").get<std::string>();
         auto pos = host.find(':');
-        s.host = host.substr(0, pos);
+        Server s(
+            item.at("lat").get<double>(),
+            item.at("lon").get<double>(),
+            item.at("cc").get<std::string>(),
+            item.at("sponsor").get<std::string>(),
+            host.substr(0, pos)
+        );
 
         int res = dns.resolve(s, retry_unreachable);
-        
+
         if (res != 0) {
             failed++;
             failed_hosts.push_back({ s.host, res });
@@ -86,7 +87,7 @@ void ServerPool::save_ranking_output(const std::string& path) const {
             {"score", s.score},
             {"avg_rtt_ms", s.record.avg_rtt_ms},
             {"jitter_ms", s.record.jitter_ms},
-            {"loss_percentage", s.record.loss_percentage},
+            {"loss_pct", s.record.loss_pct},
         };
 
         ranking.push_back(entry);

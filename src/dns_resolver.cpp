@@ -16,9 +16,6 @@ int DNSResolver::resolve(Server& server, bool retry_unreachable) {
     return reconstruct_from_cache(server, retry_unreachable);
 }
 
-/*
-@return 0 success, -1 hostname not found in cache, -2 cached ip invalid, -3 cache expired
-*/
 int DNSResolver::reconstruct_from_cache(Server& server, bool retry_unreachable) {
     if (dns_cache.find(server.host) == dns_cache.end()) {
         return resolve_hostname(server);
@@ -70,6 +67,7 @@ int DNSResolver::resolve_hostname(Server& server) {
     // NOTE: ICMP packets don't need ports, hence the nullptr.
     int res = getaddrinfo(server.host.c_str(), nullptr, &hints, &result);
     if (res != 0) {
+        
         json entry = {
             {"host", server.host},
             {"is_reachable", false}
