@@ -68,6 +68,10 @@ void Server::save_record(const std::string& cc) {
         count += 1;
     }
 
+    double last_score = server_history.value("score", 0.0);
+    score = (last_score * count + get_score()) / (count + 1);
+    server_history["score"] = score;
+
     server_history["count"] = count;
     server_history["avg_rtt"] = avg_rtt;
     server_history["avg_jitter"] = avg_jitter;
@@ -75,9 +79,6 @@ void Server::save_record(const std::string& cc) {
     server_history["is_reachable"] = is_reachable;
     server_history["timestamp"] = timestamp_datentime();
 
-    score = get_score();
-
-    server_history["score"] = get_score();
 
     data[ip_str] = server_history;
 
