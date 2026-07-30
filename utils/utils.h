@@ -46,6 +46,15 @@ inline long long timestamp_ms() {
     ).count();
 }
 
+inline std::string timestamp_datentime() {
+    std::time_t t = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
+    std::tm* tm_ptr = std::localtime(&t);
+
+    std::ostringstream oss;
+    oss << std::put_time(tm_ptr, "%d/%m/%Y, %H:%M:%S");
+    return oss.str();
+}
+
 inline char prompt_get(const std::string& prompt, const std::string& allowed) {
     while (true) {
         std::cout << prompt;

@@ -39,11 +39,9 @@ double Server::get_score() const {
     count,
     avg_rtt,
     avg_jitter,
-    ? avg_loss, (percentage) -> biased for low packet count
+    avg_loss, (percentage) -> biased for low packet count
     score,
     todo // last_record, -> date & time
-
-    ? maybe: all time min rtt, all time max rtt as tiebreaker
 }
 */
 void Server::save_record(const std::string& cc) {
@@ -75,6 +73,7 @@ void Server::save_record(const std::string& cc) {
     server_history["avg_jitter"] = avg_jitter;
     server_history["avg_loss"] = avg_loss;
     server_history["is_reachable"] = is_reachable;
+    server_history["timestamp"] = timestamp_datentime();
 
     score = get_score();
 
