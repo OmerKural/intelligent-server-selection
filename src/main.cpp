@@ -25,8 +25,10 @@ void print_usage(const char* prog_name) {
         "                  the ranking to stdout.\n"
         "  -c <CC>         Two-letter ISO country code used to select the server\n"
         "                  list (default: TR). Example: TR, DE, US.\n"
-        "  -i <seconds>    Interval between pings when testing (default: 0.5).\n"
-        "                  Minimum is 0.05 seconds. Requires -t.\n"
+        "  -n <count>      Number of ping packets sent per server (default: %d).\n"
+        "                  Must be greater than 3.\n"
+        "  -x <count>      Number of candidate servers to keep (default: %d).\n"
+        "                  Range: 5-100.\n"
         "  -o [filename]   Save the ranking as JSON to output/<filename>.\n"
         "                  Defaults to \"ranking.json\" if no name is given.\n"
         "                  Requires -r.\n"
@@ -35,10 +37,19 @@ void print_usage(const char* prog_name) {
         "Examples:\n"
         "  %s -t                            Test Turkish servers\n"
         "  %s -t -c DE                      Test German servers\n"
-        "  %s -t -i 0.2                     Test all servers, 200 ms between pings\n"
+        "  %s -t -n 20                      Send 20 pings per server\n"
+        "  %s -t -x 25                      Keep the best 25 candidates\n"
         "  %s -r -c US                      Rank U.S. servers from history\n"
         "  %s -t -r -c NL -o result.json    Test, rank, and save output/result.json\n",
-        prog_name, prog_name, prog_name, prog_name, prog_name, prog_name
+        prog_name,
+        DEFAULT_PING_COUNT,
+        DEFAULT_CANDIDATE_CNT,
+        prog_name,
+        prog_name,
+        prog_name,
+        prog_name,
+        prog_name,
+        prog_name
     );
 }
 
