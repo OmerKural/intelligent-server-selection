@@ -142,7 +142,7 @@ def main():
     # -------------------------------
     # Generate plots
     # -------------------------------
-    os.makedirs("output", exist_ok=True)
+    os.makedirs("output/comparison", exist_ok=True)
 
     # Loss comparison
     plt.figure(figsize=(12, 5))
@@ -154,7 +154,7 @@ def main():
     plt.grid(True)
     plt.legend()
     plt.tight_layout()
-    plt.savefig("output/loss_comparison.png")
+    plt.savefig("output/comparison/loss_comparison.png")
     plt.close()
 
     # RTT comparison
@@ -167,7 +167,7 @@ def main():
     plt.grid(True)
     plt.legend()
     plt.tight_layout()
-    plt.savefig("output/rtt_comparison.png")
+    plt.savefig("output/comparison/rtt_comparison.png")
     plt.close()
 
     # RTT difference vs jitter
@@ -181,7 +181,7 @@ def main():
     plt.title("RTT difference vs jitter")
     plt.grid(True)
     plt.tight_layout()
-    plt.savefig("output/rtt_diff_vs_jitter.png")
+    plt.savefig("output/comparison/rtt_diff_vs_jitter.png")
     plt.close()
 
     # Loss difference vs jitter
@@ -195,21 +195,15 @@ def main():
     plt.title("Loss difference vs jitter")
     plt.grid(True)
     plt.tight_layout()
-    plt.savefig("output/loss_diff_vs_jitter.png")
+    plt.savefig("output/comparison/loss_diff_vs_jitter.png")
     plt.close()
-
-    # -------------------------------
-    # Existing summary
-    # -------------------------------
-    with pd.option_context("display.max_rows", None, "display.width", 140):
-        print(df.to_string(index=False))
 
     n = len(df)
     mismatches = df[df["loss_diff_pp"].abs() > 5]
 
     print(f"\n{n} hosts tested, {len(mismatches)} with >5pp loss discrepancy.")
     print(f"Saved {args.out}")
-    print("Plots saved in output/")
+    print("Plots saved in output/comparison")
 
 if __name__ == "__main__":
     main()

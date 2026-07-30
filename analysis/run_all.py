@@ -11,7 +11,6 @@ import os
 from log_parser import parse_log
 import plot_rtt_convergence
 import plot_rtt_distribution
-import plot_reliability_heatmap
 import plot_event_timeline
 import plot_round_success_rate
 import plot_warmup_vs_final
@@ -33,8 +32,6 @@ def main():
                                out=f"{args.out_dir}/rtt_convergence.png")
     plot_rtt_distribution.plot(df, top_n=args.top_n,
                                 out=f"{args.out_dir}/rtt_distribution.png")
-    plot_reliability_heatmap.plot(df, top_n=max(args.top_n, 40),
-                                   out=f"{args.out_dir}/reliability_heatmap.png")
     plot_event_timeline.plot(df, top_n=args.top_n,
                               out=f"{args.out_dir}/event_timeline.png")
     plot_round_success_rate.plot(df, out=f"{args.out_dir}/round_success_rate.png")

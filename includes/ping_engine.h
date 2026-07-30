@@ -6,8 +6,6 @@
 #include "ping_session.h"
 #include "icmp_socket.h"
 
-#define DEFAULT_CANDIDATE_CNT 50
-
 class PingEngine {
 public:
     PingEngine(ServerPool& pool, ICMPSocket& sock, size_t given_cnt, size_t ping_cnt);

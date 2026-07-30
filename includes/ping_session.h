@@ -7,7 +7,6 @@
 #include "server.h"
 #include "icmp_socket.h"
 
-#define DEFAULT_PING_COUNT 10
 #define TIMEOUT_MS 500
 
 using namespace std::chrono;

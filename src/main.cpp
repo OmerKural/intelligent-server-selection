@@ -8,6 +8,9 @@
 #include "server_pool.h"
 #include "output.h"
 
+#define DEFAULT_CANDIDATE_CNT 50
+#define DEFAULT_PING_COUNT 10
+
 void print_usage(const char* prog_name) {
     printf(
         "Usage: %s [OPTIONS]\n"

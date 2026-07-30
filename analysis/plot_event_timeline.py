@@ -22,7 +22,7 @@ STYLE = {
 }
 
 
-def plot(df, top_n=25, out=None):
+def plot(df, top_n=50, out=None):
     # Keep the plot readable: show the first N hosts encountered.
     hosts = df["host"].drop_duplicates().head(top_n).tolist()
     sub = df[df["host"].isin(hosts)].copy()
@@ -54,7 +54,7 @@ def plot(df, top_n=25, out=None):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("log", nargs="?", default="output/log.txt")
-    p.add_argument("-n", "--top-n", type=int, default=25)
+    p.add_argument("-n", "--top-n", type=int, default=50)
     p.add_argument("-o", "--out", default=None)
     args = p.parse_args()
 
