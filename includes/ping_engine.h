@@ -10,7 +10,7 @@
 
 class PingEngine {
 public:
-    PingEngine(ServerPool& pool, ICMPSocket& sock, size_t given_cnt);
+    PingEngine(ServerPool& pool, ICMPSocket& sock, size_t given_cnt, size_t ping_cnt);
 
     void run();
     std::vector<PingSession*> move_candidates() const { return std::move(candidates); }

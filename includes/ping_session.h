@@ -7,14 +7,14 @@
 #include "server.h"
 #include "icmp_socket.h"
 
-#define PING_COUNT 10
+#define DEFAULT_PING_COUNT 10
 #define TIMEOUT_MS 500
 
 using namespace std::chrono;
 
 class PingSession {
 public:
-    PingSession(Server& server, ICMPSocket& sock);
+    PingSession(Server& server, ICMPSocket& sock, size_t ping_cnt);
 
     void send();
     void receive(const PingResult& res);
@@ -38,7 +38,7 @@ public:
 private:
     std::vector<PingResult> results;
 
-    const int count = PING_COUNT;
+    const int count;
 
     const ICMPSocket& sock;
     Server& server;

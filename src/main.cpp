@@ -39,10 +39,10 @@ void print_usage(const char* prog_name) {
     );
 }
 
-void test_servers(ServerPool& pool, std::string& cc, size_t candidate_cnt) {
+void test_servers(ServerPool& pool, std::string& cc, size_t candidate_cnt, size_t ping_cnt) {
     logger::clear_log();
     ICMPSocket sock;
-    PingEngine ping(pool, sock, candidate_cnt);
+    PingEngine ping(pool, sock, candidate_cnt, ping_cnt);
 
     steady_clock::time_point before = steady_clock::now();
     ping.run();
@@ -86,6 +86,7 @@ int main(int argc, char* argv[]) {
     std::string output_filename = "ranking.json";
     std::string country_code = "TR";
     int ping_interval_ms = 500;
+    int ping_cnt = DEFAULT_PING_COUNT;
     size_t candidate_cnt = DEFAULT_CANDIDATE_CNT;
 
     bool do_test = false;
@@ -95,7 +96,7 @@ int main(int argc, char* argv[]) {
     bool interval_set = false;
 
     int opt;
-    while ((opt = getopt(argc, argv, "htri:o:c:x:")) != -1) {
+    while ((opt = getopt(argc, argv, "htrn:o:c:x:")) != -1) {
         switch (opt) {
         case 'h':
             print_usage(argv[0]);
@@ -107,6 +108,15 @@ int main(int argc, char* argv[]) {
         case 'r':
             do_rank = true;
             break;
+        case 'n':
+        {
+            int value = std::stoi(optarg);
+            if (value <= 3) {
+                throw std::runtime_error("Ping count must be grater than 3");
+            }
+            ping_cnt = value;
+            break;
+        }
         case 'i':
         {
             double value = std::stod(optarg);
@@ -165,7 +175,7 @@ int main(int argc, char* argv[]) {
 
     if (do_test) {
         load_servers(pool, country_code);
-        test_servers(pool, country_code, candidate_cnt);
+        test_servers(pool, country_code, candidate_cnt, ping_cnt);
     }
     if (do_rank) {
         rank_servers(pool, country_code);

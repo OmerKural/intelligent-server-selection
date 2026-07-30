@@ -4,13 +4,13 @@
 
 #include "ping_engine.h"
 
-PingEngine::PingEngine(ServerPool& pool, ICMPSocket& sock, size_t given_cnt) :
+PingEngine::PingEngine(ServerPool& pool, ICMPSocket& sock, size_t given_cnt, size_t ping_cnt) :
     sock(sock),
     candidate_cnt(determine_candidate_cnt(pool, given_cnt)) {
     sessions.reserve(pool.size());
     warmup.reserve(pool.size());
     for (Server& server : pool) {
-        sessions.emplace_back(server, sock);
+        sessions.emplace_back(server, sock, ping_cnt);
         warmup.emplace_back(&sessions.back());
     }
 }

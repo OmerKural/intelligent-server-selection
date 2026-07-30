@@ -3,7 +3,10 @@
 #include "output.h"
 #include "utils.h"
 
-PingSession::PingSession(Server& server, ICMPSocket& sock) : server(server), sock(sock) {
+PingSession::PingSession(Server& server, ICMPSocket& sock, size_t ping_cnt) :
+    server(server),
+    sock(sock),
+    count(ping_cnt) {
     results = std::vector<PingResult>(count);
     timeout = steady_clock::now();
     seq = 0;
