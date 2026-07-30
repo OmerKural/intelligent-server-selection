@@ -63,11 +63,6 @@ void printer::print_ranking(const ServerPool& pool) {
     }
 }
 
-void logger::log(const std::string& row) {
-    log_file << row;
-    log_file.flush(); 
-}
-
 void logger::clear_log() {
     std::ofstream file("output/log.txt", std::ios::trunc);
 

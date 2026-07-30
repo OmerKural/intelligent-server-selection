@@ -16,15 +16,15 @@ void PingSession::expire() {
     pending = false;
     results[pending_seq].is_received = false;
 
-    PingResult res{.is_received = false, .seq = pending_seq};
+    PingResult res{ .is_received = false, .seq = pending_seq };
     server.push_result(res);
 
-    std::string log = std::format("TIMEOUT INFO: Host={}, SEQ={}, TIME={}\n",
+    logger::log(
+        "TIMEOUT INFO: Host={}, SEQ={}, TIME={}\n",
         server.host,
         seq,
         timestamp_ms()
     );
-    logger::log(log);
 }
 
 void PingSession::send() {
@@ -41,13 +41,12 @@ void PingSession::send() {
         return;
     }
 
-    std::string log = std::format(
-        "SND INFO: Host={}, SEQ={}\n",
+    logger::log(
+        "SND INFO: Host={}, SEQ={}, TIME={}\n",
         server.host,
-        seq
+        seq,
+        timestamp_ms()
     );
-
-    logger::log(log);
 }
 
 void PingSession::receive(const PingResult& res) {
@@ -55,11 +54,12 @@ void PingSession::receive(const PingResult& res) {
     results[res.seq] = res;
     server.push_result(res);
 
-    std::string log = std::format(
-        "RCV INFO: Host={}, SEQ={}\n",
+    logger::log(
+        "RCV INFO: Host={}, SEQ={}, RTT_MS={}, AVG_RTT_MS={}, TIME={}\n",
         server.host,
-        seq
+        seq,
+        res.rtt_us / 1000.0,
+        server.record.avg_rtt_ms,
+        timestamp_ms()
     );
-
-    logger::log(log);
 }

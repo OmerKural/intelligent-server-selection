@@ -26,7 +26,7 @@ int DNSResolver::resolve(Server& server) {
 
     if (timestamp_ms() > entry["expires"]) {
         expired.push_back(server);
-        return 1;
+        return -1;
     }
 
     int cached_family = entry["family"];

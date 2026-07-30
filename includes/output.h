@@ -5,6 +5,7 @@
 #include <iomanip>
 #include <string>
 #include <fstream>
+#include <format>
 
 #include "server_record.h"
 #include "server.h"
@@ -19,6 +20,12 @@ namespace printer {
 namespace logger {
     static std::ofstream log_file("output/log.txt", std::ios::app);
 
-    void log(const std::string& row);
+    template<typename... Args>
+    void log(std::format_string<Args...> fmt, Args&&... args) {
+        auto message = std::format(fmt, std::forward<Args>(args)...);
+        log_file << message;
+        log_file.flush();
+    }
+
     void clear_log();
 };
