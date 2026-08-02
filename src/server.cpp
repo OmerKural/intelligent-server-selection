@@ -41,7 +41,7 @@ double Server::get_score() const {
     avg_jitter,
     avg_loss, (percentage) -> biased for low packet count
     score,
-    todo // last_record, -> date & time
+    last_record, -> date & time
 }
 */
 void Server::save_record(const std::string& cc) {
